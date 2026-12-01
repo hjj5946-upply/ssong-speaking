@@ -1,0 +1,63 @@
+/* 디자인 토큰 — docs/04-design-system.md 와 항상 같은 값을 유지한다.
+   컴포넌트에서는 hex 를 직접 쓰지 않고 이 변수만 사용한다. */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #fffbf0;
+  --color-surface: #ffffff;
+  --color-text: #2b2118;
+  --color-text-muted: #7a6e5f;
+  --color-border: #efe6d0;
+  --color-track: #f1e8d2;
+  --color-brand: #ffc83d;
+  --color-on-brand: #2b2118;
+  --color-accent: #5b5bd6;
+  --color-accent-bg: #e8e8fb;
+  --color-on-accent-bg: #3b3ba8;
+  --color-streak-bg: #ffe9d6;
+  --color-streak: #8a3b00;
+  --color-streak-icon: #ff8a3d;
+  --color-correct: #14795a;
+  --color-correct-bg: #dff5ec;
+  --color-wrong: #c4262b;
+  --color-wrong-bg: #fde8e8;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #15131a;
+  --color-surface: #1f1c27;
+  --color-text: #f5f1e8;
+  --color-text-muted: #a39db0;
+  --color-border: #2d2938;
+  --color-track: #2d2938;
+  --color-brand: #ffc83d;
+  --color-on-brand: #2b2118;
+  --color-accent: #8f8fff;
+  --color-accent-bg: #2b2a4d;
+  --color-on-accent-bg: #b8b8ff;
+  --color-streak-bg: #3a2a1a;
+  --color-streak: #ffb070;
+  --color-streak-icon: #ff8a3d;
+  --color-correct: #3dd6a0;
+  --color-correct-bg: #16322a;
+  --color-wrong: #ff6b6b;
+  --color-wrong-bg: #3a1f22;
+}
+
+:root {
+  --radius-card: 12px;
+  --radius-button: 12px;
+  --radius-pill: 999px;
+  --tap-size: 44px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR",
+    "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
