@@ -1,0 +1,13 @@
+{
+  "dev": true,
+  "lang": "en",
+  "purpose": "daily",
+  "level": 1,
+  "words": [
+    { "id": "ts-en-daily-1-01", "word": "coffee", "meaning": "커피", "example": "I drink coffee every morning.", "exampleTranslation": "나는 매일 아침 커피를 마셔요." },
+    { "id": "ts-en-daily-1-02", "word": "tired", "meaning": "피곤한", "example": "I am tired today.", "exampleTranslation": "나는 오늘 피곤해요." },
+    { "id": "ts-en-daily-1-03", "word": "bus", "meaning": "버스", "example": "The bus is late.", "exampleTranslation": "버스가 늦네요." },
+    { "id": "ts-en-daily-1-04", "word": "cook", "meaning": "요리하다", "example": "My dad likes to cook.", "exampleTranslation": "우리 아빠는 요리하는 걸 좋아해요." },
+    { "id": "ts-en-daily-1-05", "word": "weekend", "meaning": "주말", "example": "See you this weekend!", "exampleTranslation": "이번 주말에 봐요!" }
+  ]
+}

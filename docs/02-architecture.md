@@ -24,30 +24,55 @@
 | PWA | 수동 구현(manifest + 최소 service worker) | 라이브러리는 정적 export와 충돌 가능성이 있어 보류 |
 | 호스팅 | GitHub Pages → (도메인 구입 후) Cloudflare Pages | |
 
-## 현재 폴더 구조 (M1-A 기준, 2026-12-01)
+## 현재 폴더 구조 (M1-B-1 기준, 2026-12-01)
 ```
 src/
   app/
     layout.tsx           AuthProvider 로 전체를 감싼다
-    page.tsx             / 메인(랜딩) — 로그인 상태에 따라 온보딩/홈으로 분기
+    page.tsx             / 메인(랜딩) — 로그인 여부와 관계없이 항상 소개 화면. 히어로 [시작하기]가 상태별 목적지(비로그인 /welcome/, 가입 전 /onboarding/, 가입 완료 /home/)로 보낸다
+    welcome/             /welcome/ 시작 방식 선택: 카카오로 시작 / 게스트로 먼저 해 보기(하던 중이면 이어서)
     auth/callback/       /auth/callback/ OAuth 복귀(코드 교환) + 오류 안내
     onboarding/          /onboarding/ 닉네임 가입(자유 가입)
-    home/                /home/ 임시 홈(보호 페이지)
+    (app)/               로그인·가입을 마친 사용자 영역(라우트 그룹, URL 에는 안 붙음). layout = AppShell
+      home/              /home/ 오늘의 학습 카드(오늘 학습 수) + 내 학습 설정
+      learn/             /learn/ 학습 탭, learn/session/ 오늘의 학습 세션(탭 숨김)
+      review/ ranking/   준비 중 화면
+      me/                /me/ 내 정보(닉네임, 설정 요약, 효과음, 테마, 로그아웃), me/settings/ 학습 설정(첫 설정 겸용)
+    start/               게스트 온보딩: / (언어), purpose/, level/, test/(짧은 테스트), taste/(맛보기), done/(종료)
     lab/speech/          음성 실험 페이지(M0)
     manifest.ts, icon.png, apple-icon.png
+    fonts.ts             next/font/local 로 메이플스토리 OTF(src/fonts/) 로드 → --font-maplestory
   components/            Icons, ThemeToggle, RegisterServiceWorker
   features/
     auth/                AuthProvider(세션·프로필 Context), useAuthGate/useRequireAuth(화면 분기),
                          Landing, AuthCallback, Onboarding, TempHome, components(카카오 버튼, 로딩, 오류)
+    guest/               게스트 온보딩 화면(steps, PlacementTest, Taste, GuestDone, StepLayout, Flags),
+                         storage(localStorage 저장소 훅), useGuestGate(가드), routes, migrate(로그인 후 이관), useTts
+    settings/            api.ts — ssong_user_settings 조회, ssong_save_settings RPC 호출
+    app/                 AppShell(가드·설정 컨텍스트·하단 탭), Home(오늘의 학습·설정 요약), pages(학습 탭·내 정보·설정·준비 중), sound(효과음)
+    learn/               StudySession(카드 → 퀴즈 → 제출 → 결과), api(start/submit RPC, 오늘 학습 수)
+    auth/TempHome.tsx    (미사용, M1-B-0 커밋 후 삭제 예정)
     speech-lab/          SpeechLab.tsx (음성 실험 화면)
   lib/
     auth/signup.ts       닉네임 검증·가입 결과 코드(순수 함수, DB 규칙과 동일) + 단위 테스트. 초대 코드 함수는 미사용(초대제 복귀용)
     supabase/client.ts   Supabase 브라우저 클라이언트 단일 인스턴스(공개 env 2개만 사용, 없으면 null)
+    onboarding/options.ts 언어·목적·수준 식별자와 문구 (DB 검증 목록과 동일)
+    guest/state.ts       게스트 상태 스키마(버전 1)·파싱·단계 판단·이관 대기 값 + 테스트
+    placement/           레벨 테스트: staircase.ts(PlacementAlgorithm 인터페이스 + 계단식 구현), questions.ts(출제·보기·형식 검사) + 테스트
+    taste/content.ts     맛보기 형식 검사, 폴백 규칙(resolveTasteKey), 퀴즈 생성 + 테스트
+    settings/settings.ts 서버 설정 행 파싱, 저장 결과 코드
+    learn/               config.ts(DAILY_NEW_WORDS·QUIZ_CHOICES), session.ts(응답 해석·퀴즈·집계·제출 데이터), wordSeed.ts(시드 검증·SQL 생성) + 테스트
+    random.ts            난수 주입(Rng), 섞기, 시드 난수(테스트용)
     basePath.ts          하위 경로 환경변수
     theme.ts             테마 저장·적용, 첫 렌더용 인라인 스크립트
     similarity/          문장 일치율(순수 함수) + 단위 테스트
     speech/              SpeechProvider 인터페이스, 브라우저 구현, 진단, 리포트 텍스트
   styles/                tokens.css(디자인 토큰, 카카오 버튼 전용 --kakao-*), globals.css
+content/                 정적 학습 콘텐츠(빌드 때 번들, 서버 요청 없음). tsconfig 별칭 @content/*
+  placement/en.json      레벨 테스트 문항 풀 (+ index.ts 등록)
+  taste/{lang}/{purpose}/{level}.json  맛보기 세트 (+ index.ts 등록, 누락은 테스트가 잡음)
+  words/{lang}/{level}.json  로그인 학습용 단어(기획자 제공 예정) → npm run seed:words 로 SQL 생성
+scripts/gen-word-seed.mjs 단어 시드 SQL 생성(로컬 전용, DB 접속 없음. Node 타입 제거 실행으로 src/lib/learn/wordSeed.ts 사용)
 supabase/migrations/     DB 마이그레이션 SQL (ssong_ 객체만)
 public/                  sw.js, icons/, .nojekyll
 scripts/gen-icons.py     임시 아이콘 생성 (Pillow 필요)
@@ -64,11 +89,44 @@ scripts/gen-icons.py     임시 아이콘 생성 (Pillow 필요)
         ├ 없음 → [/onboarding/] 닉네임 → rpc ssong_register → ok → [/home/]
         └ 있음 → [/home/]
 ```
-- 모든 판단은 클라이언트에서 한다(정적 export: 미들웨어·SSR 없음). 정적 HTML의 첫 화면은 "불러오는 중"이라 로그인한 사람에게 랜딩이 번쩍 보이지 않는다.
+- 모든 판단은 클라이언트에서 한다(정적 export: 미들웨어·SSR 없음). 랜딩(`/`)은 자동 이동하지 않고 항상 소개를 보여 준다(히어로에는 [시작하기] 하나만 둔다. 카카오 로그인·게스트 선택은 `/welcome/`에서 한다). 그 밖의 화면은 정적 HTML의 첫 화면이 "불러오는 중"이다.
 - 인증 상태는 `AuthProvider`(React Context)가 `onAuthStateChange`를 구독해 제공한다. 상태: `misconfigured`(env 없음) / `loading` / `signedOut` / `signedIn`(+ 프로필 `loading`/`none`/`ready`/`error`).
-- 화면 분기는 `routeForAuth()` 한 곳에서 정한다: 비로그인 → `/`, 가입 전 → `/onboarding/`, 가입 완료 → `/home/`. 보호 페이지는 `useRequireAuth()`를 쓴다.
+- 화면 분기는 `routeForAuth()` 한 곳에서 정한다: 비로그인 → `/`, 가입 전 → `/onboarding/`, 가입 완료 → `/home/`. 보호 페이지는 `useRequireAuth()`를 쓴다. 랜딩은 이 분기를 쓰지 않는다.
+- 반응형: 960px 이상(PC)은 랜딩이 2단 히어로·3열 카드, 로그인 영역은 주요 메뉴가 왼쪽 사이드바(240px)·본문 최대 640px. 그 미만(모바일)은 480px 한 줄 + 하단 탭. 같은 마크업을 `globals.css` 미디어 쿼리로 배치만 바꾼다.
 - 복귀 주소는 `origin + NEXT_PUBLIC_BASE_PATH + /auth/callback/`. Supabase Redirect URLs 허용 목록에 로컬·배포 주소를 모두 등록해야 한다(등록이 없으면 Supabase가 Site URL, 즉 토이 프로젝트 주소로 보낸다).
 - 클라이언트 env는 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` 두 개뿐. 비어 있으면 앱은 죽지 않고 랜딩에 안내를 띄운다.
+
+## 게스트 온보딩 흐름 (M1-B-0)
+```
+[랜딩 /] --시작하기--> /welcome/ --게스트로 시작하기--> /start/ 언어 → /start/purpose/ → /start/level/ ─┬─ 카드 선택 ──────────────┐
+                                                    └─ /start/test/ (8문항) → 추천 → ┤ (건너뛰기·직접 고를래요 → level)
+                                                                                      ▼
+                         /start/taste/ 카드 5 → 퀴즈 5 → 결과 ─┬─ 카카오로 계속하기 → (M1-A 흐름) → /onboarding/ → /home/
+                                                               └─ 나중에 할게요 → /start/done/
+```
+- 게스트 상태는 localStorage `ssong_guest_v1` = `{version:1, lang, purpose, level, tasteDone, updatedAt}`. 접근은 try/catch, 실패하면 탭 메모리로 대체. `useSyncExternalStore`로 읽어 정적 HTML 첫 렌더(저장소 없음)와 충돌하지 않는다.
+- 각 단계는 별도 정적 경로라 새로고침·브라우저 뒤로 가기가 자연스럽다. `useGuestGate`가 (1) 로그인 상태면 홈/온보딩으로, (2) 앞 단계 미선택이면 그 단계로 보낸다.
+- 게스트 흐름은 Supabase 요청이 없다(세션 유무는 localStorage에서 판단, 콘텐츠는 번들).
+- 이관: `ssong_register`가 `ok`면 `ssong_save_settings` 호출 후 선택값 삭제(맛보기 완료 표시는 유지). 홈은 서버 설정을 읽어 (a) 서버 설정이 있으면 대기 값만 버리고(기존 회원, 덮어쓰지 않음) (b) 없고 대기 값이 완전하면 저장(가입 직후 이관 실패 재시도).
+- 레벨 테스트 알고리즘은 `PlacementAlgorithm`(`nextLevel(history)`, `result(history)`) 뒤에 있어 교체 가능. 현재: 시작 Lv2, 정답 +1/오답 −1(0~5), 8문항, 결과 = 마지막 4문항 출제 레벨 평균 내림.
+- 맛보기 폴백: `(목적, 레벨)` → 같은 레벨 `daily` → 가장 가까운 낮은 레벨 `daily` → 없으면 "준비 중" 화면. 폴백은 개발 콘솔에만 기록.
+
+## 오늘의 학습 흐름 (M1-B-1)
+```
+/home/ [학습 시작] → /learn/session/
+  → rpc ssong_start_session(DAILY_NEW_WORDS)   서버: 설정(lang, level, purpose)으로 신규 단어 선정 → 세션 저장
+       ├ ok        → 카드 N장(TTS) → 뜻 고르기 N문제(보기: 같은 레벨 먼저, 모자라면 가까운 레벨) → [결과 보기]
+       │              → rpc ssong_submit_answers(session_id, [{word_id, is_correct}])  서버: 세션 단어와 정확히 일치·1회만 → 로그 저장
+       │              → 결과(정답 수, 틀린 단어) → [한 세트 더] / [홈으로]
+       ├ exhausted → "준비된 단어를 모두 학습했어요" + 수준·목적 바꾸기 (단어는 있으나 모두 학습)
+       ├ no_content → "이 수준의 단어는 준비 중이에요" + 수준·목적 바꾸기 (이 lang·level 단어 0건)
+       └ no_settings → /me/settings/
+```
+- 새로고침: 서버가 "설정 변경 이후 만든 12시간 이내 미제출 세션"을 다시 돌려준다(`resumed`). 화면은 같은 단어로 첫 카드부터 다시 시작한다(진행 위치는 저장하지 않음).
+- `AppShell`(`(app)/layout.tsx`)이 로그인 가드, 서버 설정 로드(게스트 값 이관 포함), 설정 없음 → `/me/settings/` 이동, 하단 탭을 맡는다. 탭 이동 사이에 설정을 다시 읽지 않는다.
+- 오늘 학습 수: `ssong_study_logs`를 **한국 시간(KST, UTC+9) 자정** 이후로 센다(`src/lib/learn/day.ts`, 기기 시간대와 무관, 본인 행만 RLS).
+- 게스트 값 이관: `AppShell`이 `loadSettingsAndMigrateGuest`(M1-B-0 TempHome과 같은 함수)로 서버 설정을 읽는다. 서버 설정이 없고 게스트 대기 값이 완전하면 저장(가입 직후 이관 실패 재시도), 서버 설정이 있으면 덮어쓰지 않고 대기 값만 버린다.
+- 효과음: Web Audio로 짧은 음을 만든다(파일 없음). 정답·오답 버튼 클릭 안에서만 재생(iOS 자동 재생 제한).
 
 ## 정적 export 제약 (GitHub Pages)
 사용하지 않는 것: API Routes/Route Handlers, SSR, middleware, 서버 액션, `next/image` 서버 최적화(`images.unoptimized: true` 사용).
@@ -95,11 +153,20 @@ interface Scheduler { next(state: CardState, grade: Grade, now: Date): CardState
 ```
 
 ## 데이터 모델
-### 적용 대상 (M1-A, `supabase/migrations/20261201000000_ssong_auth_invite.sql` 적용됨, `20261201010000_ssong_register.sql` 적용됨)
+### 적용 대상 (M1-A, `supabase/migrations/20261201000000_ssong_auth_invite.sql` 적용됨, `20261201010000_ssong_register.sql` 적용됨, `20261202000000_ssong_user_settings.sql` 적용됨, `20261203000000_ssong_learning.sql` 적용됨)
 | 객체 | 내용 | 접근 |
 |---|---|---|
 | `ssong_profiles` | `user_id`(PK, auth.users 참조, on delete cascade), `nickname`(형식 check, `lower(nickname)` 유니크 인덱스), `created_at` | RLS: authenticated 본인 행 SELECT만. INSERT/UPDATE/DELETE 정책·권한 없음 |
 | `ssong_register(p_nickname)` | 자유 가입(D-037). SECURITY DEFINER, `search_path=''`. 결과 텍스트 코드: `ok`/`not_authenticated`/`already_registered`/`invalid_nickname`/`nickname_taken`. 동시 가입 unique_violation 처리 | EXECUTE는 authenticated만 |
+| `ssong_user_settings` (M1-B-0, 적용됨 2026-12-01) | `user_id`(PK, auth.users 참조, on delete cascade), `lang`(기본 'en'), `purpose`, `level`(smallint, 0~5 check), `updated_at`. `20261202000000_ssong_user_settings.sql` | RLS: authenticated 본인 행 SELECT만. INSERT/UPDATE/DELETE 정책·권한 없음 |
+| `ssong_save_settings(p_lang, p_purpose, p_level)` (M1-B-0, 적용됨 2026-12-01) | SECURITY DEFINER, `search_path=''`. 값 검증(lang en/ja/ko, purpose 5종, level 0~5) 후 upsert. 가입(프로필) 없는 사용자 거부. 결과 코드: `ok`/`not_authenticated`/`not_registered`/`invalid_lang`/`invalid_purpose`/`invalid_level` | EXECUTE는 authenticated만 |
+| `ssong_words` (M1-B-1, 적용됨 2026-12-01) | `id`(uuid), `content_key`(unique), `lang`, `level`(0~5), `word`, `meaning_ko`, `example`, `example_ko`, `created_at`. `20261203000000_ssong_learning.sql` | RLS: authenticated SELECT만 |
+| `ssong_word_tracks` (M1-B-1, 적용됨 2026-12-01) | `word_id`, `track`(daily/travel/business/exam), PK(word_id, track) | RLS: authenticated SELECT만 |
+| `ssong_study_sessions` (M1-B-1, 적용됨 2026-12-01) | 서버가 고른 세션 단어 `word_ids uuid[]`, 선정 당시 lang/level/purpose, `filled_from_daily`, `created_at`, `submitted_at` | RLS 켜고 정책 없음 + 권한 회수 → 클라이언트 접근 불가(RPC 전용) |
+| `ssong_study_logs` (M1-B-1, 적용됨 2026-12-01) | `id`, `user_id`, `word_id`, `session_id`, `quiz_type`('meaning_choice'), `is_correct`, `answered_at` | RLS: 본인 행 SELECT만. 쓰기는 RPC로만 |
+| `ssong_start_session(p_count)` (적용됨) | SECURITY DEFINER. 가입·설정 확인 → 이어하기 또는 신규 선정(트랙 → daily 채움) → 0개면 no_content(그 lang·level 단어 없음)/exhausted(모두 학습) → 세션 저장 → jsonb(status, session_id, resumed, filled_from_daily, words, distractors) | EXECUTE는 authenticated만 |
+| `ssong_submit_answers(p_session_id, p_answers)` (적용됨) | SECURITY DEFINER. 본인 세션·미제출·세션 단어와 정확히 같은 집합(각 1회)일 때만 로그 저장. 행 잠금으로 동시 제출 방지 | EXECUTE는 authenticated만 |
+| `ssong_session_payload(uuid, boolean)` (내부, 적용됨) | 세션 응답 jsonb 생성 | anon·authenticated·PUBLIC EXECUTE 회수(내부 호출 전용) |
 | `ssong_invite_codes` (휴면) | `code`(PK, 대문자·숫자만), `note`, `created_at`, `used_by`, `used_at`. 초대제 복귀용으로 보존, 현재 사용 안 함 | RLS 켜고 정책 없음 + anon/authenticated 권한 회수 → 클라이언트 접근 불가 |
 | `ssong_redeem_invite(p_code, p_nickname)` (휴면) | SECURITY DEFINER, `search_path=''`. 결과 텍스트 코드: `ok`/`not_authenticated`/`already_registered`/`invalid_nickname`/`nickname_taken`/`invalid_code`/`code_used` | EXECUTE는 authenticated만 |
 - (휴면 함수) 코드 사용 처리는 `UPDATE … WHERE used_by IS NULL RETURNING` 한 문장으로 원자적. 프로필 INSERT가 중복으로 실패하면 같은 블록이라 코드 사용도 함께 되돌린다.

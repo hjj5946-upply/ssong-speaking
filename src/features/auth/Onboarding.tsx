@@ -12,6 +12,7 @@ import {
   type RegisterResult,
 } from "@/lib/auth/signup";
 import { getSupabase } from "@/lib/supabase/client";
+import { migrateGuestAfterRegister } from "@/features/guest/migrate";
 import { useAuth } from "./AuthProvider";
 import { LoadingScreen, ProfileErrorScreen } from "./components";
 import { useAuthGate } from "./useAuthGate";
@@ -88,6 +89,8 @@ function OnboardingForm({ user, onSignOut }: { user: User; onSignOut: () => Prom
 
     if (data === "ok" || data === "already_registered") {
       if (data === "already_registered") setErrors({ form: REGISTER_MESSAGE.already_registered.text });
+      // 새 가입이면 게스트 때 고른 언어·목적·수준을 서버로 옮긴다 (실패해도 가입은 진행, 홈에서 재시도)
+      if (data === "ok") await migrateGuestAfterRegister();
       // 프로필이 생겼으므로 다시 읽으면 홈으로 이동한다
       await reloadProfile();
       return;

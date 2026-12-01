@@ -2,12 +2,16 @@
 
 친구·연인과 함께 쓰는 개인용 영어 학습 웹서비스. 듀오링고의 게임화·친구 경쟁과 말해보카의 개인별 어휘·반복 복습(SRS)을 결합해, 재미있게 경쟁하면서 실제 영어 실력을 높이는 것이 목표입니다. 반응이 좋으면 정식 론칭도 염두에 둡니다.
 
-> 현재 상태: **M1-A 구현(랜딩 + 카카오 로그인 + 자유 가입)**. 카카오 로그인 후 닉네임만 정하면 가입됩니다(초대 코드는 휴면). 아직 학습 기능은 없습니다.
+> 현재 상태: **M1-B-1 구현(오늘의 학습 루프, 마이그레이션 적용 완료, 정식 단어 시드 대기)**. 게스트 온보딩·맛보기(M1-B-0) → 카카오 로그인·닉네임 → 홈·하단 탭. 로그인 사용자는 서버가 고른 새 단어 10개를 카드·퀴즈로 학습하고 기록이 서버에 저장됩니다. 기본 폰트는 메이플스토리 OTF입니다.
 
 ## 지금 들어 있는 것
 | 기능 | 위치 |
 |---|---|
 | 랜딩(`/`) → 카카오 로그인 → 닉네임 가입(`/onboarding/`) → 임시 홈(`/home/`) | `src/features/auth/`, `src/app/` |
+| 게스트 온보딩 `/start/`(언어·목적·수준·짧은 테스트) → 맛보기 `/start/taste/` → 로그인 유도, 가입 후 설정 이관 | `src/features/guest/`, `src/lib/{guest,placement,taste}/` |
+| 정적 콘텐츠(레벨 테스트 문항, 맛보기 세트). 새 파일은 `index.ts`에 등록(누락 시 `npm test` 실패) | `content/` |
+| 로그인 영역: 하단 탭, 홈, 오늘의 학습 세션, 내 정보·학습 설정 | `src/app/(app)/`, `src/features/{app,learn}/`, `src/lib/learn/` |
+| 단어 시드 SQL 생성: `content/words/{lang}/{level}.json` → `npm run seed:words -- --out supabase/migrations/<타임스탬프>_ssong_words_seed.sql` (DB 접속 없음, 적용은 승인 후 db push) | `scripts/gen-word-seed.mjs` |
 | Supabase 클라이언트(공개 env 2개만), 닉네임 규칙·가입 결과 코드(순수 함수 + 테스트) | `src/lib/supabase/`, `src/lib/auth/` |
 | DB 마이그레이션(`ssong_profiles`, `ssong_invite_codes`, `ssong_redeem_invite`, RLS) | `supabase/migrations/` |
 | Next.js(App Router) + TypeScript strict, 정적 export, 하위 경로(basePath) 지원 | `next.config.ts` |
@@ -99,6 +103,8 @@ cd /tmp/site && python3 -m http.server 4173
 | `docs/06-open-issues.md` | 미정 사항과 리스크 |
 | `docs/07-invite-codes.md` | 초대 코드 발급·조회 SQL (총괄용, 휴면) |
 | `docs/m1a-manual-checklist.md` | M1-A 로그인·가입 수동 검증 체크리스트 |
+| `docs/m1b0-manual-checklist.md` | M1-B-0 게스트 온보딩·이관·실기기 수동 검증 체크리스트 |
+| `docs/m1b1-manual-checklist.md` | M1-B-1 폰트·오늘의 학습 수동 검증 체크리스트 |
 | `docs/prompts/M0.md` | M0 인수·검증 프롬프트 (Claude Code에 전달) |
 | `docs/m0-test-report.md` | M0 실기기 테스트 보고서 틀 (사용자가 채움) |
 

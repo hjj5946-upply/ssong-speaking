@@ -87,3 +87,37 @@ export function RepeatIcon(props: SVGProps<SVGSVGElement>) {
     </Svg>
   );
 }
+
+export function BackIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Svg width="22" height="22" {...props}>
+      <path d="M15 5l-7 7 7 7" />
+    </Svg>
+  );
+}
+
+export function HomeIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Svg width="22" height="22" {...props}>
+      <path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-8z" />
+    </Svg>
+  );
+}
+
+export function BookIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Svg width="22" height="22" {...props}>
+      <path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2V5z" />
+      <path d="M4 20a2 2 0 0 0 2 2h13v-4" />
+    </Svg>
+  );
+}
+
+export function UserIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Svg width="22" height="22" {...props}>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21a8 8 0 0 1 16 0" />
+    </Svg>
+  );
+}

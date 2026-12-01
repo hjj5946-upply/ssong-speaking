@@ -54,6 +54,17 @@
 }
 
 :root {
+  /* 국기 아이콘 전용 (실제 국기 색, 테마와 무관하게 고정). 국기 SVG 외에 쓰지 않는다. */
+  --flag-white: #ffffff;
+  --flag-black: #000000;
+  --flag-us-red: #b22234;
+  --flag-us-blue: #3c3b6e;
+  --flag-jp-red: #bc002d;
+  --flag-kr-red: #cd2e3a;
+  --flag-kr-blue: #0047a0;
+}
+
+:root {
   --radius-card: 12px;
   --radius-button: 12px;
   --radius-pill: 999px;
@@ -64,7 +75,12 @@
   --space-4: 16px;
   --space-5: 24px;
   --space-6: 32px;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR",
-    "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+  /* 기본 폰트: 메이플스토리(next/font 가 --font-maplestory 를 <html> 에 넣는다).
+     로드 전·실패 시, 그리고 폰트에 없는 글자(한자 등)는 시스템 한글 폰트로 표시한다. */
+  --font-sans: var(--font-maplestory, "Maplestory OTF"), -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+  /* 폰트에 있는 굵기만 쓴다 (Light 300, Bold 700). 다른 값은 가짜 굵게/다른 굵기로 대체된다. */
+  --font-weight-regular: 300;
+  --font-weight-bold: 700;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }

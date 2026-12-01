@@ -17,7 +17,14 @@ export function KakaoSymbol() {
   );
 }
 
-export function KakaoLoginButton({ disabled = false }: { disabled?: boolean }) {
+// label: 버튼 문구 (기본 "카카오로 시작하기"). 동작은 같다.
+export function KakaoLoginButton({
+  disabled = false,
+  label = "카카오로 시작하기",
+}: {
+  disabled?: boolean;
+  label?: string;
+}) {
   const { signInWithKakao } = useAuth();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -44,7 +51,7 @@ export function KakaoLoginButton({ disabled = false }: { disabled?: boolean }) {
         <span className="btn-kakao-symbol">
           <KakaoSymbol />
         </span>
-        <span className="btn-kakao-label">{pending ? "카카오로 이동 중…" : "카카오로 시작하기"}</span>
+        <span className="btn-kakao-label">{pending ? "카카오로 이동 중…" : label}</span>
       </button>
       {error ? (
         <p role="alert" className="notice notice-error">

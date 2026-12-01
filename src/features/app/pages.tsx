@@ -1,0 +1,210 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { OptionCard } from "@/components/OptionCard";
+import { useAuth } from "@/features/auth/AuthProvider";
+import { FlagIcon } from "@/features/guest/Flags";
+import { saveUserSettings } from "@/features/settings/api";
+import {
+  LANG_OPTIONS,
+  LEVEL_OPTIONS,
+  PURPOSE_OPTIONS,
+  levelLabel,
+  type LangId,
+  type Level,
+  type PurposeId,
+} from "@/lib/onboarding/options";
+import type { SaveSettingsResult } from "@/lib/settings/settings";
+import { SettingsSummaryCard, TodayCard } from "./Home";
+import { useApp } from "./AppShell";
+import { setSoundEnabled, useSoundEnabled } from "./sound";
+
+// 학습 탭: 오늘의 학습 시작
+export function LearnTab() {
+  return (
+    <main className="container">
+      <h1>학습</h1>
+      <TodayCard />
+    </main>
+  );
+}
+
+// 복습·랭킹: 준비 중
+export function ComingSoon({ title, body }: { title: string; body: string }) {
+  return (
+    <main className="container">
+      <h1>{title}</h1>
+      <section className="card placeholder">
+        <p className="option-card-title">준비 중이에요</p>
+        <p className="muted">{body}</p>
+      </section>
+    </main>
+  );
+}
+
+// 내 정보: 닉네임, 학습 설정, 효과음, 테마, 로그아웃
+export function MePage() {
+  const { profile } = useApp();
+  const { signOut } = useAuth();
+  const soundOn = useSoundEnabled();
+  return (
+    <main className="container">
+      <header className="stack">
+        <h1>내 정보</h1>
+        <p className="me-nickname">
+          <span className="muted">닉네임</span> <strong>{profile.nickname}</strong>
+        </p>
+      </header>
+
+      <SettingsSummaryCard />
+
+      <section className="card" aria-labelledby="prefs-title">
+        <h2 id="prefs-title">환경설정</h2>
+        <div className="pref-row">
+          <span id="sound-label">정답·오답 효과음</span>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={soundOn}
+            aria-labelledby="sound-label"
+            className="switch"
+            onClick={() => setSoundEnabled(!soundOn)}
+          >
+            <span className="switch-text">{soundOn ? "켬" : "끔"}</span>
+          </button>
+        </div>
+        <div className="stack">
+          <span>테마</span>
+          <ThemeToggle />
+        </div>
+      </section>
+
+      <button type="button" className="btn btn-block" onClick={() => void signOut()}>
+        로그아웃
+      </button>
+
+      <footer className="center muted small">폰트: 메이플스토리 (NEXON)</footer>
+    </main>
+  );
+}
+
+const SAVE_ERROR: Record<Exclude<SaveSettingsResult, "ok">, string> = {
+  not_authenticated: "로그인이 풀렸어요. 다시 로그인해 주세요.",
+  not_registered: "가입을 먼저 마쳐 주세요.",
+  invalid_lang: "선택할 수 없는 언어예요.",
+  invalid_purpose: "학습 목적을 다시 골라 주세요.",
+  invalid_level: "수준을 다시 골라 주세요.",
+};
+
+// 학습 설정 바꾸기 (첫 설정도 같은 화면)
+export function SettingsPage() {
+  const { settings, reloadSettings } = useApp();
+  const router = useRouter();
+  const current = settings?.status === "ready" ? settings.settings : null;
+  const firstTime = current === null;
+  const [lang, setLang] = useState<LangId>(current?.lang ?? "en");
+  const [purpose, setPurpose] = useState<PurposeId | null>(current?.purpose ?? null);
+  const [level, setLevel] = useState<Level | null>(current?.level ?? null);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const save = async () => {
+    if (!purpose || level === null) return;
+    setSaving(true);
+    setError(null);
+    const result = await saveUserSettings({ lang, purpose, level });
+    if (result !== "ok") {
+      setSaving(false);
+      setError(result === "error" ? "저장하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요." : SAVE_ERROR[result]);
+      return;
+    }
+    await reloadSettings();
+    router.push(firstTime ? "/home/" : "/me/");
+  };
+
+  return (
+    <main className="container step">
+      <header className="stack">
+        <h1>{firstTime ? "무엇을 배울지 정해 주세요" : "학습 설정"}</h1>
+        <p className="muted">
+          {firstTime
+            ? "고른 내용에 맞춰 오늘의 단어를 골라 드려요."
+            : "바꾸면 다음 학습부터 새 설정에 맞는 단어가 나와요."}
+        </p>
+      </header>
+
+      <section className="stack" aria-labelledby="set-lang">
+        <h2 id="set-lang">배울 언어</h2>
+        <div className="option-list" role="radiogroup" aria-labelledby="set-lang">
+          {LANG_OPTIONS.map((option) => (
+            <OptionCard
+              key={option.id}
+              selected={lang === option.id}
+              disabled={!option.available}
+              onSelect={() => setLang(option.id)}
+            >
+              <FlagIcon lang={option.id} size={32} />
+              <span className="option-card-text">
+                <span className="option-card-title" lang={option.id}>
+                  {option.nativeName}
+                </span>
+              </span>
+              {option.available ? null : <span className="chip chip-muted">준비 중</span>}
+            </OptionCard>
+          ))}
+        </div>
+      </section>
+
+      <section className="stack" aria-labelledby="set-purpose">
+        <h2 id="set-purpose">학습 목적</h2>
+        <div className="option-list" role="radiogroup" aria-labelledby="set-purpose">
+          {PURPOSE_OPTIONS.map((option) => (
+            <OptionCard key={option.id} selected={purpose === option.id} onSelect={() => setPurpose(option.id)}>
+              <span className="option-card-text">
+                <span className="option-card-title">{option.title}</span>
+                <span className="muted small">{option.body}</span>
+              </span>
+            </OptionCard>
+          ))}
+        </div>
+      </section>
+
+      <section className="stack" aria-labelledby="set-level">
+        <h2 id="set-level">수준</h2>
+        <div className="option-list" role="radiogroup" aria-labelledby="set-level">
+          {LEVEL_OPTIONS.map((option) => (
+            <OptionCard key={option.level} selected={level === option.level} onSelect={() => setLevel(option.level)}>
+              <span className="level-badge">{levelLabel(option.level)}</span>
+              <span className="option-card-text">
+                <span className="option-card-title">{option.body}</span>
+              </span>
+            </OptionCard>
+          ))}
+        </div>
+      </section>
+
+      <div className="step-footer stack">
+        {error ? (
+          <p role="alert" className="notice notice-error">
+            {error}
+          </p>
+        ) : null}
+        <button
+          type="button"
+          className="btn btn-brand btn-block btn-lg"
+          disabled={!purpose || level === null || saving}
+          onClick={() => void save()}
+        >
+          {saving ? "저장하는 중…" : "저장"}
+        </button>
+        {firstTime ? null : (
+          <button type="button" className="btn btn-block btn-lg" onClick={() => router.back()}>
+            취소
+          </button>
+        )}
+      </div>
+    </main>
+  );
+}
