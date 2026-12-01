@@ -1,19 +1,20 @@
 import type { MetadataRoute } from "next";
 import { BASE_PATH } from "@/lib/basePath";
+import { SITE_NAME, SITE_SHORT_DESCRIPTION } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "쏭스피킹",
-    short_name: "쏭스피킹",
-    description: "친구와 함께 꾸준히 영어를 늘리는 학습 서비스",
+    name: SITE_NAME,
+    short_name: SITE_NAME,
+    description: SITE_SHORT_DESCRIPTION,
     lang: "ko",
     start_url: `${BASE_PATH}/`,
     scope: `${BASE_PATH}/`,
     display: "standalone",
     orientation: "portrait",
-    background_color: "#fffbf0",
+    background_color: "#fbfaf7",
     theme_color: "#ffc83d",
     icons: [
       { src: `${BASE_PATH}/icons/icon-192.png`, sizes: "192x192", type: "image/png", purpose: "any" },

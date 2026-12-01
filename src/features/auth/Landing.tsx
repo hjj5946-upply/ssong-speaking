@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { BoltIcon, CheckIcon, FlameIcon, MicIcon, RepeatIcon, SpeakerIcon, UserIcon } from "@/components/Icons";
+import { BrandLogo } from "@/components/BrandLogo";
+import { BoltIcon, MicIcon, RepeatIcon, UserIcon } from "@/components/Icons";
 import { useAuth, type AuthState } from "./AuthProvider";
 import { WELCOME_ROUTE } from "@/features/guest/routes";
 
@@ -34,7 +35,10 @@ export function Landing() {
   return (
     <div className="landing">
       <header className="landing-top">
-        <span className="brand-mark">쏭스피킹</span>
+        <span className="brand-mark">
+          <BrandLogo height={32} />
+          쏭스피킹
+        </span>
         <div className="theme-compact">
           <ThemeToggle />
         </div>
@@ -42,6 +46,8 @@ export function Landing() {
 
       <main>
         <section className="landing-hero" aria-labelledby="hero-title">
+          <HeroMark />
+
           <div className="landing-hero-text">
             <span className="chip chip-info landing-eyebrow">
               <BoltIcon width={14} height={14} />
@@ -60,8 +66,6 @@ export function Landing() {
               </Link>
             </div>
           </div>
-
-          <HeroPreview />
         </section>
 
         <section className="landing-section" aria-labelledby="features-title">
@@ -104,45 +108,33 @@ export function Landing() {
         </section>
       </main>
 
-      <footer className="center landing-footer">
-        <Link href="/lab/speech/" className="small">
-          음성 실험실
-        </Link>
+      <footer className="landing-footer">
+        <nav className="legal-links" aria-label="약관">
+          <Link href="/legal/terms/" className="small">
+            이용약관
+          </Link>
+          <span className="legal-links-sep" aria-hidden="true">
+            ·
+          </span>
+          <Link href="/legal/privacy/" className="small">
+            개인정보 처리방침
+          </Link>
+        </nav>
+        <p className="small muted">© 2026 쏭스피킹</p>
       </footer>
     </div>
   );
 }
 
-// 히어로 오른쪽(모바일에서는 아래)의 학습 화면 미리보기. 장식용이라 보조기기에는 숨긴다.
-function HeroPreview() {
+// 히어로 왼쪽(모바일에서는 위)의 메인 로고. 떠오르듯 위아래로 움직인다.
+// 원본 public/images/ssong_logo.png(174KB)를 WebP 로 줄인 파일을 쓴다 (npm run icons 로 생성).
+// 움직임은 prefers-reduced-motion 에서 전역 규칙이 모두 끈다.
+function HeroMark() {
   return (
-    <div className="hero-preview" aria-hidden="true">
-      <div className="card hero-preview-card">
-        <div className="row row-between">
-          <span className="chip chip-streak">
-            <FlameIcon width={14} height={14} />
-            7일 연속
-          </span>
-          <span className="chip chip-brand">+10 XP</span>
-        </div>
-        <div className="progress">
-          <span style={{ width: "60%" }} />
-        </div>
-        <p className="hero-preview-word">
-          commute
-          <span className="hero-preview-speaker">
-            <SpeakerIcon width={18} height={18} />
-          </span>
-        </p>
-        <div className="choice-list">
-          <span className="choice choice-correct">
-            통근하다
-            <CheckIcon width={18} height={18} />
-          </span>
-          <span className="choice">계산하다</span>
-          <span className="choice">약속하다</span>
-        </div>
-      </div>
+    <div className="hero-mark">
+      <span className="hero-mark-float">
+        <BrandLogo height={667} alt="쏭스피킹 로고" priority />
+      </span>
     </div>
   );
 }

@@ -10,6 +10,7 @@ import { LoadingScreen, ProfileErrorScreen } from "@/features/auth/components";
 import { useRequireAuth } from "@/features/auth/useAuthGate";
 import { loadSettingsAndMigrateGuest, type SettingsLoad } from "@/features/guest/migrate";
 import type { UserSettings } from "@/lib/settings/settings";
+import { BrandLogo } from "@/components/BrandLogo";
 
 // 로그인·가입을 마친 사용자 영역(홈/학습/복습/랭킹/내 정보) 공통 틀.
 // - 비로그인·가입 전이면 랜딩/닉네임 화면으로 (useRequireAuth)
@@ -58,6 +59,7 @@ function MainNav({ pathname }: { pathname: string }) {
   return (
     <nav className="tabbar" aria-label="주요 메뉴">
       <Link href="/" className="tabbar-brand">
+        <BrandLogo height={30} />
         쏭스피킹
       </Link>
       {TABS.map((tab) => {

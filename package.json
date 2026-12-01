@@ -12,7 +12,9 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "seed:words": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/gen-word-seed.mjs"
+    "seed:words": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/gen-word-seed.mjs",
+    "og:image": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/gen-og-image.mjs",
+    "icons": "node scripts/gen-icons.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

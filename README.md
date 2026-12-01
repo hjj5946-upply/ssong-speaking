@@ -16,8 +16,12 @@
 | DB 마이그레이션(`ssong_profiles`, `ssong_invite_codes`, `ssong_redeem_invite`, RLS) | `supabase/migrations/` |
 | Next.js(App Router) + TypeScript strict, 정적 export, 하위 경로(basePath) 지원 | `next.config.ts` |
 | 디자인 토큰(라이트/다크 색 변수)과 테마 전환(라이트·다크·시스템, 기본 라이트, 깜빡임 방지) | `src/styles/tokens.css`, `src/lib/theme.ts`, `src/components/ThemeToggle.tsx` |
-| PWA 기본: manifest, 임시 아이콘, 최소 service worker(오프라인 캐싱 없음) | `src/app/manifest.ts`, `public/sw.js`, `public/icons/` |
-| 음성 실험 페이지 `/lab/speech`: 듣기(TTS), 말하기 인식(STT), 일치율, 진단 정보, 결과 복사 | `src/features/speech-lab/`, `src/lib/speech/` |
+| PWA 기본: manifest, 앱 아이콘(심볼 로고에서 생성, `npm run icons`), 최소 service worker(오프라인 캐싱 없음) | `src/app/manifest.ts`, `public/sw.js`, `public/icons/`, `scripts/gen-icons.mjs` |
+| 음성 실험 페이지 `/lab/speech`: 듣기(TTS), 말하기 인식(STT), 일치율, 진단 정보, 결과 복사 (실기기 진단용. 화면 링크 없이 주소로만 접근) | `src/features/speech-lab/`, `src/lib/speech/` |
+| 이용약관 `/legal/terms`, 개인정보 처리방침 `/legal/privacy` (랜딩 최하단에서 연결) | `src/app/legal/`, `src/features/legal/` |
+| SEO·공유 카드: 제목·설명·키워드, 카카오톡 등 OG/트위터 카드, 페이지별 canonical | `src/lib/site.ts`, `src/app/layout.tsx` |
+| 공유 카드 이미지 `public/og.png` (1200×630, `npm run og:image` 로 재생성) | `scripts/gen-og-image.mjs` |
+| `sitemap.xml`, `robots.txt` (공개 페이지만 색인, 로그인 영역 제외) | `src/app/sitemap.ts`, `src/app/robots.ts` |
 | 문장 일치율 계산(순수 함수)과 단위 테스트 | `src/lib/similarity/` |
 | GitHub Pages 자동 배포 워크플로 | `.github/workflows/deploy.yml` |
 
@@ -74,8 +78,13 @@ cd /tmp/site && python3 -m http.server 4173
 2. 저장소 **Settings → Pages → Source**를 **GitHub Actions**로 설정합니다.
    - **Settings → Secrets and variables → Actions → Variables**에 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`를 등록합니다(공개용 값이라 Variables 사용). `DATABASE_URL`은 등록하지 않습니다.
 3. `main` 브랜치에 푸시하면 `.github/workflows/deploy.yml`이 lint·타입 검사·테스트·빌드를 거쳐 배포합니다. 빌드 때 `NEXT_PUBLIC_BASE_PATH`가 `/저장소명`으로 자동 설정됩니다.
-4. 배포가 끝나면 `https://<아이디>.github.io/<저장소명>/` 으로 접속합니다. 음성 실험은 `/lab/speech/` 입니다.
+4. 배포가 끝나면 `https://<아이디>.github.io/<저장소명>/` 으로 접속합니다. 음성 실험 페이지는 화면 링크가 없으므로 `/lab/speech/` 주소로 직접 엽니다.
 5. 저장소 이름이 `<아이디>.github.io` 인 사용자 사이트라면 워크플로의 `NEXT_PUBLIC_BASE_PATH` 값을 빈 값으로 바꿉니다.
+
+### 검색·공유(SEO) 메모
+- 공유 카드·sitemap 의 절대 주소는 빌드 변수 `NEXT_PUBLIC_SITE_URL` 로 정해집니다. 워크플로가 `actions/configure-pages` 의 `base_url`(예: `https://<아이디>.github.io/<저장소명>/`)을 자동으로 넣으므로 따로 등록할 값은 없습니다. 로컬에서는 비어 있으면 `http://localhost:3000` 으로 봅니다.
+- 카카오톡 공유 이미지를 직접 만든 것으로 바꾸려면 `public/og.png`(1200×630, 2MB 이하)를 덮어쓰면 됩니다. 카카오톡은 이미지를 캐시하므로, 바꾼 뒤에는 [카카오 디벨로퍼스 도구](https://developers.kakao.com/tool/clear/og)에서 캐시를 지워야 바로 반영됩니다.
+- `robots.txt` 는 하위 경로 배포(`/<저장소명>/robots.txt`)에서는 크롤러가 읽는 위치(호스트 루트)가 아닙니다. 색인을 본격적으로 관리하려면 사용자 사이트(`<아이디>.github.io`)나 별도 도메인이 필요합니다. 그 전에는 Google Search Console 에 `sitemap.xml` 주소를 직접 등록하세요.
 
 ## 한눈에 보기
 | 항목 | 내용 |

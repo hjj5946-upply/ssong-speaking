@@ -39,10 +39,12 @@ src/
       review/ ranking/   준비 중 화면
       me/                /me/ 내 정보(닉네임, 설정 요약, 효과음, 테마, 로그아웃), me/settings/ 학습 설정(첫 설정 겸용)
     start/               게스트 온보딩: / (언어), purpose/, level/, test/(짧은 테스트), taste/(맛보기), done/(종료)
-    lab/speech/          음성 실험 페이지(M0)
+    lab/speech/          음성 실험 페이지(M0 진단용. 화면 링크 없음, 주소로만 접근)
+    legal/               /legal/terms/ 이용약관, /legal/privacy/ 개인정보 처리방침 (랜딩 최하단에서 연결)
     manifest.ts, icon.png, apple-icon.png
+    sitemap.ts, robots.ts  검색 엔진용 sitemap.xml / robots.txt (정적 생성)
     fonts.ts             next/font/local 로 메이플스토리 OTF(src/fonts/) 로드 → --font-maplestory
-  components/            Icons, ThemeToggle, RegisterServiceWorker
+  components/            Icons, ThemeToggle, RegisterServiceWorker, BrandSymbol(심볼 로고 이미지)
   features/
     auth/                AuthProvider(세션·프로필 Context), useAuthGate/useRequireAuth(화면 분기),
                          Landing, AuthCallback, Onboarding, TempHome, components(카카오 버튼, 로딩, 오류)
@@ -53,11 +55,13 @@ src/
     learn/               StudySession(카드 → 퀴즈 → 제출 → 결과), api(start/submit RPC, 오늘 학습 수)
     auth/TempHome.tsx    (미사용, M1-B-0 커밋 후 삭제 예정)
     speech-lab/          SpeechLab.tsx (음성 실험 화면)
+    legal/               LegalDoc(약관·방침 공통 틀), constants(서비스명·시행일·문의 창구)
   lib/
     auth/signup.ts       닉네임 검증·가입 결과 코드(순수 함수, DB 규칙과 동일) + 단위 테스트. 초대 코드 함수는 미사용(초대제 복귀용)
     supabase/client.ts   Supabase 브라우저 클라이언트 단일 인스턴스(공개 env 2개만 사용, 없으면 null)
     onboarding/options.ts 언어·목적·수준 식별자와 문구 (DB 검증 목록과 동일)
     guest/state.ts       게스트 상태 스키마(버전 1)·파싱·단계 판단·이관 대기 값 + 테스트
+    site.ts              사이트 제목·설명·키워드·배포 주소(NEXT_PUBLIC_SITE_URL)와 공유 카드(OG) 공통값
     placement/           레벨 테스트: staircase.ts(PlacementAlgorithm 인터페이스 + 계단식 구현), questions.ts(출제·보기·형식 검사) + 테스트
     taste/content.ts     맛보기 형식 검사, 폴백 규칙(resolveTasteKey), 퀴즈 생성 + 테스트
     settings/settings.ts 서버 설정 행 파싱, 저장 결과 코드
@@ -74,8 +78,9 @@ content/                 정적 학습 콘텐츠(빌드 때 번들, 서버 요�
   words/{lang}/{level}.json  로그인 학습용 단어(기획자 제공 예정) → npm run seed:words 로 SQL 생성
 scripts/gen-word-seed.mjs 단어 시드 SQL 생성(로컬 전용, DB 접속 없음. Node 타입 제거 실행으로 src/lib/learn/wordSeed.ts 사용)
 supabase/migrations/     DB 마이그레이션 SQL (ssong_ 객체만)
-public/                  sw.js, icons/, .nojekyll
-scripts/gen-icons.py     임시 아이콘 생성 (Pillow 필요)
+public/                  sw.js, icons/, images/symbol_logo.png(심볼 로고 원본), og.png(공유 카드), .nojekyll
+scripts/gen-icons.mjs    심볼 로고(public/images/symbol_logo.png) → 앱 아이콘 5개 생성 (npm run icons)
+scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run og:image)
 .github/workflows/deploy.yml
 ```
 사용 버전: Next 16.4.x, React 19.3.x, TypeScript 5.9.x, ESLint 9.39.x, Vitest 5.1.x, @supabase/supabase-js 2.120.x, Node 22.12 이상.

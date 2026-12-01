@@ -7,7 +7,7 @@ export const DEFAULT_THEME_SETTING: ThemeSetting = "light";
 
 // 브라우저 주소창/상태바 색 (배경 토큰과 같은 값)
 export const THEME_COLORS: Record<ResolvedTheme, string> = {
-  light: "#fffbf0",
+  light: "#fbfaf7",
   dark: "#15131a",
 };
 
