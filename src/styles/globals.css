@@ -334,3 +334,166 @@ details summary {
     transition: none !important;
   }
 }
+
+/* ── 인증·랜딩 (M1-A) ── */
+input.input {
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  padding: 0 var(--space-3);
+  min-height: var(--tap-size);
+  width: 100%;
+}
+
+input.input[aria-invalid="true"] {
+  border-color: var(--color-wrong);
+}
+
+.input-code {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field-error {
+  color: var(--color-wrong);
+  font-size: 14px;
+}
+
+.notice {
+  padding: var(--space-3);
+  border-radius: var(--radius-button);
+  font-size: 14px;
+}
+
+.notice-error {
+  background: var(--color-wrong-bg);
+  color: var(--color-wrong);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.center {
+  text-align: center;
+}
+
+.center-screen {
+  min-height: 70vh;
+  justify-content: center;
+  align-items: stretch;
+  text-align: center;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 3px solid var(--color-track);
+  border-top-color: var(--color-brand);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 카카오 로그인 버튼: 카카오 가이드 색만 --kakao-* 토큰으로 예외 사용 */
+.btn-kakao {
+  background: var(--kakao-bg);
+  color: var(--kakao-label);
+  border-color: transparent;
+  border-radius: var(--radius-button);
+  position: relative;
+}
+
+.btn-kakao-symbol {
+  display: inline-flex;
+  color: var(--kakao-symbol);
+}
+
+.btn-kakao-label {
+  color: var(--kakao-label);
+}
+
+.landing {
+  gap: var(--space-5);
+}
+
+.landing-top {
+  flex-wrap: nowrap;
+}
+
+.brand-mark {
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.theme-compact {
+  width: 186px;
+  font-size: 13px;
+}
+
+.landing-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+}
+
+.landing-hero h1 {
+  font-size: 28px;
+}
+
+.feature-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.feature {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.feature h2 {
+  font-size: 16px;
+}
+
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-bg);
+  color: var(--color-on-accent-bg);
+}
+
+.placeholder {
+  border-style: dashed;
+  min-height: 120px;
+  justify-content: center;
+  text-align: center;
+}

@@ -35,6 +35,10 @@ jobs:
         run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+          # 저장소 Settings → Secrets and variables → Actions → Variables 에 등록한 공개용 값 (anon 키는 공개 전제)
+          # DATABASE_URL 등 비밀 값은 CI 에 넣지 않는다.
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
 
       - uses: actions/configure-pages@v5
 

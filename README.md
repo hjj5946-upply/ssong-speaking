@@ -2,15 +2,17 @@
 
 친구·연인과 함께 쓰는 개인용 영어 학습 웹서비스. 듀오링고의 게임화·친구 경쟁과 말해보카의 개인별 어휘·반복 복습(SRS)을 결합해, 재미있게 경쟁하면서 실제 영어 실력을 높이는 것이 목표입니다. 반응이 좋으면 정식 론칭도 염두에 둡니다.
 
-> 현재 상태: **M0 뼈대 제공 완료** (기획자가 만든 실행 가능한 기본 구성). 다음은 Claude Code의 인수·검증, GitHub Pages 실배포, 그리고 갤럭시·아이폰 실기기 음성 테스트입니다. 아직 학습 기능은 없습니다.
+> 현재 상태: **M1-A 구현(랜딩 + 카카오 로그인 + 자유 가입)**. 카카오 로그인 후 닉네임만 정하면 가입됩니다(초대 코드는 휴면). 아직 학습 기능은 없습니다.
 
-## 지금 들어 있는 것 (M0)
+## 지금 들어 있는 것
 | 기능 | 위치 |
 |---|---|
+| 랜딩(`/`) → 카카오 로그인 → 닉네임 가입(`/onboarding/`) → 임시 홈(`/home/`) | `src/features/auth/`, `src/app/` |
+| Supabase 클라이언트(공개 env 2개만), 닉네임 규칙·가입 결과 코드(순수 함수 + 테스트) | `src/lib/supabase/`, `src/lib/auth/` |
+| DB 마이그레이션(`ssong_profiles`, `ssong_invite_codes`, `ssong_redeem_invite`, RLS) | `supabase/migrations/` |
 | Next.js(App Router) + TypeScript strict, 정적 export, 하위 경로(basePath) 지원 | `next.config.ts` |
 | 디자인 토큰(라이트/다크 색 변수)과 테마 전환(라이트·다크·시스템, 기본 라이트, 깜빡임 방지) | `src/styles/tokens.css`, `src/lib/theme.ts`, `src/components/ThemeToggle.tsx` |
 | PWA 기본: manifest, 임시 아이콘, 최소 service worker(오프라인 캐싱 없음) | `src/app/manifest.ts`, `public/sw.js`, `public/icons/` |
-| 홈 화면(토큰 미리보기) | `src/app/page.tsx` |
 | 음성 실험 페이지 `/lab/speech`: 듣기(TTS), 말하기 인식(STT), 일치율, 진단 정보, 결과 복사 | `src/features/speech-lab/`, `src/lib/speech/` |
 | 문장 일치율 계산(순수 함수)과 단위 테스트 | `src/lib/similarity/` |
 | GitHub Pages 자동 배포 워크플로 | `.github/workflows/deploy.yml` |
@@ -26,6 +28,28 @@ npm run typecheck  # 타입 검사
 npm test           # 단위 테스트
 npm run build      # 정적 export → out/ 폴더 생성
 ```
+
+### 환경변수 (`.env.local`)
+`.env.example`을 복사해 `.env.local`을 만들고 값을 채웁니다. `.env.local`은 커밋되지 않습니다.
+
+| 이름 | 용도 |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | 화면에서 쓰는 Supabase 공개용 값. 비어 있어도 앱은 뜨고 랜딩에 "로그인 설정이 준비되지 않았어요" 안내가 나옵니다 |
+| `DATABASE_URL` | **로컬 전용.** 마이그레이션 적용에만 사용. CI·문서·커밋에 넣지 않습니다 |
+
+### DB 마이그레이션 (총괄만, 로컬에서)
+Supabase 프로젝트를 다른 토이 프로젝트와 같이 쓰므로 `CLAUDE.md`의 **8. 공유 DB 규칙**을 반드시 따릅니다. 적용은 승인 후 아래 한 가지 방법으로만 합니다.
+```bash
+set -a; . ./.env.local; set +a          # DATABASE_URL 을 현재 셸에만 불러오기 (값을 출력하지 않기)
+npx supabase db push --db-url "$DATABASE_URL"
+```
+초대 코드는 휴면 상태입니다(초대제 복귀 시 `docs/07-invite-codes.md` 참고).
+
+### 카카오 로그인 설정 (총괄)
+1. 카카오 디벨로퍼스: 카카오 로그인 활성화, Redirect URI에 `https://<프로젝트>.supabase.co/auth/v1/callback`, 동의항목은 닉네임·프로필 사진만.
+2. Supabase → Authentication → Providers → Kakao 활성화(REST API 키, Client Secret), "Allow users without an email" 켜기.
+3. Supabase → Authentication → URL Configuration → **Redirect URLs에 추가**(Site URL은 바꾸지 않음): `http://localhost:3000/auth/callback/`, `https://<아이디>.github.io/<저장소명>/auth/callback/`.
+4. 수동 검증 체크리스트: `docs/m1a-manual-checklist.md`.
 
 - 개발 서버(`npm run dev`)에서는 service worker가 꺼져 있습니다. PWA 설치 동작은 `npm run build` 결과를 서버로 띄워 확인하세요.
 - 마이크는 **HTTPS 또는 localhost**에서만 동작합니다. 폰으로 테스트하려면 GitHub Pages 배포 주소를 쓰는 것이 가장 간단합니다.
@@ -44,6 +68,7 @@ cd /tmp/site && python3 -m http.server 4173
 ## 배포 (GitHub Pages)
 1. GitHub에서 **퍼블릭 저장소**를 만들고 이 폴더의 내용을 올립니다. (GitHub Pages는 퍼블릭 저장소에서 무료입니다.)
 2. 저장소 **Settings → Pages → Source**를 **GitHub Actions**로 설정합니다.
+   - **Settings → Secrets and variables → Actions → Variables**에 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`를 등록합니다(공개용 값이라 Variables 사용). `DATABASE_URL`은 등록하지 않습니다.
 3. `main` 브랜치에 푸시하면 `.github/workflows/deploy.yml`이 lint·타입 검사·테스트·빌드를 거쳐 배포합니다. 빌드 때 `NEXT_PUBLIC_BASE_PATH`가 `/저장소명`으로 자동 설정됩니다.
 4. 배포가 끝나면 `https://<아이디>.github.io/<저장소명>/` 으로 접속합니다. 음성 실험은 `/lab/speech/` 입니다.
 5. 저장소 이름이 `<아이디>.github.io` 인 사용자 사이트라면 워크플로의 `NEXT_PUBLIC_BASE_PATH` 값을 빈 값으로 바꿉니다.
@@ -56,7 +81,7 @@ cd /tmp/site && python3 -m http.server 4173
 | 게임화 | XP, 연속 출석, 주간 친구 랭킹 (이후 1:1 대결, 리그) |
 | 트랙 | 영어 일상 회화, 토익형 대비 (일본어는 구조만 대비) |
 | 플랫폼 | 모바일 우선 웹(PWA), 갤럭시·아이폰 모두 지원 |
-| 기술 | TypeScript, Next.js(정적 export), Supabase(Postgres, 인증) — Supabase는 M1부터 |
+| 기술 | TypeScript, Next.js(정적 export), Supabase(Postgres, 카카오 로그인) — 기존 토이 프로젝트와 공유, `ssong_` 접두어 |
 | 호스팅 | 초기 GitHub Pages(퍼블릭 저장소) → 도메인 구입 후 Cloudflare Pages |
 | 테마 | 라이트(기본) / 다크 / 시스템, 메인 색 버터 옐로 `#FFC83D` |
 
@@ -72,6 +97,8 @@ cd /tmp/site && python3 -m http.server 4173
 | `docs/04-design-system.md` | 색·테마·레이아웃 규칙 |
 | `docs/05-prompt-templates.md` | 프롬프트·보고 형식 |
 | `docs/06-open-issues.md` | 미정 사항과 리스크 |
+| `docs/07-invite-codes.md` | 초대 코드 발급·조회 SQL (총괄용, 휴면) |
+| `docs/m1a-manual-checklist.md` | M1-A 로그인·가입 수동 검증 체크리스트 |
 | `docs/prompts/M0.md` | M0 인수·검증 프롬프트 (Claude Code에 전달) |
 | `docs/m0-test-report.md` | M0 실기기 테스트 보고서 틀 (사용자가 채움) |
 

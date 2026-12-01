@@ -3,6 +3,7 @@ import "@/styles/tokens.css";
 import "@/styles/globals.css";
 import { themeInitScript, THEME_COLORS } from "@/lib/theme";
 import { RegisterServiceWorker } from "@/components/RegisterServiceWorker";
+import { AuthProvider } from "@/features/auth/AuthProvider";
 
 export const metadata: Metadata = {
   title: { default: "쏭스피킹", template: "%s · 쏭스피킹" },
@@ -28,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
-        {children}
+        <AuthProvider>{children}</AuthProvider>
         <RegisterServiceWorker />
       </body>
     </html>

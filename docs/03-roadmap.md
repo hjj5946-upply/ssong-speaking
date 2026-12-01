@@ -20,7 +20,22 @@ M0 관문(Gate): 테스트 결과로 아래 중 하나를 결정한다.
 3. 아이폰 전반이 불안정 → 녹음 후 외부 음성 인식 API 방식으로 설계 변경 (서버 로직·비용 논의 필요)
 
 ## M1. 가입과 단어 학습
-- 초대 코드 가입·로그인(Supabase Auth, 초대 검증은 DB 함수)
+### M1-A. 랜딩 + 카카오 로그인 + 자유 가입(닉네임)
+- [x] 랜딩(`/`)과 로그인 상태별 분기, 테마 토글, 음성 실험실 링크 유지
+- [x] 카카오 로그인(Supabase Auth OAuth, PKCE), `/auth/callback/` 처리·오류 안내
+- [x] `/onboarding/` 초대 코드 + 닉네임 가입, 오류 구분 안내
+- [x] 자유 가입 전환: `/onboarding/` 닉네임만, `ssong_register` RPC 사용, 초대 코드 휴면(D-037)
+- [x] 마이그레이션 SQL 작성 (`20261201010000_ssong_register.sql`)
+- [x] 자유 가입 마이그레이션 적용 (2026-12-01, 로컬 `db push`)
+- [x] `/home/` 임시 홈 + 로그아웃, `useRequireAuth` 가드
+- [x] 닉네임 검증·초대 코드 정규화 순수 함수 + 단위 테스트
+- [x] 마이그레이션 SQL 작성 (`ssong_profiles`, `ssong_invite_codes`, `ssong_redeem_invite`, RLS)
+- [x] 마이그레이션 적용 (2026-12-01, 로컬 `db push`)
+- [ ] 카카오·Supabase 설정 후 수동 검증(`docs/m1a-manual-checklist.md`, 총괄 수행)
+- [ ] GitHub Actions Variables 등록 후 배포 환경 로그인 확인
+
+### M1 나머지
+- ~~초대 코드 가입·로그인~~ → M1-A
 - 레벨 선택(또는 간단한 레벨 테스트), 단어 카드 학습, 퀴즈
 - 하단 탭 5개 뼈대, 환경설정(테마, 효과음)
 - 선행: M1 직전 데이터 설계 회의, Supabase 프로젝트 생성

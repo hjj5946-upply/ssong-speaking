@@ -47,6 +47,13 @@
 }
 
 :root {
+  /* 카카오 로그인 버튼 전용 (카카오 디자인 가이드 색, 테마와 무관하게 고정). 다른 곳에 쓰지 않는다. */
+  --kakao-bg: #fee500;
+  --kakao-symbol: #000000;
+  --kakao-label: rgba(0, 0, 0, 0.85);
+}
+
+:root {
   --radius-card: 12px;
   --radius-button: 12px;
   --radius-pill: 999px;
