@@ -69,7 +69,9 @@ Supabase 프로젝트는 총괄의 다른 토이 프로젝트와 공유한다. �
 - **적용 수단은 하나뿐**: 마이그레이션은 로컬에서만, `.env.local`의 `DATABASE_URL`(총괄이 직접 입력)로 `npx supabase db push --db-url "$DATABASE_URL"` 방식으로 적용한다. 이 외의 원격 접속 수단(`supabase login`/`link`, 대시보드 토큰, service_role 키)은 쓰지 않는다.
 - **안전 규칙**
   1. 마이그레이션 SQL은 `ssong_` 접두어 객체의 CREATE/정책/함수만 포함한다. 그 외 객체에 대한 DROP/ALTER/TRUNCATE/DELETE를 쓰지 않는다.
+     - `ssong_` 테이블에 대한 데이터 INSERT/upsert는 허용한다 (DELETE/UPDATE는 별도 승인).
   2. 적용 전에 (a) 실행할 SQL 전문, (b) 만들어지는 객체 목록을 먼저 출력하고 멈춘다. 총괄의 승인 문장("적용해")을 받은 뒤에만 `db push`를 실행한다.
+     - `db push`는 총괄 승인 후에만 `--yes`를 붙여 실행한다.
   3. `db reset`, `db pull`, `migration repair`, `db push --include-all`은 금지. 원격 이력 충돌 등 예상 밖 오류가 나면 고치지 말고 오류 전문과 함께 보고한다.
   4. 적용 후 `ssong_` 테이블의 RLS 활성 여부와 기존 토이 테이블이 변하지 않았음을 조회로 확인해 보고한다(읽기 쿼리만).
 - **`DATABASE_URL` 취급**: `.env.local`에만 둔다. `.gitignore`에 `.env*.local`이 포함되어 있어야 하며, GitHub Actions/배포 설정/문서/로그/커밋 어디에도 넣지 않는다. 변수명에 `NEXT_PUBLIC_`을 붙이지 않는다.

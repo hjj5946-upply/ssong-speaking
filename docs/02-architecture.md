@@ -47,13 +47,12 @@ src/
   components/            Icons, ThemeToggle, RegisterServiceWorker, BrandSymbol(심볼 로고 이미지)
   features/
     auth/                AuthProvider(세션·프로필 Context), useAuthGate/useRequireAuth(화면 분기),
-                         Landing, AuthCallback, Onboarding, TempHome, components(카카오 버튼, 로딩, 오류)
+                         Landing, AuthCallback, Onboarding, components(카카오 버튼, 로딩, 오류)
     guest/               게스트 온보딩 화면(steps, PlacementTest, Taste, GuestDone, StepLayout, Flags),
                          storage(localStorage 저장소 훅), useGuestGate(가드), routes, migrate(로그인 후 이관), useTts
     settings/            api.ts — ssong_user_settings 조회, ssong_save_settings RPC 호출
     app/                 AppShell(가드·설정 컨텍스트·하단 탭), Home(오늘의 학습·설정 요약), pages(학습 탭·내 정보·설정·준비 중), sound(효과음)
     learn/               StudySession(카드 → 퀴즈 → 제출 → 결과), api(start/submit RPC, 오늘 학습 수)
-    auth/TempHome.tsx    (미사용, M1-B-0 커밋 후 삭제 예정)
     speech-lab/          SpeechLab.tsx (음성 실험 화면)
     legal/               LegalDoc(약관·방침 공통 틀), constants(서비스명·시행일·문의 창구)
   lib/
@@ -130,7 +129,7 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
 - 새로고침: 서버가 "설정 변경 이후 만든 12시간 이내 미제출 세션"을 다시 돌려준다(`resumed`). 화면은 같은 단어로 첫 카드부터 다시 시작한다(진행 위치는 저장하지 않음).
 - `AppShell`(`(app)/layout.tsx`)이 로그인 가드, 서버 설정 로드(게스트 값 이관 포함), 설정 없음 → `/me/settings/` 이동, 하단 탭을 맡는다. 탭 이동 사이에 설정을 다시 읽지 않는다.
 - 오늘 학습 수: `ssong_study_logs`를 **한국 시간(KST, UTC+9) 자정** 이후로 센다(`src/lib/learn/day.ts`, 기기 시간대와 무관, 본인 행만 RLS).
-- 게스트 값 이관: `AppShell`이 `loadSettingsAndMigrateGuest`(M1-B-0 TempHome과 같은 함수)로 서버 설정을 읽는다. 서버 설정이 없고 게스트 대기 값이 완전하면 저장(가입 직후 이관 실패 재시도), 서버 설정이 있으면 덮어쓰지 않고 대기 값만 버린다.
+- 게스트 값 이관: `AppShell`이 `loadSettingsAndMigrateGuest`(M1-B-0에서 만든 함수)로 서버 설정을 읽는다. 서버 설정이 없고 게스트 대기 값이 완전하면 저장(가입 직후 이관 실패 재시도), 서버 설정이 있으면 덮어쓰지 않고 대기 값만 버린다.
 - 효과음: Web Audio로 짧은 음을 만든다(파일 없음). 정답·오답 버튼 클릭 안에서만 재생(iOS 자동 재생 제한).
 
 ## 정적 export 제약 (GitHub Pages)

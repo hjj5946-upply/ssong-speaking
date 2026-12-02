@@ -11,3 +11,6 @@ next-env.d.ts
 .env.*
 !.env.example
 .env*.local
+
+# Supabase CLI 로컬 임시 파일
+supabase/.temp/
