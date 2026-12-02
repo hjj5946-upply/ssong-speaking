@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { InAppLoginNote } from "@/features/inapp/InAppNotice";
 import { useAuth } from "./AuthProvider";
 
 // 카카오 로그인 버튼. 카카오 디자인 가이드(노란 배경, 검정 말풍선 심볼, 검정 85% 라벨)를 따른다.
@@ -53,6 +54,7 @@ export function KakaoLoginButton({
         </span>
         <span className="btn-kakao-label">{pending ? "카카오로 이동 중…" : label}</span>
       </button>
+      <InAppLoginNote />
       {error ? (
         <p role="alert" className="notice notice-error">
           {error}

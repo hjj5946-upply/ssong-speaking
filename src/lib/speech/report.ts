@@ -33,6 +33,7 @@ export function formatReport(
       `실행 모드: ${diagnostics.runMode} (display-mode standalone: ${yesNo(diagnostics.displayModeStandalone)}, navigator.standalone: ${
         diagnostics.iosStandaloneFlag === null ? "해당 없음" : yesNo(diagnostics.iosStandaloneFlag)
       })`,
+      `카카오톡 인앱: ${yesNo(diagnostics.inApp)} / AudioContext 상태: ${diagnostics.audioContextState}`,
       `User-Agent: ${diagnostics.userAgent}`,
       `언어: ${diagnostics.language} / 보안 컨텍스트(HTTPS): ${yesNo(diagnostics.secureContext)} / basePath: ${diagnostics.basePath}`,
       `음성 인식(STT): ${diagnostics.sttSupported ? `지원 (${diagnostics.sttCtor})` : "미지원"}`,

@@ -21,7 +21,7 @@ import {
 import { settingsReturnPath, type SaveSettingsResult } from "@/lib/settings/settings";
 import { SettingsSummaryCard, TodayCard } from "./Home";
 import { useApp } from "./AppShell";
-import { setSoundEnabled, useSoundEnabled } from "./sound";
+import { setSoundEnabled, useSoundEnabled, useSoundUnavailable } from "./sound";
 
 // 학습 탭: 오늘의 학습 시작 (오늘 학습 수는 서버 집계)
 export function LearnTab() {
@@ -74,6 +74,7 @@ export function MePage() {
   const { profile } = useApp();
   const { signOut } = useAuth();
   const soundOn = useSoundEnabled();
+  const soundUnavailable = useSoundUnavailable();
   return (
     <main className="container">
       <header className="stack">
@@ -100,6 +101,7 @@ export function MePage() {
             <span className="switch-text">{soundOn ? "켬" : "끔"}</span>
           </button>
         </div>
+        {soundUnavailable ? <p className="muted small">이 브라우저에서는 효과음이 안 날 수 있어요.</p> : null}
         <div className="stack">
           <span>테마</span>
           <ThemeToggle />

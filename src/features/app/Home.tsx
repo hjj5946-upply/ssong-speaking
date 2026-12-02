@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { InAppBanner } from "@/features/inapp/InAppNotice";
 import { DashboardError, GrassCard, ProgressCard, ReviewCard } from "@/features/dashboard/DashboardCards";
 import { useDashboard } from "@/features/dashboard/api";
 import { StudySettingTag } from "@/features/learn/StudySettingTag";
@@ -82,6 +83,7 @@ export function Home() {
   const currentLevel = settings?.status === "ready" ? (settings.settings?.level ?? null) : null;
   return (
     <main className="container">
+      <InAppBanner />
       <header className="stack">
         <h1>{profile.nickname}님, 반가워요</h1>
         <p className="muted">오늘도 조금씩 해 볼까요?</p>

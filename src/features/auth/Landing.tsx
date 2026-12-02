@@ -6,6 +6,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { BoltIcon, MicIcon, RepeatIcon, UserIcon } from "@/components/Icons";
 import { useAuth, type AuthState } from "./AuthProvider";
 import { WELCOME_ROUTE } from "@/features/guest/routes";
+import { InAppBanner } from "@/features/inapp/InAppNotice";
 
 const FEATURES = [
   { icon: <UserIcon />, title: "친구와 함께", body: "서로의 학습을 보며 응원하고, 같이 꾸준히 이어 가요" },
@@ -34,6 +35,7 @@ export function Landing() {
 
   return (
     <div className="landing">
+      <InAppBanner />
       <header className="landing-top">
         <span className="brand-mark">
           <BrandLogo height={32} />

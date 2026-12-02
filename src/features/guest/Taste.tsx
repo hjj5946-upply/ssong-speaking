@@ -173,7 +173,7 @@ function TasteRunner({ set, onFinish }: { set: TasteSet; onFinish: () => void })
             </button>
           </div>
           <p className="muted">{word.exampleTranslation}</p>
-          {!tts.available ? <p className="muted small">이 기기에서는 듣기를 쓸 수 없어요.</p> : null}
+          {!tts.available ? <p className="muted small">{tts.unavailableText}</p> : null}
         </article>
       </StepLayout>
     );

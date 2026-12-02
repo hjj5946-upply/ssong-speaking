@@ -55,7 +55,8 @@ src/
     app/                 AppShell(가드·설정 컨텍스트·하단 탭), Home(오늘의 학습·복습·현황·잔디·설정), pages(학습 탭·복습 탭·내 정보·설정·준비 중), sound(효과음)
     learn/               StudySession(새 단어·복습 세션 시작과 상태별 화면), SessionRunner(카드 → 퀴즈 → 제출 → 서버 판정 결과·다음 복습 예정, 두 종류 공용), StudySettingTag, api(시작·제출 RPC)
     dashboard/           api(ssong_get_dashboard 호출·useDashboard), DashboardCards(복습 카드, 학습 현황, 12주 잔디)
-    speech-lab/          SpeechLab.tsx (음성 실험 화면)
+    speech-lab/          SpeechLab.tsx (음성 실험 화면, 진단에 인앱 여부·AudioContext 상태 포함)
+    inapp/               InAppNotice(카카오톡 인앱일 때만: 랜딩·홈 위 안내 띠, 로그인 버튼 옆 한 줄 안내, useIsKakaoInApp)
     legal/               LegalDoc(약관·방침 공통 틀), constants(서비스명·시행일·문의 창구)
   lib/
     auth/signup.ts       닉네임 검증·가입 결과 코드(순수 함수, DB 규칙과 동일) + 단위 테스트. 초대 코드 함수는 미사용(초대제 복귀용)
@@ -70,9 +71,10 @@ src/
     dashboard/           dashboard.ts(대시보드 응답 해석, 잔디 4단계·12주 배치) + 테스트
     random.ts            난수 주입(Rng), 섞기, 시드 난수(테스트용)
     basePath.ts          하위 경로 환경변수
+    inapp.ts             카카오톡 인앱 판정(user agent), 외부 열기 주소(같은 origin·basePath 아래만 허용), 듣기 불가 문구 + 테스트
     theme.ts             테마 저장·적용, 첫 렌더용 인라인 스크립트
     similarity/          문장 일치율(순수 함수) + 단위 테스트
-    speech/              SpeechProvider 인터페이스, 브라우저 구현, 진단, 리포트 텍스트
+    speech/              SpeechProvider 인터페이스, 브라우저 구현(TTS 3초 무응답 → no-response 실패), 진단, 리포트 텍스트 + 테스트
   styles/                tokens.css(디자인 토큰, 카카오 버튼 전용 --kakao-*), globals.css
 content/                 정적 학습 콘텐츠(빌드 때 번들, 서버 요청 없음). tsconfig 별칭 @content/*
   placement/en.json      레벨 테스트 문항 풀 (+ index.ts 등록)

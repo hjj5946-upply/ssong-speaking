@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CheckIcon, CrossIcon, MicIcon, SpeakerIcon } from "@/components/Icons";
+import { audioContextStateNow, checkAudioContext } from "@/features/app/sound";
 import { compareSentences, type SentenceComparison } from "@/lib/similarity";
 import {
   SpeechError,
@@ -67,7 +68,7 @@ export function SpeechLab() {
 
   useEffect(() => {
     let alive = true;
-    collectDiagnostics(provider).then((result) => {
+    collectDiagnostics(provider, audioContextStateNow()).then((result) => {
       if (alive) setDiagnostics(result);
     });
     return () => {
@@ -76,7 +77,9 @@ export function SpeechLab() {
   }, []);
 
   const refreshDiagnostics = async () => {
-    setDiagnostics(await collectDiagnostics(provider));
+    // 터치 안에서 효과음용 AudioContext 를 깨워 실제 상태를 함께 모은다
+    const audioState = await checkAudioContext();
+    setDiagnostics(await collectDiagnostics(provider, audioState));
   };
 
   const resetResult = () => {
@@ -293,6 +296,10 @@ export function SpeechLab() {
             <dd>
               <strong>{diagnostics.runMode}</strong>
             </dd>
+            <dt>인앱 여부</dt>
+            <dd>{diagnostics.inApp ? "카카오톡 인앱 브라우저" : "아니오"}</dd>
+            <dt>AudioContext 상태</dt>
+            <dd>{diagnostics.audioContextState}</dd>
             <dt>음성 인식</dt>
             <dd>{diagnostics.sttSupported ? `지원 (${diagnostics.sttCtor})` : "미지원"}</dd>
             <dt>음성 재생</dt>

@@ -65,6 +65,9 @@ function getRecognitionCtor(): RecognitionCtor | null {
   return w?.SpeechRecognition ?? w?.webkitSpeechRecognition ?? null;
 }
 
+/** speak 후 이 시간 안에 시작(onstart) 또는 끝(onend) 이벤트가 없으면 실패(no-response)로 본다 */
+export const TTS_START_TIMEOUT_MS = 3000;
+
 function ttsSupported(): boolean {
   return typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
 }
@@ -102,11 +105,24 @@ export function createBrowserSpeechProvider(): SpeechProvider {
         if (voice) utterance.voice = voice;
 
         return new Promise<void>((resolve, reject) => {
-          utterance.onend = () => resolve();
+          let settled = false;
+          const settle = (done: () => void) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            done();
+          };
+          // API 는 있지만 아무 반응이 없는 환경(일부 인앱 웹뷰 등): 시작·끝 이벤트가 제때 오지 않으면 실패로 본다
+          const timer = setTimeout(() => {
+            settle(() => reject(new SpeechError("no-response", "음성 재생이 시작되지 않았어요")));
+            synth.cancel();
+          }, TTS_START_TIMEOUT_MS);
+          utterance.onstart = () => clearTimeout(timer);
+          utterance.onend = () => settle(resolve);
           utterance.onerror = (event) => {
             // cancel() 로 끊은 경우는 오류로 보지 않는다
-            if (event.error === "canceled" || event.error === "interrupted") resolve();
-            else reject(new SpeechError(event.error || "tts-error"));
+            if (event.error === "canceled" || event.error === "interrupted") settle(resolve);
+            else settle(() => reject(new SpeechError(event.error || "tts-error")));
           };
           synth.speak(utterance);
         });

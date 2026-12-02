@@ -1081,6 +1081,34 @@ input.input[aria-invalid="true"] {
   color: var(--color-on-accent-bg);
 }
 
+/* 카카오톡 인앱 브라우저 안내 띠 (인앱에서만 보인다). 고정하지 않고 화면 흐름 안에 둔다 */
+.inapp-banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-accent-bg);
+  color: var(--color-on-accent-bg);
+}
+
+.inapp-banner-text {
+  font-weight: var(--font-weight-bold);
+}
+
+.inapp-banner-actions .btn {
+  flex: 1 1 0;
+}
+
+.inapp-login-note {
+  color: var(--color-text-muted);
+}
+
+.inapp-login-note a {
+  color: var(--color-accent);
+}
+
 .today-count {
   font-size: 17px;
 }
