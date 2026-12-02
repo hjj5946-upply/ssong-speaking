@@ -1,0 +1,12 @@
+{
+  "lang": "en",
+  "purpose": "daily",
+  "level": 3,
+  "words": [
+    {"id": "ts-en-daily-3-01", "word": "experience", "meaning": "경험", "example": "She has a lot of experience.", "exampleTranslation": "그녀는 경험이 많아요."},
+    {"id": "ts-en-daily-3-02", "word": "recommend", "meaning": "추천하다", "example": "Can you recommend a good restaurant?", "exampleTranslation": "좋은 식당을 추천해 주실 수 있나요?"},
+    {"id": "ts-en-daily-3-03", "word": "convenient", "meaning": "편리한", "example": "The station is very convenient.", "exampleTranslation": "그 역은 매우 편리해요."},
+    {"id": "ts-en-daily-3-04", "word": "explain", "meaning": "설명하다", "example": "Please explain it again.", "exampleTranslation": "다시 한번 설명해 주세요."},
+    {"id": "ts-en-daily-3-05", "word": "prepare", "meaning": "준비하다", "example": "I need to prepare for the meeting.", "exampleTranslation": "나는 회의를 준비해야 해요."}
+  ]
+}

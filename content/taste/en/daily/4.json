@@ -1,0 +1,12 @@
+{
+  "lang": "en",
+  "purpose": "daily",
+  "level": 4,
+  "words": [
+    {"id": "ts-en-daily-4-01", "word": "significant", "meaning": "중요한", "example": "This is a significant change.", "exampleTranslation": "이것은 중요한 변화예요."},
+    {"id": "ts-en-daily-4-02", "word": "adapt", "meaning": "적응하다", "example": "It takes time to adapt to a new city.", "exampleTranslation": "새로운 도시에 적응하려면 시간이 걸려요."},
+    {"id": "ts-en-daily-4-03", "word": "challenge", "meaning": "도전", "example": "Learning a language is a challenge.", "exampleTranslation": "언어를 배우는 것은 하나의 도전이에요."},
+    {"id": "ts-en-daily-4-04", "word": "anticipate", "meaning": "예상하다", "example": "We anticipate heavy traffic.", "exampleTranslation": "우리는 교통 체증을 예상해요."},
+    {"id": "ts-en-daily-4-05", "word": "genuine", "meaning": "진짜의", "example": "He gave a genuine smile.", "exampleTranslation": "그는 진짜 미소를 지었어요."}
+  ]
+}

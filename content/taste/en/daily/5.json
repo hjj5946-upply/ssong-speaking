@@ -1,0 +1,12 @@
+{
+  "lang": "en",
+  "purpose": "daily",
+  "level": 5,
+  "words": [
+    {"id": "ts-en-daily-5-01", "word": "eloquent", "meaning": "달변의", "example": "She gave an eloquent speech.", "exampleTranslation": "그녀는 달변의 연설을 했어요."},
+    {"id": "ts-en-daily-5-02", "word": "resilient", "meaning": "회복력 있는", "example": "Children are often resilient.", "exampleTranslation": "아이들은 흔히 회복력이 있어요."},
+    {"id": "ts-en-daily-5-03", "word": "elaborate", "meaning": "정교한", "example": "They made an elaborate plan.", "exampleTranslation": "그들은 정교한 계획을 세웠어요."},
+    {"id": "ts-en-daily-5-04", "word": "undermine", "meaning": "약화시키다", "example": "Rumors can undermine trust.", "exampleTranslation": "소문은 신뢰를 약화시킬 수 있어요."},
+    {"id": "ts-en-daily-5-05", "word": "paradox", "meaning": "역설", "example": "It is a strange paradox.", "exampleTranslation": "그것은 묘한 역설이에요."}
+  ]
+}

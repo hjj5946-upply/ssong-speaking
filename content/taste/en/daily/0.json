@@ -1,0 +1,12 @@
+{
+  "lang": "en",
+  "purpose": "daily",
+  "level": 0,
+  "words": [
+    {"id": "ts-en-daily-0-01", "word": "dog", "meaning": "개", "example": "I have a dog.", "exampleTranslation": "나는 개가 한 마리 있어요."},
+    {"id": "ts-en-daily-0-02", "word": "milk", "meaning": "우유", "example": "I like milk.", "exampleTranslation": "나는 우유를 좋아해요."},
+    {"id": "ts-en-daily-0-03", "word": "happy", "meaning": "행복한", "example": "I am happy today.", "exampleTranslation": "나는 오늘 행복해요."},
+    {"id": "ts-en-daily-0-04", "word": "school", "meaning": "학교", "example": "This is my school.", "exampleTranslation": "여기가 우리 학교예요."},
+    {"id": "ts-en-daily-0-05", "word": "yes", "meaning": "네", "example": "Yes, I can.", "exampleTranslation": "네, 할 수 있어요."}
+  ]
+}

@@ -13,8 +13,8 @@ export type PlacementBank = {
 };
 
 export const CHOICE_COUNT = 4;
-/** 레벨마다 최소 문항 수 */
-export const MIN_QUESTIONS_PER_LEVEL = 3;
+/** 레벨마다 최소 문항 수. 계단식 8문항에서 한 레벨이 최대 6번 나오므로(전부 오답 → Lv0) 6개면 반복이 없다 */
+export const MIN_QUESTIONS_PER_LEVEL = 6;
 
 function nonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;

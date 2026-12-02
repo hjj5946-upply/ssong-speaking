@@ -1,13 +1,12 @@
 {
-  "dev": true,
   "lang": "en",
   "purpose": "daily",
   "level": 2,
   "words": [
-    { "id": "ts-en-daily-2-01", "word": "busy", "meaning": "바쁜", "example": "Are you busy right now?", "exampleTranslation": "지금 바빠요?" },
-    { "id": "ts-en-daily-2-02", "word": "remember", "meaning": "기억하다", "example": "I don't remember his name.", "exampleTranslation": "그 사람 이름이 기억나지 않아요." },
-    { "id": "ts-en-daily-2-03", "word": "neighbor", "meaning": "이웃", "example": "My neighbor has a big dog.", "exampleTranslation": "우리 이웃은 큰 개를 키워요." },
-    { "id": "ts-en-daily-2-04", "word": "favorite", "meaning": "가장 좋아하는", "example": "What's your favorite food?", "exampleTranslation": "가장 좋아하는 음식이 뭐예요?" },
-    { "id": "ts-en-daily-2-05", "word": "early", "meaning": "일찍", "example": "I woke up early today.", "exampleTranslation": "오늘 일찍 일어났어요." }
+    {"id": "ts-en-daily-2-01", "word": "weather", "meaning": "날씨", "example": "The weather is nice today.", "exampleTranslation": "오늘은 날씨가 좋아요."},
+    {"id": "ts-en-daily-2-02", "word": "order", "meaning": "주문하다", "example": "I will order a coffee.", "exampleTranslation": "커피를 한 잔 주문할게요."},
+    {"id": "ts-en-daily-2-03", "word": "comfortable", "meaning": "편안한", "example": "This chair is very comfortable.", "exampleTranslation": "이 의자는 아주 편안해요."},
+    {"id": "ts-en-daily-2-04", "word": "arrive", "meaning": "도착하다", "example": "The train will arrive at noon.", "exampleTranslation": "기차는 정오에 도착할 거예요."},
+    {"id": "ts-en-daily-2-05", "word": "decide", "meaning": "결정하다", "example": "I can't decide what to eat.", "exampleTranslation": "무엇을 먹을지 결정을 못 하겠어요."}
   ]
 }
