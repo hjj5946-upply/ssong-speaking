@@ -116,7 +116,10 @@ function SignedInShell({ user, profile, children }: { user: User; profile: Profi
 
   if (settings === null || (needsSettings && !onSettingsPage)) return <LoadingScreen />;
 
-  const inSession = pathname.startsWith("/learn/session/") || pathname.startsWith("/review/session/");
+  const inSession =
+    pathname.startsWith("/learn/session/") ||
+    pathname.startsWith("/learn/speaking/") ||
+    pathname.startsWith("/review/session/");
   const showTabs = !inSession && !needsSettings;
   return (
     <AppContext.Provider value={value}>

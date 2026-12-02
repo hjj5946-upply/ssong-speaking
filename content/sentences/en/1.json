@@ -1,0 +1,344 @@
+{
+  "lang": "en",
+  "level": 1,
+  "sentences": [
+    {
+      "key": "sen-en-1-01",
+      "sentence": "I wake up at seven.",
+      "translation": "저는 일곱 시에 일어나요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-02",
+      "sentence": "We have dinner together.",
+      "translation": "우리는 함께 저녁을 먹어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-03",
+      "sentence": "The market is very busy.",
+      "translation": "시장이 매우 붐벼요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-04",
+      "sentence": "Where is the station?",
+      "translation": "역이 어디예요?",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-05",
+      "sentence": "Turn left at the bank.",
+      "translation": "은행에서 왼쪽으로 도세요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-06",
+      "sentence": "I need a map, please.",
+      "translation": "지도가 필요해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-07",
+      "sentence": "The weather is cold today.",
+      "translation": "오늘은 날씨가 추워요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-08",
+      "sentence": "She wears a red hat.",
+      "translation": "그녀는 빨간 모자를 써요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-09",
+      "sentence": "I want to buy shoes.",
+      "translation": "저는 신발을 사고 싶어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-10",
+      "sentence": "How much is this shirt?",
+      "translation": "이 셔츠는 얼마예요?",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-11",
+      "sentence": "My sister is a student.",
+      "translation": "제 여자 형제는 학생이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-12",
+      "sentence": "The restaurant is near here.",
+      "translation": "식당이 이 근처에 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-13",
+      "sentence": "I walk in the park.",
+      "translation": "저는 공원에서 걸어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-14",
+      "sentence": "He is a kind teacher.",
+      "translation": "그는 친절한 선생님이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-15",
+      "sentence": "The library opens at nine.",
+      "translation": "도서관은 아홉 시에 열어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-16",
+      "sentence": "I am very hungry now.",
+      "translation": "저는 지금 매우 배고파요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-17",
+      "sentence": "Please call the police.",
+      "translation": "경찰을 불러 주세요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-18",
+      "sentence": "The beach is beautiful.",
+      "translation": "해변이 아름다워요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-19",
+      "sentence": "I like fruit and vegetables.",
+      "translation": "저는 과일과 채소를 좋아해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-20",
+      "sentence": "Can you help me?",
+      "translation": "도와주실 수 있나요?",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-21",
+      "sentence": "I lost my key.",
+      "translation": "저는 열쇠를 잃어버렸어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-22",
+      "sentence": "This bag is too heavy.",
+      "translation": "이 가방은 너무 무거워요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-23",
+      "sentence": "The clock is on the wall.",
+      "translation": "시계가 벽에 걸려 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-24",
+      "sentence": "We listen to music.",
+      "translation": "우리는 음악을 들어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-25",
+      "sentence": "I speak a little English.",
+      "translation": "저는 영어를 조금 해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-26",
+      "sentence": "Stop here, please.",
+      "translation": "여기서 세워 주세요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-27",
+      "sentence": "The hospital is far away.",
+      "translation": "병원은 멀리 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-28",
+      "sentence": "I wash my hands.",
+      "translation": "저는 손을 씻어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-29",
+      "sentence": "She is angry today.",
+      "translation": "그녀는 오늘 화가 났어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-30",
+      "sentence": "The room is clean.",
+      "translation": "방이 깨끗해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-31",
+      "sentence": "I know your sister.",
+      "translation": "저는 당신의 여자 형제를 알아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-32",
+      "sentence": "Turn right at the corner.",
+      "translation": "모퉁이에서 오른쪽으로 도세요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-33",
+      "sentence": "I have a question.",
+      "translation": "질문이 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-34",
+      "sentence": "It is time to go.",
+      "translation": "갈 시간이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-35",
+      "sentence": "The soup is very hot.",
+      "translation": "수프가 매우 뜨거워요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-36",
+      "sentence": "I drink coffee in the morning.",
+      "translation": "저는 아침에 커피를 마셔요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-37",
+      "sentence": "My father is tall.",
+      "translation": "우리 아버지는 키가 커요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-38",
+      "sentence": "The sea is calm today.",
+      "translation": "오늘은 바다가 잔잔해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-39",
+      "sentence": "Please bring your umbrella.",
+      "translation": "우산을 가져오세요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-40",
+      "sentence": "Let us start the class.",
+      "translation": "수업을 시작해요.",
+      "tracks": [
+        "daily"
+      ]
+    }
+  ]
+}

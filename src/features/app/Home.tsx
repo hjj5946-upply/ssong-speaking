@@ -12,12 +12,21 @@ import { SETTINGS_ROUTE, useApp } from "./AppShell";
 
 // from: 이 카드가 있는 화면. [바꾸기]로 설정을 저장하면 그 화면으로 돌아온다
 // today: 오늘(KST) 학습·복습한 단어 수 (서버 집계, null = 읽는 중 또는 실패)
-export function TodayCard({ from, today }: { from: SettingsFrom; today: number | null }) {
+// title: 카드 제목 (학습 탭에서는 "단어 학습")
+export function TodayCard({
+  from,
+  today,
+  title = "오늘의 학습",
+}: {
+  from: SettingsFrom;
+  today: number | null;
+  title?: string;
+}) {
   const { settings } = useApp();
   const current = settings?.status === "ready" ? settings.settings : null;
   return (
     <section className="card today-card" aria-labelledby="today-title">
-      <h2 id="today-title">오늘의 학습</h2>
+      <h2 id="today-title">{title}</h2>
       {current ? (
         <div className="row row-between">
           <StudySettingTag level={current.level} purpose={current.purpose} />

@@ -163,7 +163,7 @@ export function GrassCard({ dashboard }: { dashboard: Dashboard }) {
       <p className="grass-detail" aria-live="polite">
         {selectedCell?.label}
       </p>
-      <div className="grass-legend" aria-label="색 범례 (하루 학습 단어 수)">
+      <div className="grass-legend" aria-label="색 범례 (하루 학습한 단어·문장 수)">
         <span className="muted small">적음</span>
         {GRASS_LEGEND.map((item) => (
           <span key={item.level} className="grass-legend-item small">

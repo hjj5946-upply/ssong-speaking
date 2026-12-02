@@ -1,0 +1,354 @@
+{
+  "lang": "en",
+  "level": 5,
+  "sentences": [
+    {
+      "key": "sen-en-5-01",
+      "sentence": "We found a secluded beach far from the busy tourist areas.",
+      "translation": "우리는 붐비는 관광지에서 멀리 떨어진 한적한 해변을 찾았어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-5-02",
+      "sentence": "The bustling market was full of tourists looking for souvenirs.",
+      "translation": "북적이는 시장은 기념품을 찾는 관광객으로 가득했어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-5-03",
+      "sentence": "They stayed in a lavish suite with a view of the lake.",
+      "translation": "그들은 호수가 보이는 호화로운 스위트룸에 묵었어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-5-04",
+      "sentence": "The quaint village looked exactly like a picture from a book.",
+      "translation": "그 예스러운 마을은 책 속 그림처럼 보였어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-5-05",
+      "sentence": "The company plans to diversify its products to reach new customers.",
+      "translation": "그 회사는 새 고객에게 다가가려고 제품을 다각화할 계획이에요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-5-06",
+      "sentence": "We want to streamline the process and reduce unnecessary steps.",
+      "translation": "우리는 절차를 간소화하고 불필요한 단계를 줄이고 싶어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-5-07",
+      "sentence": "The merger created real synergy between the two departments.",
+      "translation": "그 합병은 두 부서 사이에 진짜 시너지를 만들었어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-5-08",
+      "sentence": "The market has been stagnant for several years now.",
+      "translation": "시장은 몇 년째 침체되어 있어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-5-09",
+      "sentence": "Transparency and accountability are essential in any organization.",
+      "translation": "투명성과 책임성은 모든 조직에서 필수예요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-5-10",
+      "sentence": "The committee has a clear mandate to review the budget.",
+      "translation": "그 위원회는 예산을 검토할 분명한 권한을 위임받았어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-5-11",
+      "sentence": "The company will reimburse your travel costs after the trip.",
+      "translation": "회사는 여행 후에 출장 비용을 상환해 줄 거예요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-5-12",
+      "sentence": "The system needs a complete overhaul to remain competitive.",
+      "translation": "그 시스템은 경쟁력을 유지하려면 전면 개편이 필요해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-5-13",
+      "sentence": "Stress can exacerbate the problem if you ignore it.",
+      "translation": "스트레스는 무시하면 문제를 악화시킬 수 있어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-14",
+      "sentence": "This medicine will alleviate the pain within an hour.",
+      "translation": "이 약은 한 시간 안에 통증을 덜어 줄 거예요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-15",
+      "sentence": "The new data bolsters her argument in a convincing way.",
+      "translation": "새 자료는 설득력 있게 그녀의 주장을 강화해 줘요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-16",
+      "sentence": "It is hard to discern the truth when everyone tells a different story.",
+      "translation": "모두가 다른 이야기를 하면 진실을 분별하기가 어려워요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-17",
+      "sentence": "She refuted every claim with clear and careful evidence.",
+      "translation": "그녀는 분명하고 신중한 증거로 모든 주장을 반박했어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-18",
+      "sentence": "There is a large disparity in income between the two groups.",
+      "translation": "두 집단 사이에는 소득 격차가 커요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-19",
+      "sentence": "Workers want more autonomy and a better balance between work and life.",
+      "translation": "직원들은 더 많은 자율성과 일과 삶의 더 나은 균형을 원해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-20",
+      "sentence": "Subsequent events proved that his decision was right.",
+      "translation": "그 다음 사건들이 그의 결정이 옳았음을 증명했어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-21",
+      "sentence": "The claim needs empirical evidence before anyone can accept it.",
+      "translation": "그 주장은 누가 받아들이기 전에 경험적인 증거가 필요해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-22",
+      "sentence": "We need a comprehensive plan that covers every possible risk.",
+      "translation": "우리는 가능한 모든 위험을 다루는 포괄적인 계획이 필요해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-23",
+      "sentence": "The preliminary results look promising but need more testing.",
+      "translation": "예비 결과는 유망해 보이지만 더 많은 검사가 필요해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-24",
+      "sentence": "Fear was pervasive in the town after the storm.",
+      "translation": "폭풍 뒤 그 마을에는 두려움이 만연했어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-25",
+      "sentence": "The book has a profound message about hope and patience.",
+      "translation": "그 책에는 희망과 인내에 대한 심오한 메시지가 있어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-26",
+      "sentence": "The song filled her with nostalgia for her childhood.",
+      "translation": "그 노래는 그녀를 어린 시절에 대한 향수에 젖게 했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-27",
+      "sentence": "He enjoys the solitude of the mountains on quiet mornings.",
+      "translation": "그는 조용한 아침 산의 고독을 즐겨요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-28",
+      "sentence": "Meeting her by chance was pure serendipity.",
+      "translation": "우연히 그녀를 만난 것은 순전히 뜻밖의 행운이었어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-29",
+      "sentence": "She has a whimsical sense of humor that makes everyone laugh.",
+      "translation": "그녀는 모두를 웃게 하는 엉뚱한 유머 감각이 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-30",
+      "sentence": "He lives a frugal life and saves most of his money.",
+      "translation": "그는 검소하게 살면서 돈을 대부분 저축해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-31",
+      "sentence": "My uncle is a gregarious man who loves meeting new people.",
+      "translation": "우리 삼촌은 새로운 사람을 만나기를 좋아하는 사교적인 사람이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-32",
+      "sentence": "Her manners were impeccable throughout the long dinner.",
+      "translation": "긴 저녁 식사 내내 그녀의 예의는 흠잡을 데 없었어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-33",
+      "sentence": "He is a tenacious runner who never gives up.",
+      "translation": "그는 절대 포기하지 않는 끈질긴 달리기 선수예요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-34",
+      "sentence": "She seemed nonchalant about the news and kept eating.",
+      "translation": "그녀는 그 소식에 무심해 보였고 계속 먹었어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-35",
+      "sentence": "The benevolent king helped the poor during the winter.",
+      "translation": "자애로운 왕은 겨울 동안 가난한 이들을 도왔어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-36",
+      "sentence": "He has an idiosyncratic style that people find charming.",
+      "translation": "그는 사람들이 매력적으로 느끼는 특이한 스타일을 가지고 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-37",
+      "sentence": "Cognitive skills develop quickly during early childhood.",
+      "translation": "인지 능력은 어린 시절 초기에 빠르게 발달해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-38",
+      "sentence": "This discovery changed the paradigm of modern science.",
+      "translation": "이 발견은 현대 과학의 패러다임을 바꿨어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-39",
+      "sentence": "The artist juxtaposes old and new images in her work.",
+      "translation": "그 화가는 작품에서 옛 이미지와 새 이미지를 나란히 놓아요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-40",
+      "sentence": "A strange melancholy filled the room as the music stopped.",
+      "translation": "음악이 멈추자 묘한 우울이 방을 채웠어요.",
+      "tracks": [
+        "daily"
+      ]
+    }
+  ]
+}

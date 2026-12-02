@@ -1,0 +1,359 @@
+{
+  "lang": "en",
+  "level": 2,
+  "sentences": [
+    {
+      "key": "sen-en-2-01",
+      "sentence": "I would like to book a room.",
+      "translation": "방을 예약하고 싶어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-02",
+      "sentence": "What time does the flight leave?",
+      "translation": "항공편은 몇 시에 출발해요?",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-03",
+      "sentence": "Can I see the menu, please?",
+      "translation": "메뉴를 볼 수 있을까요?",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-04",
+      "sentence": "I need to exchange some money.",
+      "translation": "돈을 환전해야 해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-05",
+      "sentence": "Where can I buy a ticket?",
+      "translation": "표는 어디서 살 수 있나요?",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-06",
+      "sentence": "The hotel is near the airport.",
+      "translation": "그 호텔은 공항 근처에 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-07",
+      "sentence": "I forgot my passport at home.",
+      "translation": "여권을 집에 두고 왔어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-08",
+      "sentence": "Could you take a picture of us?",
+      "translation": "저희 사진을 찍어 주시겠어요?",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-09",
+      "sentence": "It takes about ten minutes.",
+      "translation": "약 십 분이 걸려요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-10",
+      "sentence": "I made a mistake yesterday.",
+      "translation": "저는 어제 실수를 했어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-2-11",
+      "sentence": "She is waiting for the bus.",
+      "translation": "그녀는 버스를 기다리고 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-12",
+      "sentence": "I am nervous about the meeting.",
+      "translation": "저는 회의가 긴장돼요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-2-13",
+      "sentence": "Please send me the email today.",
+      "translation": "오늘 이메일을 보내 주세요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-2-14",
+      "sentence": "We have a meeting at three.",
+      "translation": "세 시에 회의가 있어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-2-15",
+      "sentence": "The customer asked for a discount.",
+      "translation": "고객이 할인을 요청했어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-2-16",
+      "sentence": "I will cancel my reservation.",
+      "translation": "저는 예약을 취소할게요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-17",
+      "sentence": "The weather is lovely today.",
+      "translation": "오늘은 날씨가 아주 좋아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-18",
+      "sentence": "He is practicing English every day.",
+      "translation": "그는 매일 영어를 연습하고 있어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-2-19",
+      "sentence": "I borrowed a pen from him.",
+      "translation": "저는 그에게서 펜을 빌렸어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-20",
+      "sentence": "The street is noisy at night.",
+      "translation": "밤에는 거리가 시끄러워요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-21",
+      "sentence": "This restaurant is very popular.",
+      "translation": "이 식당은 매우 인기가 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-22",
+      "sentence": "I received your message.",
+      "translation": "메시지를 받았어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-2-23",
+      "sentence": "Please choose a seat.",
+      "translation": "좌석을 골라 주세요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-24",
+      "sentence": "We need to hurry now.",
+      "translation": "우리는 지금 서둘러야 해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-25",
+      "sentence": "My neighbor is very friendly.",
+      "translation": "제 이웃은 매우 다정해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-26",
+      "sentence": "I do the laundry on Sunday.",
+      "translation": "저는 일요일에 빨래를 해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-27",
+      "sentence": "Can you lend me a pen?",
+      "translation": "펜 좀 빌려주실래요?",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-28",
+      "sentence": "The company has a small budget.",
+      "translation": "그 회사는 예산이 적어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-2-29",
+      "sentence": "Every employee has a card.",
+      "translation": "모든 직원에게 카드가 있어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-2-30",
+      "sentence": "She refused the offer politely.",
+      "translation": "그녀는 그 제안을 정중하게 거절했어요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-2-31",
+      "sentence": "Reading is a good habit.",
+      "translation": "독서는 좋은 습관이에요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-2-32",
+      "sentence": "It is a local custom.",
+      "translation": "그것은 지역 관습이에요.",
+      "tracks": [
+        "daily",
+        "travel",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-2-33",
+      "sentence": "The topic is very interesting.",
+      "translation": "그 주제는 매우 흥미로워요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-2-34",
+      "sentence": "I am proud of my team.",
+      "translation": "저는 우리 팀이 자랑스러워요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-2-35",
+      "sentence": "The traffic is bad this morning.",
+      "translation": "오늘 아침은 교통이 안 좋아요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-36",
+      "sentence": "He feels lonely in the city.",
+      "translation": "그는 도시에서 외로움을 느껴요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-37",
+      "sentence": "I will join you later.",
+      "translation": "제가 나중에 합류할게요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-2-38",
+      "sentence": "The room is quiet and clean.",
+      "translation": "그 방은 조용하고 깨끗해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-39",
+      "sentence": "We took a short trip to the sea.",
+      "translation": "우리는 바다로 짧은 여행을 갔어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-40",
+      "sentence": "Thank you for the delicious dinner.",
+      "translation": "맛있는 저녁 식사 고맙습니다.",
+      "tracks": [
+        "daily"
+      ]
+    }
+  ]
+}

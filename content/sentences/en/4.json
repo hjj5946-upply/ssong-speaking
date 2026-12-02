@@ -1,0 +1,370 @@
+{
+  "lang": "en",
+  "level": 4,
+  "sentences": [
+    {
+      "key": "sen-en-4-01",
+      "sentence": "The scenery from the mountain top was truly breathtaking.",
+      "translation": "산 정상에서 본 경치는 정말 숨이 막힐 정도였어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-4-02",
+      "sentence": "You need a visa to enter that country.",
+      "translation": "그 나라에 들어가려면 비자가 필요해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-4-03",
+      "sentence": "The hotel offers a complimentary breakfast every morning.",
+      "translation": "그 호텔은 매일 아침 무료 아침 식사를 제공해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-4-04",
+      "sentence": "Traffic congestion is worst around noon in the city center.",
+      "translation": "도심에서는 정오쯤 교통 혼잡이 가장 심해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-4-05",
+      "sentence": "We used a map to navigate the narrow streets of the old town.",
+      "translation": "우리는 구시가지의 좁은 길에서 지도로 길을 찾았어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-4-06",
+      "sentence": "This is an authentic restaurant that serves traditional food.",
+      "translation": "이곳은 전통 음식을 내는 정통 식당이에요.",
+      "tracks": [
+        "daily",
+        "travel",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-07",
+      "sentence": "The old town is a world heritage site.",
+      "translation": "그 구시가지는 세계 유산이에요.",
+      "tracks": [
+        "daily",
+        "travel",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-08",
+      "sentence": "Please send the invoice by the end of the week.",
+      "translation": "이번 주말까지 송장을 보내 주세요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-09",
+      "sentence": "Annual revenue grew by ten percent last year.",
+      "translation": "연간 매출이 작년에 십 퍼센트 늘었어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-10",
+      "sentence": "The negotiation lasted six hours but we reached an agreement.",
+      "translation": "협상은 여섯 시간 걸렸지만 우리는 합의에 이르렀어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-11",
+      "sentence": "Our biggest asset is our experienced team.",
+      "translation": "우리의 가장 큰 자산은 경험 많은 팀이에요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-12",
+      "sentence": "The firm plans to acquire a small rival next year.",
+      "translation": "그 회사는 내년에 작은 경쟁사를 인수할 계획이에요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-13",
+      "sentence": "She was promoted to manager after two years.",
+      "translation": "그녀는 이 년 후에 관리자로 승진했어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-14",
+      "sentence": "We need to improve productivity without raising costs.",
+      "translation": "우리는 비용을 올리지 않고 생산성을 높여야 해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-15",
+      "sentence": "The annual audit begins next week.",
+      "translation": "연례 감사가 다음 주에 시작돼요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-16",
+      "sentence": "The new regulation takes effect at the start of the year.",
+      "translation": "새 규정은 연초에 효력이 생겨요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-17",
+      "sentence": "The scientist tested her hypothesis in the laboratory.",
+      "translation": "그 과학자는 실험실에서 자신의 가설을 검증했어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-18",
+      "sentence": "We evaluate each student fairly and carefully.",
+      "translation": "우리는 모든 학생을 공정하고 신중하게 심사해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-19",
+      "sentence": "The teacher emphasized the main point of the lesson.",
+      "translation": "선생님은 수업의 요점을 강조했어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-20",
+      "sentence": "It is hard to interpret this poem without context.",
+      "translation": "맥락 없이 이 시를 해석하기는 어려워요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-21",
+      "sentence": "She persuaded me to join the reading club.",
+      "translation": "그녀는 나를 설득해서 독서 모임에 들게 했어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-22",
+      "sentence": "His story contradicts what the witness said.",
+      "translation": "그의 이야기는 목격자가 말한 것과 모순돼요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-23",
+      "sentence": "The experiment demonstrates the idea very clearly.",
+      "translation": "그 실험은 그 생각을 매우 분명하게 입증해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-24",
+      "sentence": "It takes approximately one hour to get there.",
+      "translation": "거기까지 가는 데 대략 한 시간이 걸려요.",
+      "tracks": [
+        "daily",
+        "travel",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-25",
+      "sentence": "He missed the bus and consequently arrived late.",
+      "translation": "그는 버스를 놓쳤고 그 결과 늦게 도착했어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-26",
+      "sentence": "The answer is obvious once you read the passage.",
+      "translation": "지문을 읽으면 답은 명백해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-27",
+      "sentence": "This report shows a clear bias in the results.",
+      "translation": "이 보고서에는 결과에 뚜렷한 편견이 드러나요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-28",
+      "sentence": "Trust is fundamental to any good friendship.",
+      "translation": "신뢰는 모든 좋은 우정의 근본이에요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-29",
+      "sentence": "She likes contemporary art more than classical music.",
+      "translation": "그녀는 고전 음악보다 동시대 미술을 더 좋아해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-30",
+      "sentence": "It is important to distinguish facts from opinions.",
+      "translation": "사실과 의견을 구별하는 것이 중요해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-31",
+      "sentence": "The hotel had no vacancy during the holiday season.",
+      "translation": "그 호텔은 휴가철에 빈방이 없었어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-4-32",
+      "sentence": "The bus fare went up last month.",
+      "translation": "버스 요금이 지난달에 올랐어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-4-33",
+      "sentence": "She works overtime every Friday to finish her tasks.",
+      "translation": "그녀는 일을 끝내려고 매주 금요일에 초과 근무를 해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-34",
+      "sentence": "Please take a moment to read the warranty carefully.",
+      "translation": "잠시 시간을 내서 품질 보증서를 주의 깊게 읽어 주세요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-35",
+      "sentence": "I could not convince him to change his mind.",
+      "translation": "저는 그가 마음을 바꾸도록 납득시킬 수 없었어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-36",
+      "sentence": "Experts say the market will recover next spring.",
+      "translation": "전문가들은 시장이 내년 봄에 회복될 거라고 말해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-37",
+      "sentence": "The shipment arrived two days late because of the storm.",
+      "translation": "선적물은 폭풍 때문에 이틀 늦게 도착했어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-38",
+      "sentence": "Rainbows are a natural phenomenon caused by sunlight.",
+      "translation": "무지개는 햇빛이 만드는 자연 현상이에요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-39",
+      "sentence": "He has a tendency to worry about small things.",
+      "translation": "그는 사소한 일을 걱정하는 경향이 있어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-40",
+      "sentence": "Our headquarters is located in the center of the capital.",
+      "translation": "우리 본사는 수도의 중심에 있어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    }
+  ]
+}

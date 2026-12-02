@@ -24,7 +24,7 @@
 | PWA | 수동 구현(manifest + 최소 service worker) | 라이브러리는 정적 export와 충돌 가능성이 있어 보류 |
 | 호스팅 | GitHub Pages → (도메인 구입 후) Cloudflare Pages | |
 
-## 현재 폴더 구조 (M3-A 기준, 2026-12-02)
+## 현재 폴더 구조 (M4 기준, 2026-12-02)
 ```
 src/
   app/
@@ -35,7 +35,7 @@ src/
     onboarding/          /onboarding/ 닉네임 가입(자유 가입)
     (app)/               로그인·가입을 마친 사용자 영역(라우트 그룹, URL 에는 안 붙음). layout = AppShell
       home/              /home/ 연속 출석·XP + 오늘의 학습 카드 + 오늘의 복습 + 학습 현황(누적·레벨별) + 12주 잔디 + 내 학습 설정
-      learn/             /learn/ 학습 탭, learn/session/ 오늘의 학습 세션(탭 숨김)
+      learn/             /learn/ 학습 탭(카드 2개: 단어 학습 / 말하기 연습), learn/session/ 오늘의 학습 세션(탭 숨김), learn/speaking/ 말하기 연습 세션(탭 숨김)
       review/            /review/ 복습 탭(대기 수·[복습 시작]), review/session/ 복습 세션(탭 숨김)
       ranking/           /ranking/ 이번 주 친구 랭킹 + 내 친구 코드 + 친구 추가
       me/                /me/ 내 정보(닉네임, 설정 요약, 효과음, 테마, 로그아웃), me/settings/ 학습 설정(첫 설정 겸용)
@@ -54,6 +54,7 @@ src/
     settings/            api.ts — ssong_user_settings 조회, ssong_save_settings RPC 호출
     app/                 AppShell(가드·설정 컨텍스트·하단 탭), Home(오늘의 학습·복습·현황·잔디·설정), pages(학습 탭·복습 탭·내 정보·설정), sound(효과음·XP 획득음)
     learn/               StudySession(새 단어·복습 세션 시작과 상태별 화면), SessionRunner(카드 → 퀴즈(유형별 문제: 뜻 고르기·단어 고르기·예문 빈칸) → 제출 → 서버 판정 결과·다음 복습 예정, 두 종류 공용), StudySettingTag, api(시작·제출 RPC)
+    speaking/            SpeakingCard(학습 탭 카드), SpeakingSession(시작·상태별 화면 → 문장별 듣기·말하기·표시용 추정 점수 → 제출 → 서버 채점 결과·XP·상한 안내, 자기 평가 모드), api(시작·제출 RPC)
     dashboard/           api(ssong_get_dashboard 호출·useDashboard), DashboardCards(연속 출석·XP, 복습 카드, 학습 현황, 12주 잔디)
     ranking/             api(랭킹·친구 코드·친구 추가 RPC), RankingTab(순위표, 코드 복사, 코드 입력)
     speech-lab/          SpeechLab.tsx (음성 실험 화면, 진단에 인앱 여부·AudioContext 상태 포함)
@@ -75,14 +76,17 @@ src/
     basePath.ts          하위 경로 환경변수
     inapp.ts             카카오톡 인앱 판정(user agent), 외부 열기 주소(같은 origin·basePath 아래만 허용), 듣기 불가 문구 + 테스트
     theme.ts             테마 저장·적용, 첫 렌더용 인라인 스크립트
-    similarity/          문장 일치율(순수 함수) + 단위 테스트
+    similarity/          문장 일치율(순수 함수, 말하기 실험 화면용) + 단위 테스트
+    speaking/            score.ts(채점 미리보기: 정규화·LCS 점수, 서버 ssong_speaking_score 와 같은 규칙), scoreVectors.json(서버·화면 공용 테스트 벡터), session.ts(시작·제출 응답 해석, 제출 데이터, 음성 인식 오류 안내, 상한 문구), sentenceSeed.ts + 테스트
     speech/              SpeechProvider 인터페이스, 브라우저 구현(TTS 3초 무응답 → no-response 실패), 진단, 리포트 텍스트 + 테스트
   styles/                tokens.css(디자인 토큰, 카카오 버튼 전용 --kakao-*), globals.css
 content/                 정적 학습 콘텐츠(빌드 때 번들, 서버 요청 없음). tsconfig 별칭 @content/*
   placement/en.json      레벨 테스트 문항 풀 (+ index.ts 등록)
   taste/{lang}/{purpose}/{level}.json  맛보기 세트 (+ index.ts 등록, 누락은 테스트가 잡음)
   words/{lang}/{level}.json  로그인 학습용 단어(기획자 제공 예정) → npm run seed:words 로 SQL 생성
+  sentences/{lang}/{level}.json  말하기 연습 문장(key, sentence, translation, tracks[]) → npm run seed:sentences 로 SQL 생성
 scripts/gen-word-seed.mjs 단어 시드 SQL 생성(로컬 전용, DB 접속 없음. Node 타입 제거 실행으로 src/lib/learn/wordSeed.ts 사용)
+scripts/gen-sentence-seed.mjs 문장 시드 SQL 생성(같은 방식, src/lib/speaking/sentenceSeed.ts 사용)
 supabase/migrations/     DB 마이그레이션 SQL (ssong_ 객체만)
 supabase/tests/          DB 테스트(PGlite 메모리 DB에 마이그레이션 적용 후 RPC·RLS 확인, npm test 에 포함)
 public/                  sw.js, icons/, images/(symbol_logo.png 앱 아이콘 원본, ssong_logo.png→.webp 화면 로고, character_image.png→.webp 랜딩 히어로 캐릭터), og.png(공유 카드), .nojekyll
@@ -155,7 +159,7 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
 - 새 단어 세트는 카드에서 뜻을 이미 보여 주므로 화면이 고르는 즉시 정오를 표시한다(표시용, 기록은 서버 판정). 복습 세트는 정답을 모르므로 [다음]까지 선택을 바꿀 수 있고 정오는 결과 화면에서 보여 준다.
 - "학습한 단어 수"(오늘·잔디)는 그날 학습·복습한 **서로 다른 단어 수**다. 누적·레벨별·복습 대기는 현재 설정 언어 기준.
 
-## 퀴즈 유형 (M2-B, 작성됨·미적용: `20261208000000_ssong_quiz_types.sql`)
+## 퀴즈 유형 (M2-B, 적용됨 2026-12-02: `20261208000000_ssong_quiz_types.sql`)
 ```
 시작(새 단어·복습): 단어마다 ssong_pick_quiz_type(종류, 상자, 빈칸 가능 여부, 난수) → ssong_build_question(단어, 유형) → 세션.quiz
   문제: {word_id, type, choices, answer, sentence(빈칸만)} — answer 는 서버에만
@@ -163,7 +167,7 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
 제출: 판정은 그대로(고른 번호 = 저장된 정답 번호). ssong_study_logs.quiz_type 에 실제 유형 저장
 ```
 - 비율(상수는 `ssong_pick_quiz_type` 한 곳): 새 단어 40/30/30(뜻/단어/빈칸), 복습 상자 0~1은 70/15/15, 상자 2 이상은 같은 비율. 빈칸을 만들 수 없는 단어는 빈칸을 빼고 남은 비율로 고른다.
-- 빈칸: 예문에 단어가 철자 그대로(대소문자 무시, 단어 단위) 있을 때만 `____`로 가린다. 활용형은 추정하지 않는다(시드 390개 중 372개 가능).
+- 빈칸: 예문에 단어가 철자 그대로(대소문자 무시, 단어 단위) 있을 때만 `____`로 가린다. 활용형은 추정하지 않는다(시드 600개 중 561개 가능, 2026-12-02 실제 DB 기준).
 - 단어 보기의 오답: 같은 언어의 다른 단어 중 레벨이 가까운 순, 정답과 같은 단어(대소문자 무시)·같은 뜻 단어 제외.
 - 이전 세션(문제에 type 없음)은 서버·화면 모두 meaning_choice 로 처리한다. 화면은 type 없는 응답도 읽으므로 화면을 먼저 배포해도 된다.
 
@@ -180,6 +184,23 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
 - 주간 랭킹(`ssong_weekly_ranking`): 이번 주 월 0시(KST, `ssong_week_start`)부터의 XP 합. 정렬 = XP 내림차순 → 마지막 XP 시각 오름차순 → 닉네임. 초기화 작업 없이 기간으로 집계한다(pg_cron 불필요).
 - 다른 사용자에게 보이는 값은 닉네임·이번 주 XP·연속 출석뿐(user_id 를 응답에 넣지 않는다). 테이블은 모두 본인 행만 조회.
 - 화면은 XP·연속 출석 필드가 없으면(M3 적용 전 서버) 해당 카드만 숨긴다.
+
+## 말하기 연습 흐름 (M4, 적용됨 2026-12-02: `20261210000000_ssong_speaking.sql` + 시드 `20261211000000_ssong_sentences_seed.sql`)
+```
+시작: rpc ssong_start_speaking() → 설정(레벨·목적) 기준 10문장(목적 트랙 → 모자라면 같은 레벨 daily, 미시도 우선, vocab 은 레벨 전체)
+      세션(items: 정답 문장 포함) 저장 → {session_id, resumed, sentences[{id, sentence, translation}], pass_score, daily_cap, today_speaking_xp}
+화면: 문장마다 [듣기](TTS) → [말하기](STT, 15초 뒤 자동 종료·무응답 처리) → 표시용 추정 점수(src/lib/speaking/score.ts)
+      음성 인식 미지원·권한 거부 → 자동 자기 평가([됐어요]/[다시 해볼래요]). 직접 전환도 가능
+제출: rpc ssong_submit_speaking(session_id, [{sentence_id, mode:'stt', transcript|null, attempts} | {sentence_id, mode:'self', self_passed, attempts}])
+      → 서버 채점(ssong_speaking_score) → ssong_speaking_results(점수·통과·시도 수만, transcript 저장 안 함)
+      → XP(ssong_speaking_rules: 음성 통과 15, 자기 평가 통과 5, 세트 보너스 20) → 하루 상한 300(KST, ssong_speaking_award: 세트 보너스 먼저, 남은 한도에서 문장 XP, 초과분만 절단)
+      → ssong_xp_events(kind 'speaking'·'speaking_bonus', speaking_session_id) → 결과 {total, passed, results, xp_*, capped, …}
+      재제출은 already_submitted + 저장된 결과(멱등)
+```
+- 채점: 아포스트로피 삭제 → 영문·숫자 외 공백 → 소문자 → 0~20 숫자를 영어 단어로 → 단어 LCS / max(두 길이) × 100 반올림, 70 이상 통과. 화면과 서버가 같은 공용 벡터를 통과해야 한다.
+- 출석(`ssong_streak` 교체): 단어 세트 보너스(set_bonus) 또는 말하기 세트 제출(상한으로 XP 0 이어도 출석).
+- 랭킹·오늘 XP·주간 XP: 모든 XP 기록을 더하므로 말하기 XP 가 그대로 포함된다. 잔디(`ssong_get_dashboard` 교체) = 단어 수 + 말하기 문장 수. 응답 필드 모양은 그대로.
+- 문장은 SRS(복습)에 넣지 않는다.
 
 ## 정적 export 제약 (GitHub Pages)
 사용하지 않는 것: API Routes/Route Handlers, SSR, middleware, 서버 액션, `next/image` 서버 최적화(`images.unoptimized: true` 사용).
@@ -255,7 +276,7 @@ interface SpeechProvider {
 | `ssong_get_friend_code()`, `ssong_add_friend(text)`, `ssong_get_weekly_ranking()` | 친구 코드·친구 추가·주간 랭킹 | authenticated만 |
 - 적용 시 제출된 세션마다 학습 기록의 정답 수로 XP 를 채운다(INSERT 만, 멱등).
 
-### 작성됨·미적용 (M2-B, `supabase/migrations/20261208000000_ssong_quiz_types.sql`)
+### 적용됨 (M2-B, 2026-12-02, `supabase/migrations/20261208000000_ssong_quiz_types.sql`)
 | 객체 | 내용 | 접근 |
 |---|---|---|
 | `ssong_study_logs` 제약 교체 | `quiz_type` 허용 값: 'meaning_choice', 'word_choice', 'sentence_blank' | 기존과 같음 |
@@ -264,6 +285,19 @@ interface SpeechProvider {
 | `ssong_build_question(word_id, type)` | 유형별 문제 하나(보기·정답·빈칸 예문) | 내부 전용 |
 | `ssong_build_typed_quiz(user_id, word_ids, kind)` | 세트 문제(유형 선택 + 순서 섞기). 기존 `ssong_build_quiz`는 호출처 없음(삭제 안 함) | 내부 전용 |
 | `ssong_session_payload`·`ssong_start_session`·`ssong_start_review`·`ssong_submit_answers` (교체) | 문제에 type·유형별 필드, 기록에 실제 유형. 판정·XP·SRS 규칙은 그대로 | 기존과 같음 |
+
+### 적용됨 (M4, 2026-12-02, `supabase/migrations/20261210000000_ssong_speaking.sql`, 시드 `20261211000000_ssong_sentences_seed.sql`)
+| 객체 | 내용 | 접근 |
+|---|---|---|
+| `ssong_sentences` | `id`, `content_key`(unique), `lang`, `level`(0~5), `sentence`, `translation`, `created_at` | RLS 켜고 정책·권한 없음(RPC 응답으로만 본다) |
+| `ssong_sentence_tracks` | PK(sentence_id, track), track(daily/travel/business/exam) | RLS 켜고 정책·권한 없음 |
+| `ssong_speaking_sessions` | `user_id`, `lang`, `level`, `purpose`, `track`(vocab 은 null), `filled_from_daily`, `items` jsonb(정답 문장 포함), `status`(started/submitted), `mode`(stt/self/mixed), `created_at`, `submitted_at` | RLS 켜고 정책·권한 없음(RPC 전용) |
+| `ssong_speaking_results` | PK(session_id, sentence_id), `user_id`, `ord`, `mode`(stt/self), `score`(0~100, 자기 평가 null), `passed`, `attempts`(0~99), `created_at`. transcript 열 없음 | RLS: 본인 행 SELECT만. 쓰기는 RPC로만 |
+| `ssong_xp_events` 변경 | `session_id` null 허용, `speaking_session_id` 추가(말하기 세션 FK), 둘 중 정확히 하나, kind 에 'speaking'·'speaking_bonus' 추가, unique(speaking_session_id, kind) | 기존과 같음 |
+| `ssong_speaking_rules`, `ssong_speaking_words`, `ssong_speaking_score`, `ssong_speaking_award` | 규칙 값, 정규화, 채점, 상한 적용(순수 계산, 교체 단위) | 내부 전용 |
+| `ssong_speaking_xp_today`, `ssong_speaking_payload`, `ssong_speaking_result` | 오늘 말하기 XP, 시작·결과 응답 | 내부 전용 |
+| `ssong_start_speaking()`, `ssong_submit_speaking(uuid, jsonb)` | 말하기 시작·제출 | authenticated만 |
+| `ssong_streak`·`ssong_get_dashboard` (교체) | 출석에 말하기 제출 포함, 잔디에 문장 수 포함(인자·응답 모양 동일) | 기존과 같음 |
 
 ### 이후 (개념 초안 — 진행하며 확정, 모두 `ssong_` 접두어)
 - `ssong_profiles` 확장: 현재 레벨, 환경설정(테마, 효과음)

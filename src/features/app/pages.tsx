@@ -19,11 +19,12 @@ import {
   type PurposeId,
 } from "@/lib/onboarding/options";
 import { settingsReturnPath, type SaveSettingsResult } from "@/lib/settings/settings";
+import { SpeakingCard } from "@/features/speaking/SpeakingCard";
 import { SettingsSummaryCard, TodayCard } from "./Home";
 import { useApp } from "./AppShell";
 import { setSoundEnabled, useSoundEnabled, useSoundUnavailable } from "./sound";
 
-// 학습 탭: 오늘의 학습 시작 (오늘 학습 수는 서버 집계)
+// 학습 탭: 카드 2개 — 단어 학습(오늘 학습 수는 서버 집계) / 말하기 연습
 export function LearnTab() {
   const { user } = useApp();
   const state = useDashboard(user.id);
@@ -31,7 +32,8 @@ export function LearnTab() {
     <main className="container">
       <h1>학습</h1>
       <DashboardError state={state} />
-      <TodayCard from="learn" today={state.status === "ready" ? state.dashboard.todayWords : null} />
+      <TodayCard title="단어 학습" from="learn" today={state.status === "ready" ? state.dashboard.todayWords : null} />
+      <SpeakingCard />
     </main>
   );
 }

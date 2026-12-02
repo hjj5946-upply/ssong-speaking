@@ -13,6 +13,7 @@
 | 로그인 영역: 하단 탭, 홈(학습 현황 대시보드·12주 잔디), 오늘의 학습 세션, 복습 탭·복습 세션, 내 정보·학습 설정 | `src/app/(app)/`, `src/features/{app,learn,dashboard}/`, `src/lib/{learn,dashboard}/` |
 | 복습(간격 반복, 상자 0~5)·서버 정답 판정·대시보드 집계는 DB 함수(`ssong_srs_next`, `ssong_start_review`, `ssong_submit_answers`, `ssong_get_dashboard`) | `supabase/migrations/20261205000000_ssong_review.sql` |
 | 단어 시드 SQL 생성: `content/words/{lang}/{level}.json` → `npm run seed:words -- --out supabase/migrations/<타임스탬프>_ssong_words_seed.sql` (DB 접속 없음, 적용은 승인 후 db push) | `scripts/gen-word-seed.mjs` |
+| 문장 시드 SQL 생성: `content/sentences/{lang}/{level}.json` → `npm run seed:sentences -- --out supabase/migrations/<타임스탬프>_ssong_sentences_seed.sql` (같은 방식) | `scripts/gen-sentence-seed.mjs` |
 | Supabase 클라이언트(공개 env 2개만), 닉네임 규칙·가입 결과 코드(순수 함수 + 테스트) | `src/lib/supabase/`, `src/lib/auth/` |
 | DB 마이그레이션(`ssong_profiles`, `ssong_invite_codes`, `ssong_redeem_invite`, RLS) | `supabase/migrations/` |
 | Next.js(App Router) + TypeScript strict, 정적 export, 하위 경로(basePath) 지원 | `next.config.ts` |

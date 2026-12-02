@@ -1,0 +1,340 @@
+{
+  "lang": "en",
+  "level": 0,
+  "sentences": [
+    {
+      "key": "sen-en-0-01",
+      "sentence": "Hello, nice to meet you.",
+      "translation": "안녕하세요, 만나서 반갑습니다.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-0-02",
+      "sentence": "Thank you very much.",
+      "translation": "정말 감사합니다.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-0-03",
+      "sentence": "I am happy.",
+      "translation": "저는 행복해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-04",
+      "sentence": "This is my house.",
+      "translation": "이곳은 우리 집이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-05",
+      "sentence": "I like apples.",
+      "translation": "저는 사과를 좋아해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-06",
+      "sentence": "Water, please.",
+      "translation": "물 주세요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-0-07",
+      "sentence": "I have a cat.",
+      "translation": "저는 고양이가 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-08",
+      "sentence": "She is my mother.",
+      "translation": "그녀는 제 어머니예요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-09",
+      "sentence": "He is my father.",
+      "translation": "그는 제 아버지예요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-10",
+      "sentence": "The sun is hot.",
+      "translation": "해가 뜨거워요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-11",
+      "sentence": "I eat bread.",
+      "translation": "저는 빵을 먹어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-12",
+      "sentence": "I drink milk.",
+      "translation": "저는 우유를 마셔요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-13",
+      "sentence": "We go to school.",
+      "translation": "우리는 학교에 가요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-14",
+      "sentence": "The dog is big.",
+      "translation": "그 개는 커요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-15",
+      "sentence": "My bag is blue.",
+      "translation": "제 가방은 파란색이에요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-0-16",
+      "sentence": "Good morning.",
+      "translation": "좋은 아침이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-17",
+      "sentence": "Good night.",
+      "translation": "안녕히 주무세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-18",
+      "sentence": "See you tomorrow.",
+      "translation": "내일 봐요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-0-19",
+      "sentence": "I am sorry.",
+      "translation": "미안해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-0-20",
+      "sentence": "Please sit down.",
+      "translation": "앉아 주세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-21",
+      "sentence": "Open the door.",
+      "translation": "문을 열어 주세요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-0-22",
+      "sentence": "Close the book.",
+      "translation": "책을 덮어 주세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-23",
+      "sentence": "I read a book.",
+      "translation": "저는 책을 읽어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-24",
+      "sentence": "The baby is sleeping.",
+      "translation": "아기가 자고 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-25",
+      "sentence": "I love my family.",
+      "translation": "저는 가족을 사랑해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-26",
+      "sentence": "Where is the room?",
+      "translation": "방이 어디예요?",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-0-27",
+      "sentence": "This is a pen.",
+      "translation": "이것은 펜이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-28",
+      "sentence": "I want some rice.",
+      "translation": "저는 밥을 먹고 싶어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-0-29",
+      "sentence": "The bird is small.",
+      "translation": "그 새는 작아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-30",
+      "sentence": "I see a star.",
+      "translation": "저는 별을 봐요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-31",
+      "sentence": "Come here, please.",
+      "translation": "이리 오세요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-0-32",
+      "sentence": "Go to bed.",
+      "translation": "자러 가요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-33",
+      "sentence": "She likes flowers.",
+      "translation": "그녀는 꽃을 좋아해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-34",
+      "sentence": "He runs fast.",
+      "translation": "그는 빨리 달려요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-35",
+      "sentence": "I have two books.",
+      "translation": "저는 책이 두 권 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-36",
+      "sentence": "The car is new.",
+      "translation": "그 차는 새것이에요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-0-37",
+      "sentence": "Do you like fish?",
+      "translation": "물고기를 좋아하세요?",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-0-38",
+      "sentence": "What is your name?",
+      "translation": "이름이 뭐예요?",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-0-39",
+      "sentence": "It is a good day.",
+      "translation": "좋은 날이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-40",
+      "sentence": "Goodbye, my friend.",
+      "translation": "안녕히 가세요, 친구여.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    }
+  ]
+}

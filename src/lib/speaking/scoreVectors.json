@@ -1,0 +1,32 @@
+{
+  "description": "말하기 채점 공용 테스트 벡터. 화면 미리보기(src/lib/speaking/score.ts, score.test.ts)와 서버(ssong_speaking_score, supabase/tests/speaking.db.test.ts)가 모두 이 값을 내야 한다. passed = score >= 70.",
+  "cases": [
+    { "note": "구두점·대소문자", "target": "Hello, nice to meet you.", "spoken": "hello nice to meet you", "score": 100, "passed": true },
+    { "note": "대문자만", "target": "HELLO WORLD", "spoken": "hello world", "score": 100, "passed": true },
+    { "note": "느낌표·쉼표", "target": "Yes, please!", "spoken": "yes please", "score": 100, "passed": true },
+    { "note": "아포스트로피 삭제", "target": "I'm fine.", "spoken": "im fine", "score": 100, "passed": true },
+    { "note": "둥근 아포스트로피", "target": "Don't worry.", "spoken": "Don’t worry", "score": 100, "passed": true },
+    { "note": "백틱 아포스트로피", "target": "I`m here.", "spoken": "Im here", "score": 100, "passed": true },
+    { "note": "줄임말을 풀어 말하면 다른 단어", "target": "I'm fine.", "spoken": "I am fine", "score": 33, "passed": false },
+    { "note": "하이픈은 공백", "target": "It's a well-known place.", "spoken": "its a well known place", "score": 100, "passed": true },
+    { "note": "숫자 2 = two", "target": "I have two cats.", "spoken": "I have 2 cats", "score": 100, "passed": true },
+    { "note": "숫자 20 = twenty", "target": "It is twenty dollars.", "spoken": "it is 20 dollars", "score": 100, "passed": true },
+    { "note": "숫자 0 = zero", "target": "Zero", "spoken": "0", "score": 100, "passed": true },
+    { "note": "앞자리 0 (05 = five)", "target": "Wait five minutes.", "spoken": "wait 05 minutes", "score": 100, "passed": true },
+    { "note": "21 이상은 바꾸지 않는다", "target": "I need twenty-one tickets.", "spoken": "I need 21 tickets", "score": 60, "passed": false },
+    { "note": "큰 숫자는 그대로 비교", "target": "I have 100 won.", "spoken": "i have 100 won", "score": 100, "passed": true },
+    { "note": "순서 고려", "target": "I like apples.", "spoken": "apples like I", "score": 33, "passed": false },
+    { "note": "덧붙인 말은 감점", "target": "Thank you.", "spoken": "thank you very much", "score": 50, "passed": false },
+    { "note": "70 경계: 10단어 중 7개", "target": "one two three four five six seven eight nine ten", "spoken": "one two three four five six seven x y z", "score": 70, "passed": true },
+    { "note": "69: 13단어 중 9개", "target": "a b c d e f g h i j k l m", "spoken": "a b c d e f g h i x y z w", "score": 69, "passed": false },
+    { "note": "반올림으로 70: 23단어 중 16개 (69.57)", "target": "w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23", "spoken": "w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 x1 x2 x3 x4 x5 x6 x7", "score": 70, "passed": true },
+    { "note": "반올림 .5 올림: 8단어 중 1개 (12.5)", "target": "a b c d e f g h", "spoken": "a", "score": 13, "passed": false },
+    { "note": "반올림 .5 올림: 8단어 중 3개 (37.5)", "target": "a b c d e f g h", "spoken": "a b c", "score": 38, "passed": false },
+    { "note": "3단어 중 2개 (66.67)", "target": "See you later.", "spoken": "see you", "score": 67, "passed": false },
+    { "note": "빈 입력", "target": "Hello.", "spoken": "", "score": 0, "passed": false },
+    { "note": "구두점만", "target": "Hello.", "spoken": " ... !? ", "score": 0, "passed": false },
+    { "note": "빈 정답", "target": "", "spoken": "hello", "score": 0, "passed": false },
+    { "note": "영문 외 글자는 공백 (é)", "target": "Café time", "spoken": "cafe time", "score": 50, "passed": false },
+    { "note": "앞뒤·중간 공백", "target": "Good   morning", "spoken": "  good morning  ", "score": 100, "passed": true }
+  ]
+}
