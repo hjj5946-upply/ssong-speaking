@@ -1,33 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { fetchTodayCount } from "@/features/learn/api";
+import { DashboardError, GrassCard, ProgressCard, ReviewCard } from "@/features/dashboard/DashboardCards";
+import { useDashboard } from "@/features/dashboard/api";
 import { StudySettingTag } from "@/features/learn/StudySettingTag";
 import { DAILY_NEW_WORDS } from "@/lib/learn/config";
 import { LEVEL_OPTIONS, langLabel, levelLabel, purposeLabel } from "@/lib/onboarding/options";
 import { settingsHref, type SettingsFrom } from "@/lib/settings/settings";
 import { SETTINGS_ROUTE, useApp } from "./AppShell";
 
-// 오늘 학습한 단어 수 (null = 읽는 중 또는 실패)
-export function useTodayCount(userId: string): number | null {
-  const [loaded, setLoaded] = useState<{ userId: string; count: number | null } | null>(null);
-  useEffect(() => {
-    let alive = true;
-    fetchTodayCount(userId).then((count) => {
-      if (alive) setLoaded({ userId, count });
-    });
-    return () => {
-      alive = false;
-    };
-  }, [userId]);
-  return loaded && loaded.userId === userId ? loaded.count : null;
-}
-
 // from: 이 카드가 있는 화면. [바꾸기]로 설정을 저장하면 그 화면으로 돌아온다
-export function TodayCard({ from }: { from: SettingsFrom }) {
-  const { user, settings } = useApp();
-  const today = useTodayCount(user.id);
+// today: 오늘(KST) 학습·복습한 단어 수 (서버 집계, null = 읽는 중 또는 실패)
+export function TodayCard({ from, today }: { from: SettingsFrom; today: number | null }) {
+  const { settings } = useApp();
   const current = settings?.status === "ready" ? settings.settings : null;
   return (
     <section className="card today-card" aria-labelledby="today-title">
@@ -88,15 +73,28 @@ export function SettingsSummaryCard() {
   );
 }
 
+// 홈: 오늘의 학습 → 복습 → 학습 현황(누적·레벨별) → 12주 잔디 → 내 학습 설정
+// 대시보드 숫자는 서버 RPC 하나(ssong_get_dashboard)로 한 번에 읽는다.
 export function Home() {
-  const { profile } = useApp();
+  const { profile, user, settings } = useApp();
+  const state = useDashboard(user.id);
+  const dashboard = state.status === "ready" ? state.dashboard : null;
+  const currentLevel = settings?.status === "ready" ? (settings.settings?.level ?? null) : null;
   return (
     <main className="container">
       <header className="stack">
         <h1>{profile.nickname}님, 반가워요</h1>
         <p className="muted">오늘도 조금씩 해 볼까요?</p>
       </header>
-      <TodayCard from="home" />
+      <DashboardError state={state} />
+      <TodayCard from="home" today={dashboard?.todayWords ?? null} />
+      <ReviewCard due={dashboard?.reviewDue ?? null} />
+      {dashboard ? (
+        <>
+          <ProgressCard dashboard={dashboard} currentLevel={currentLevel} />
+          <GrassCard dashboard={dashboard} />
+        </>
+      ) : null}
       <SettingsSummaryCard />
     </main>
   );

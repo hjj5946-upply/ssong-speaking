@@ -5,6 +5,8 @@ import { useState } from "react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { OptionCard } from "@/components/OptionCard";
 import { useAuth } from "@/features/auth/AuthProvider";
+import { DashboardError, ReviewCard } from "@/features/dashboard/DashboardCards";
+import { useDashboard } from "@/features/dashboard/api";
 import { FlagIcon } from "@/features/guest/Flags";
 import { saveUserSettings } from "@/features/settings/api";
 import {
@@ -21,17 +23,40 @@ import { SettingsSummaryCard, TodayCard } from "./Home";
 import { useApp } from "./AppShell";
 import { setSoundEnabled, useSoundEnabled } from "./sound";
 
-// 학습 탭: 오늘의 학습 시작
+// 학습 탭: 오늘의 학습 시작 (오늘 학습 수는 서버 집계)
 export function LearnTab() {
+  const { user } = useApp();
+  const state = useDashboard(user.id);
   return (
     <main className="container">
       <h1>학습</h1>
-      <TodayCard from="learn" />
+      <DashboardError state={state} />
+      <TodayCard from="learn" today={state.status === "ready" ? state.dashboard.todayWords : null} />
     </main>
   );
 }
 
-// 복습·랭킹: 준비 중
+// 복습 탭: 오늘 복습할 단어 수 + [복습 시작] (0개면 학습 탭 안내)
+export function ReviewTab() {
+  const { user } = useApp();
+  const state = useDashboard(user.id);
+  return (
+    <main className="container">
+      <h1>복습</h1>
+      <DashboardError state={state} />
+      <ReviewCard due={state.status === "ready" ? state.dashboard.reviewDue : null} />
+      <section className="card" aria-labelledby="review-how-title">
+        <h2 id="review-how-title">복습은 이렇게 돌아가요</h2>
+        <p className="muted">
+          맞힌 단어는 1일, 3일, 7일, 14일, 30일로 점점 간격을 늘려 다시 나와요. 틀린 단어는 다음 복습 세트에 바로
+          다시 나와요.
+        </p>
+      </section>
+    </main>
+  );
+}
+
+// 랭킹: 준비 중
 export function ComingSoon({ title, body }: { title: string; body: string }) {
   return (
     <main className="container">

@@ -1,13 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { seededRng } from "@/lib/random";
 import type { Level } from "@/lib/onboarding/options";
 import {
   buildAnswerPayload,
-  buildStudyQuiz,
+  knownAnswerIndex,
   parseStartSession,
   parseSubmitResult,
-  summarize,
-  type DistractorCandidate,
+  type QuizQuestion,
   type StudyWord,
 } from "./session";
 
@@ -29,27 +27,49 @@ const rawWord = (w: StudyWord) => ({
   level: w.level,
 });
 
-describe("서버 응답 해석", () => {
-  it("ok 응답", () => {
+const question = (n: number, choices = [`뜻${n}`, "다른1", "다른2", "다른3"]): QuizQuestion => ({
+  wordId: `w${n}`,
+  word: `word${n}`,
+  choices,
+});
+
+const rawQuestion = (q: QuizQuestion) => ({ word_id: q.wordId, word: q.word, choices: q.choices });
+
+const base = { session_id: "s1", resumed: false, filled_from_daily: false, lang: "en", level: 2, purpose: "daily" };
+
+describe("세션 시작 응답 해석", () => {
+  it("새 단어: 카드와 문제", () => {
     const parsed = parseStartSession({
+      ...base,
       status: "ok",
-      session_id: "s1",
-      resumed: false,
+      kind: "new",
       filled_from_daily: true,
-      lang: "en",
-      level: 2,
       purpose: "travel",
       words: [rawWord(word(1)), rawWord(word(2))],
-      distractors: [{ meaning: "다른 뜻", level: 3 }, { bad: true }],
+      questions: [rawQuestion(question(2)), rawQuestion(question(1))],
     });
     expect(parsed?.status).toBe("ok");
     if (parsed?.status !== "ok") return;
+    expect(parsed.session.kind).toBe("new");
     expect(parsed.session.filledFromDaily).toBe(true);
     expect(parsed.session.words[0]?.exampleTranslation).toBe("예문 1");
-    expect(parsed.session.distractors).toEqual([{ meaning: "다른 뜻", level: 3 }]);
+    expect(parsed.session.questions.map((q) => q.wordId)).toEqual(["w2", "w1"]);
   });
 
-  it("소진·콘텐츠 없음·설정 없음", () => {
+  it("복습: 카드 없이 문제만", () => {
+    const parsed = parseStartSession({
+      ...base,
+      status: "ok",
+      kind: "review",
+      resumed: true,
+      words: [],
+      questions: [rawQuestion(question(1))],
+    });
+    expect(parsed?.status === "ok" && parsed.session.kind).toBe("review");
+    expect(parsed?.status === "ok" && parsed.session.resumed).toBe(true);
+  });
+
+  it("소진·콘텐츠 없음·복습 없음·설정 없음", () => {
     expect(parseStartSession({ status: "exhausted", lang: "en", level: 2, purpose: "daily" })?.status).toBe(
       "exhausted",
     );
@@ -59,98 +79,142 @@ describe("서버 응답 해석", () => {
       level: 4,
       purpose: "exam",
     });
+    expect(parseStartSession({ status: "empty" })).toEqual({ status: "empty" });
     expect(parseStartSession({ status: "no_settings" })).toEqual({ status: "no_settings" });
   });
 
   it("모르는 형식이면 null", () => {
     expect(parseStartSession(null)).toBeNull();
-    expect(parseStartSession({ status: "ok", session_id: "s", lang: "en", level: 2, purpose: "daily" })).toBeNull();
+    expect(parseStartSession({ status: "weird" })).toBeNull();
+    // 종류 없음 / 옛 응답(distractors, questions 없음)
+    expect(parseStartSession({ ...base, status: "ok", words: [rawWord(word(1))], questions: [] })).toBeNull();
+    expect(
+      parseStartSession({ ...base, status: "ok", kind: "new", words: [rawWord(word(1))], distractors: [] }),
+    ).toBeNull();
+    // 문제 없음, 보기 중복, 빈 보기
+    expect(parseStartSession({ ...base, status: "ok", kind: "review", words: [], questions: [] })).toBeNull();
+    for (const choices of [["a", "a"], [], ["a", ""]]) {
+      expect(
+        parseStartSession({
+          ...base,
+          status: "ok",
+          kind: "review",
+          words: [],
+          questions: [{ word_id: "w1", word: "x", choices }],
+        }),
+      ).toBeNull();
+    }
+    // 새 단어: 카드와 문제의 단어가 다르면
     expect(
       parseStartSession({
+        ...base,
         status: "ok",
-        session_id: "s",
-        lang: "en",
-        level: 2,
-        purpose: "daily",
-        words: [{ id: "x" }],
-        distractors: [],
+        kind: "new",
+        words: [rawWord(word(1))],
+        questions: [rawQuestion(question(2))],
       }),
     ).toBeNull();
-    expect(parseStartSession({ status: "weird" })).toBeNull();
+  });
+
+  it("시작 응답의 정답 표시는 읽지 않는다", () => {
+    const parsed = parseStartSession({
+      ...base,
+      status: "ok",
+      kind: "review",
+      words: [],
+      questions: [{ ...rawQuestion(question(1)), answer: 0 }],
+    });
+    expect(parsed?.status === "ok" && parsed.session.questions[0]).toEqual(question(1));
   });
 });
 
-describe("퀴즈 만들기", () => {
-  const words = Array.from({ length: 10 }, (_, i) => word(i + 1));
-
-  it("단어마다 한 문제, 보기 4개, 정답 1개, 중복 없음", () => {
-    const quiz = buildStudyQuiz(words, [], seededRng(5));
-    expect(quiz).toHaveLength(10);
-    expect(new Set(quiz.map((q) => q.wordId)).size).toBe(10);
-    for (const q of quiz) {
-      expect(q.choices).toHaveLength(4);
-      expect(new Set(q.choices).size).toBe(4);
-      expect(q.choices.filter((c) => c === q.answer)).toHaveLength(1);
-    }
+describe("새 단어 세트의 바로 보여 주는 정오 표시", () => {
+  it("카드의 뜻과 같은 보기 번호", () => {
+    expect(knownAnswerIndex(question(1, ["다른1", "뜻1", "다른2"]), [word(1)])).toBe(1);
   });
-
-  it("오답 보기는 같은 레벨 먼저, 모자라면 가까운 레벨", () => {
-    // 세션 2개뿐(Lv2) → 같은 레벨 오답 1개 + 후보 중 Lv3(가까움) 2개, Lv5(먼)는 안 씀
-    const two = [word(1), word(2)];
-    const pool: DistractorCandidate[] = [
-      { meaning: "먼5a", level: 5 },
-      { meaning: "가까운3a", level: 3 },
-      { meaning: "가까운1a", level: 1 },
-      { meaning: "먼5b", level: 5 },
-    ];
-    const quiz = buildStudyQuiz(two, pool, seededRng(9));
-    for (const q of quiz) {
-      const wrong = q.choices.filter((c) => c !== q.answer);
-      expect(wrong).toHaveLength(3);
-      expect(wrong.some((c) => c.startsWith("뜻"))).toBe(true);
-      expect(wrong.some((c) => c.startsWith("먼"))).toBe(false);
-    }
-  });
-
-  it("정답과 같은 뜻의 후보는 쓰지 않는다", () => {
-    const pool: DistractorCandidate[] = [{ meaning: "뜻1", level: 2 }];
-    const quiz = buildStudyQuiz([word(1), word(2), word(3), word(4)], pool, seededRng(2));
-    const q1 = quiz.find((q) => q.wordId === "w1")!;
-    expect(q1.choices.filter((c) => c === "뜻1")).toHaveLength(1);
-  });
-
-  it("후보가 모자라면 보기를 줄인다(최소 정답 + 있는 만큼)", () => {
-    const quiz = buildStudyQuiz([word(1), word(2)], [], seededRng(1));
-    expect(quiz[0]?.choices).toHaveLength(2);
+  it("카드가 없거나(복습) 뜻이 보기에 없으면 null", () => {
+    expect(knownAnswerIndex(question(1), [])).toBeNull();
+    expect(knownAnswerIndex(question(1, ["a", "b"]), [word(1)])).toBeNull();
   });
 });
 
-describe("정오답 집계·제출", () => {
-  const words = [word(1), word(2), word(3)];
+describe("제출 데이터", () => {
+  const questions = [question(1), question(2), question(3, ["뜻3", "x"])];
   const records = [
-    { wordId: "w2", correct: true },
-    { wordId: "w1", correct: false },
-    { wordId: "w3", correct: true },
+    { wordId: "w2", choice: 3 },
+    { wordId: "w1", choice: 0 },
+    { wordId: "w3", choice: 1 },
   ];
 
-  it("집계", () => {
-    expect(summarize(records)).toEqual({ total: 3, correct: 2, wrongWordIds: ["w1"] });
-  });
-
-  it("세션 단어마다 정확히 한 번 답했을 때만 제출 데이터", () => {
-    expect(buildAnswerPayload(words, records)).toEqual([
-      { word_id: "w2", is_correct: true },
-      { word_id: "w1", is_correct: false },
-      { word_id: "w3", is_correct: true },
+  it("문제마다 정확히 한 번, 있는 보기 번호일 때만", () => {
+    expect(buildAnswerPayload(questions, records)).toEqual([
+      { word_id: "w2", choice: 3 },
+      { word_id: "w1", choice: 0 },
+      { word_id: "w3", choice: 1 },
     ]);
-    expect(buildAnswerPayload(words, records.slice(0, 2))).toBeNull();
-    expect(buildAnswerPayload(words, [...records.slice(0, 2), { wordId: "w1", correct: true }])).toBeNull();
-    expect(buildAnswerPayload(words, [...records.slice(0, 2), { wordId: "zz", correct: true }])).toBeNull();
+    expect(buildAnswerPayload(questions, records.slice(0, 2))).toBeNull();
+    expect(buildAnswerPayload(questions, [...records.slice(0, 2), { wordId: "w1", choice: 1 }])).toBeNull();
+    expect(buildAnswerPayload(questions, [...records.slice(0, 2), { wordId: "zz", choice: 0 }])).toBeNull();
+    expect(buildAnswerPayload(questions, [...records.slice(0, 2), { wordId: "w3", choice: 2 }])).toBeNull();
+    expect(buildAnswerPayload(questions, [...records.slice(0, 2), { wordId: "w3", choice: -1 }])).toBeNull();
+    expect(buildAnswerPayload(questions, [...records.slice(0, 2), { wordId: "w3", choice: 0.5 }])).toBeNull();
+  });
+});
+
+describe("제출 응답 해석", () => {
+  const result = {
+    word_id: "w1",
+    word: "word1",
+    meaning: "뜻1",
+    choice: 2,
+    answer: 0,
+    is_correct: false,
+    box: 0,
+    due_at: "2026-12-02T05:00:00+00:00",
+  };
+
+  it("ok·already_submitted 는 서버 판정 결과를 담는다", () => {
+    for (const status of ["ok", "already_submitted"] as const) {
+      const parsed = parseSubmitResult({ status, kind: "review", total: 1, correct: 0, results: [result] });
+      expect(parsed?.status).toBe(status);
+      if (parsed?.status !== status) return;
+      if (parsed.status !== "ok" && parsed.status !== "already_submitted") return;
+      expect(parsed.results[0]).toEqual({
+        wordId: "w1",
+        word: "word1",
+        meaning: "뜻1",
+        choice: 2,
+        answer: 0,
+        correct: false,
+        box: 0,
+        dueAt: new Date("2026-12-02T05:00:00Z"),
+      });
+    }
   });
 
-  it("제출 응답 해석", () => {
-    expect(parseSubmitResult({ status: "ok", correct: 2, total: 3 })).toEqual({ status: "ok", correct: 2, total: 3 });
-    expect(parseSubmitResult({ status: "already_submitted" })).toEqual({ status: "already_submitted" });
-    expect(parseSubmitResult({ status: "ok" })).toBeNull();
+  it("M2 이전 기록(choice 없음)도 읽는다", () => {
+    const parsed = parseSubmitResult({
+      status: "already_submitted",
+      kind: "new",
+      total: 1,
+      correct: 1,
+      results: [{ ...result, choice: null, is_correct: true, box: 1 }],
+    });
+    expect(parsed?.status === "already_submitted" && parsed.results[0]?.choice).toBeNull();
+  });
+
+  it("오류 상태", () => {
+    for (const status of ["not_found", "invalid_answers", "expired", "not_authenticated"]) {
+      expect(parseSubmitResult({ status })).toEqual({ status });
+    }
+  });
+
+  it("모르는 형식이면 null (옛 응답 포함)", () => {
+    expect(parseSubmitResult({ status: "ok", correct: 2, total: 3 })).toBeNull();
+    expect(parseSubmitResult({ status: "ok", kind: "new", total: 1, correct: 0, results: [{ ...result, box: 6 }] })).toBeNull();
+    expect(
+      parseSubmitResult({ status: "ok", kind: "new", total: 1, correct: 0, results: [{ ...result, due_at: "x" }] }),
+    ).toBeNull();
+    expect(parseSubmitResult(null)).toBeNull();
   });
 });

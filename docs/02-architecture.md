@@ -24,7 +24,7 @@
 | PWA | 수동 구현(manifest + 최소 service worker) | 라이브러리는 정적 export와 충돌 가능성이 있어 보류 |
 | 호스팅 | GitHub Pages → (도메인 구입 후) Cloudflare Pages | |
 
-## 현재 폴더 구조 (M1-B-1 기준, 2026-12-01)
+## 현재 폴더 구조 (M2-A 기준, 2026-12-02)
 ```
 src/
   app/
@@ -34,9 +34,10 @@ src/
     auth/callback/       /auth/callback/ OAuth 복귀(코드 교환) + 오류 안내
     onboarding/          /onboarding/ 닉네임 가입(자유 가입)
     (app)/               로그인·가입을 마친 사용자 영역(라우트 그룹, URL 에는 안 붙음). layout = AppShell
-      home/              /home/ 오늘의 학습 카드(오늘 학습 수) + 내 학습 설정
+      home/              /home/ 오늘의 학습 카드 + 오늘의 복습 + 학습 현황(누적·레벨별) + 12주 잔디 + 내 학습 설정
       learn/             /learn/ 학습 탭, learn/session/ 오늘의 학습 세션(탭 숨김)
-      review/ ranking/   준비 중 화면
+      review/            /review/ 복습 탭(대기 수·[복습 시작]), review/session/ 복습 세션(탭 숨김)
+      ranking/           준비 중 화면
       me/                /me/ 내 정보(닉네임, 설정 요약, 효과음, 테마, 로그아웃), me/settings/ 학습 설정(첫 설정 겸용)
     start/               게스트 온보딩: / (언어), purpose/, level/, test/(짧은 테스트), taste/(맛보기), done/(종료)
     lab/speech/          음성 실험 페이지(M0 진단용. 화면 링크 없음, 주소로만 접근)
@@ -51,8 +52,9 @@ src/
     guest/               게스트 온보딩 화면(steps, PlacementTest, Taste, GuestDone, StepLayout, Flags),
                          storage(localStorage 저장소 훅), useGuestGate(가드), routes, migrate(로그인 후 이관), useTts
     settings/            api.ts — ssong_user_settings 조회, ssong_save_settings RPC 호출
-    app/                 AppShell(가드·설정 컨텍스트·하단 탭), Home(오늘의 학습·설정 요약), pages(학습 탭·내 정보·설정·준비 중), sound(효과음)
-    learn/               StudySession(카드 → 퀴즈 → 제출 → 결과), StudySettingTag(현재 설정 "Lv2 · 여행 회화" 표시, 오늘의 학습 카드·세션 공용), api(start/submit RPC, 오늘 학습 수)
+    app/                 AppShell(가드·설정 컨텍스트·하단 탭), Home(오늘의 학습·복습·현황·잔디·설정), pages(학습 탭·복습 탭·내 정보·설정·준비 중), sound(효과음)
+    learn/               StudySession(새 단어·복습 세션 시작과 상태별 화면), SessionRunner(카드 → 퀴즈 → 제출 → 서버 판정 결과·다음 복습 예정, 두 종류 공용), StudySettingTag, api(시작·제출 RPC)
+    dashboard/           api(ssong_get_dashboard 호출·useDashboard), DashboardCards(복습 카드, 학습 현황, 12주 잔디)
     speech-lab/          SpeechLab.tsx (음성 실험 화면)
     legal/               LegalDoc(약관·방침 공통 틀), constants(서비스명·시행일·문의 창구)
   lib/
@@ -64,7 +66,8 @@ src/
     placement/           레벨 테스트: staircase.ts(PlacementAlgorithm 인터페이스 + 계단식 구현), questions.ts(출제·보기·형식 검사) + 테스트
     taste/content.ts     맛보기 형식 검사, 폴백 규칙(resolveTasteKey), 퀴즈 생성 + 테스트
     settings/settings.ts 서버 설정 행 파싱, 저장 결과 코드, 저장 후 복귀 경로(?from=home|learn → /home/·/learn/, 허용 목록 고정)
-    learn/               config.ts(DAILY_NEW_WORDS·QUIZ_CHOICES), session.ts(응답 해석·퀴즈·집계·제출 데이터), display.ts(설정 표시·daily 채움 안내 문구), wordSeed.ts(시드 검증·SQL 생성) + 테스트
+    learn/               config.ts(DAILY_NEW_WORDS·REVIEW_SET_SIZE), session.ts(시작·제출 응답 해석, 보기 번호 제출 데이터), schedule.ts(다음 복습 예정 요약), day.ts(KST 날짜), display.ts, wordSeed.ts + 테스트
+    dashboard/           dashboard.ts(대시보드 응답 해석, 잔디 4단계·12주 배치) + 테스트
     random.ts            난수 주입(Rng), 섞기, 시드 난수(테스트용)
     basePath.ts          하위 경로 환경변수
     theme.ts             테마 저장·적용, 첫 렌더용 인라인 스크립트
@@ -77,12 +80,13 @@ content/                 정적 학습 콘텐츠(빌드 때 번들, 서버 요�
   words/{lang}/{level}.json  로그인 학습용 단어(기획자 제공 예정) → npm run seed:words 로 SQL 생성
 scripts/gen-word-seed.mjs 단어 시드 SQL 생성(로컬 전용, DB 접속 없음. Node 타입 제거 실행으로 src/lib/learn/wordSeed.ts 사용)
 supabase/migrations/     DB 마이그레이션 SQL (ssong_ 객체만)
+supabase/tests/          DB 테스트(PGlite 메모리 DB에 마이그레이션 적용 후 RPC·RLS 확인, npm test 에 포함)
 public/                  sw.js, icons/, images/symbol_logo.png(심볼 로고 원본), og.png(공유 카드), .nojekyll
 scripts/gen-icons.mjs    심볼 로고(public/images/symbol_logo.png) → 앱 아이콘 5개 생성 (npm run icons)
 scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run og:image)
 .github/workflows/deploy.yml
 ```
-사용 버전: Next 16.4.x, React 19.3.x, TypeScript 5.9.x, ESLint 9.39.x, Vitest 5.1.x, @supabase/supabase-js 2.120.x, Node 22.12 이상.
+사용 버전: Next 16.4.x, React 19.3.x, TypeScript 5.9.x, ESLint 9.39.x, Vitest 5.1.x, @supabase/supabase-js 2.120.x, @electric-sql/pglite 0.6.x(개발용, DB 테스트), Node 22.12 이상.
 
 ## 인증 흐름 (M1-A)
 ```
@@ -132,6 +136,21 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
 - 게스트 값 이관: `AppShell`이 `loadSettingsAndMigrateGuest`(M1-B-0에서 만든 함수)로 서버 설정을 읽는다. 서버 설정이 없고 게스트 대기 값이 완전하면 저장(가입 직후 이관 실패 재시도), 서버 설정이 있으면 덮어쓰지 않고 대기 값만 버린다.
 - 효과음: Web Audio로 짧은 음을 만든다(파일 없음). 정답·오답 버튼 클릭 안에서만 재생(iOS 자동 재생 제한).
 
+## 복습·서버 판정·대시보드 흐름 (M2-A, 적용 대기)
+```
+새 단어: rpc ssong_start_session(10) → 서버: 단어 선정 + ssong_build_quiz(보기 4개·정답 위치) → 세션.quiz 에 저장
+         응답: words(카드) + questions[{word_id, word, choices}]  ← 정답 표시 없음
+복습:    rpc ssong_start_review(10)  → 서버: ssong_user_words 중 due_at ≤ 지금, 상자 낮은 순 → due 오래된 순, 최대 10개
+         응답: words 없음(뜻 미노출) + questions / 대기 0이면 empty
+제출:    rpc ssong_submit_answers(session_id, [{word_id, choice}])
+         → 서버: 저장된 정답과 비교해 판정 → ssong_study_logs(choice 포함) + ssong_user_words(ssong_srs_next) → 결과(문제별 정답·상자·다음 복습 시각)
+         이미 제출한 세션 → already_submitted + 저장된 결과(기록 중복 없음)
+홈:      rpc ssong_get_dashboard() → 오늘 학습 수, 복습 대기, 누적, 레벨별, 12주 잔디 (모두 서버 집계, KST)
+```
+- 간격 반복은 상자 0~5: 0 = 바로(다음 복습 세트), 1 = 1일, 2 = 3일, 3 = 7일, 4 = 14일, 5 = 30일. 맞히면 +1(최대 5), 틀리면 0. 1일 이상은 한국 날짜 + 간격일의 0시(KST)부터 대상. **교체 단위는 SQL 함수 `ssong_srs_next(box, is_correct, now)` 하나**(FSRS 등으로 바꿀 때 이 함수와 필요한 열만 바꾼다). 클라이언트에는 SRS 계산이 없다.
+- 새 단어 세트는 카드에서 뜻을 이미 보여 주므로 화면이 고르는 즉시 정오를 표시한다(표시용, 기록은 서버 판정). 복습 세트는 정답을 모르므로 [다음]까지 선택을 바꿀 수 있고 정오는 결과 화면에서 보여 준다.
+- "학습한 단어 수"(오늘·잔디)는 그날 학습·복습한 **서로 다른 단어 수**다. 누적·레벨별·복습 대기는 현재 설정 언어 기준.
+
 ## 정적 export 제약 (GitHub Pages)
 사용하지 않는 것: API Routes/Route Handlers, SSR, middleware, 서버 액션, `next/image` 서버 최적화(`images.unoptimized: true` 사용).
 하위 경로 배포: 프로젝트 사이트 주소가 `https://<아이디>.github.io/<저장소명>/`이므로 `NEXT_PUBLIC_BASE_PATH`로 `basePath`/`assetPrefix`를 제어한다. manifest의 `start_url`/`scope`, service worker 경로, 아이콘 경로도 basePath를 따라야 한다.
@@ -152,8 +171,8 @@ interface SpeechProvider {
   tts: { speak(text: string, lang: string): Promise<void>; cancel(): void };
   stt: { isSupported(): boolean; listen(lang: string): Promise<SttResult> };
 }
-// src/lib/srs — 처음엔 단순 방식, 이후 FSRS 등으로 교체 (M2)
-interface Scheduler { next(state: CardState, grade: Grade, now: Date): CardState }
+// 복습 간격(M2-A): 서버 계산 원칙(D-018)에 따라 클라이언트 모듈이 아니라 SQL 함수 하나로 분리했다
+// ssong_srs_next(box, is_correct, now) → (box, due_at). FSRS 등으로 바꿀 때 이 함수만 교체
 ```
 
 ## 데이터 모델
@@ -177,13 +196,28 @@ interface Scheduler { next(state: CardState, grade: Grade, now: Date): CardState
 - 규칙(닉네임 2~12자, 휴면 코드 정규화)은 `src/lib/auth/signup.ts`에도 같은 내용이 있다(화면 안내용). 최종 판단은 DB.
 - 초대 코드 발급: `docs/07-invite-codes.md` (휴면).
 
+### 적용 대기 (M2-A, `supabase/migrations/20261205000000_ssong_review.sql`)
+| 객체 | 내용 | 접근 |
+|---|---|---|
+| `ssong_user_words` | PK(user_id, word_id), `box`(0~5), `due_at`, `correct_count`, `wrong_count`, `last_answered_at`. 인덱스 (user_id, due_at) | RLS: 본인 행 SELECT만. 쓰기는 RPC로만 |
+| `ssong_study_sessions` 열 추가 | `kind`('new'/'review', 기본 'new'), `quiz` jsonb(보기·정답, 기존 세션은 null) | 기존과 같음(클라이언트 접근 불가) |
+| `ssong_study_logs` 열 추가 | `choice` smallint(고른 보기 번호, 기존 기록은 null) | 기존과 같음 |
+| `ssong_srs_next(box, is_correct, now)` | 간격 계산(교체 단위). 다음 상자·due_at | 내부 전용(EXECUTE 회수) |
+| `ssong_build_quiz(word_ids)` | 문제 만들기(오답 보기는 레벨 가까운 순·무작위, 같은 뜻 제외) | 내부 전용 |
+| `ssong_session_payload` (교체) | 응답에 `kind`, `questions` 추가, `distractors` 제거, 복습 세션은 `words` 빈 배열 | 내부 전용 |
+| `ssong_session_result(session_id, status)` | 제출 결과(문제별 판정·정답·상자·due) | 내부 전용 |
+| `ssong_start_session` (교체) | 이어하기를 kind='new'·quiz 있는 세션으로 한정, 새 세션에 quiz 저장 | authenticated만 |
+| `ssong_start_review(p_count)` | 복습 세트 시작/이어하기. status: ok/empty/no_settings/… | authenticated만 |
+| `ssong_submit_answers` (교체) | 답안 `{word_id, choice}`, 서버 판정·기록·복습 상태 갱신. status: ok/already_submitted/not_found/expired/invalid_answers/not_authenticated | authenticated만 |
+| `ssong_get_dashboard()` | 홈 집계(읽기 전용) | authenticated만 |
+- 적용 시 기존 `ssong_study_logs`를 시간 순서대로 `ssong_srs_next`에 넣어 `ssong_user_words`를 채운다(기록은 그대로).
+
 ### 이후 (개념 초안 — 진행하며 확정, 모두 `ssong_` 접두어)
 - `ssong_profiles` 확장: 현재 레벨, 환경설정(테마, 효과음)
 - `languages`, `tracks`, `levels`, `units`: 학습 구조 (언어 코드 en/ja, 트랙 태그)
 - `items`: 학습 항목(단어/문장), 언어 코드, 레벨, 한국어 뜻, 예문
 - `item_tracks`: 항목과 트랙의 다대다 연결
-- `user_item_state`: 사용자별 SRS 상태(다음 복습 시각, 간격 등)
-- `review_logs`: 정답/오답 기록 (추가만 가능, 수정 불가)
+- ~~`user_item_state`, `review_logs`~~ → M2-A `ssong_user_words`, `ssong_study_logs`(복습 기록도 같은 테이블, 세션 kind로 구분)
 - `xp_events`, `streaks`: 노력 기반 점수와 연속 출석
 - `friendships`, 주간 랭킹 뷰
 모든 테이블에 RLS. 사용자 데이터는 본인만 읽고 쓰며, 랭킹용 최소 정보만 친구에게 공개한다.

@@ -47,6 +47,15 @@
 }
 
 :root {
+  /* 학습 잔디 4단계 (0 / 1~10 / 11~20 / 21+). 새 hex 없이 기존 토큰(진행 막대 바탕·브랜드·불꽃 아이콘 주황)을 섞는다.
+     data-theme 이 같은 <html> 에 있으므로 테마마다 다시 계산된다. 의미는 글자(aria-label·탭 표시·범례)로도 전달한다. */
+  --color-grass-0: var(--color-track);
+  --color-grass-1: color-mix(in srgb, var(--color-brand) 50%, var(--color-track));
+  --color-grass-2: var(--color-brand);
+  --color-grass-3: color-mix(in srgb, var(--color-brand) 40%, var(--color-streak-icon));
+}
+
+:root {
   /* 카카오 로그인 버튼 전용 (카카오 디자인 가이드 색, 테마와 무관하게 고정). 다른 곳에 쓰지 않는다. */
   --kakao-bg: #fee500;
   --kakao-symbol: #000000;

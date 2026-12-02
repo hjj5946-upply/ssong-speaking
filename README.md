@@ -10,7 +10,8 @@
 | 랜딩(`/`) → 카카오 로그인 → 닉네임 가입(`/onboarding/`) → 임시 홈(`/home/`) | `src/features/auth/`, `src/app/` |
 | 게스트 온보딩 `/start/`(언어·목적·수준·짧은 테스트) → 맛보기 `/start/taste/` → 로그인 유도, 가입 후 설정 이관 | `src/features/guest/`, `src/lib/{guest,placement,taste}/` |
 | 정적 콘텐츠(레벨 테스트 문항, 맛보기 세트). 새 파일은 `index.ts`에 등록(누락 시 `npm test` 실패) | `content/` |
-| 로그인 영역: 하단 탭, 홈, 오늘의 학습 세션, 내 정보·학습 설정 | `src/app/(app)/`, `src/features/{app,learn}/`, `src/lib/learn/` |
+| 로그인 영역: 하단 탭, 홈(학습 현황 대시보드·12주 잔디), 오늘의 학습 세션, 복습 탭·복습 세션, 내 정보·학습 설정 | `src/app/(app)/`, `src/features/{app,learn,dashboard}/`, `src/lib/{learn,dashboard}/` |
+| 복습(간격 반복, 상자 0~5)·서버 정답 판정·대시보드 집계는 DB 함수(`ssong_srs_next`, `ssong_start_review`, `ssong_submit_answers`, `ssong_get_dashboard`) | `supabase/migrations/20261205000000_ssong_review.sql` |
 | 단어 시드 SQL 생성: `content/words/{lang}/{level}.json` → `npm run seed:words -- --out supabase/migrations/<타임스탬프>_ssong_words_seed.sql` (DB 접속 없음, 적용은 승인 후 db push) | `scripts/gen-word-seed.mjs` |
 | Supabase 클라이언트(공개 env 2개만), 닉네임 규칙·가입 결과 코드(순수 함수 + 테스트) | `src/lib/supabase/`, `src/lib/auth/` |
 | DB 마이그레이션(`ssong_profiles`, `ssong_invite_codes`, `ssong_redeem_invite`, RLS) | `supabase/migrations/` |
@@ -33,7 +34,8 @@ npm install        # 의존성 설치
 npm run dev        # 개발 서버 → http://localhost:3000
 npm run lint       # 린트
 npm run typecheck  # 타입 검사
-npm test           # 단위 테스트
+npm test           # 단위 테스트 + DB 테스트(PGlite, 메모리 DB)
+npm run test:db    # DB 테스트만 (supabase/tests, 마이그레이션 SQL 동작 확인. 실제 DB 접속 없음)
 npm run build      # 정적 export → out/ 폴더 생성
 ```
 
@@ -51,6 +53,8 @@ Supabase 프로젝트를 다른 토이 프로젝트와 같이 쓰므로 `CLAUDE.
 set -a; . ./.env.local; set +a          # DATABASE_URL 을 현재 셸에만 불러오기 (값을 출력하지 않기)
 npx supabase db push --db-url "$DATABASE_URL"
 ```
+RPC 응답·입력 형식을 바꾸는 마이그레이션은 **적용 직후 바로 화면을 배포**합니다. 그 사이에는 옛 화면이 실패합니다(`docs/06-open-issues.md` R-22).
+
 초대 코드는 휴면 상태입니다(초대제 복귀 시 `docs/07-invite-codes.md` 참고).
 
 ### 카카오 로그인 설정 (총괄)
@@ -114,6 +118,7 @@ cd /tmp/site && python3 -m http.server 4173
 | `docs/m1a-manual-checklist.md` | M1-A 로그인·가입 수동 검증 체크리스트 |
 | `docs/m1b0-manual-checklist.md` | M1-B-0 게스트 온보딩·이관·실기기 수동 검증 체크리스트 |
 | `docs/m1b1-manual-checklist.md` | M1-B-1 폰트·오늘의 학습 수동 검증 체크리스트 |
+| `docs/m2-manual-checklist.md` | M2 복습·서버 판정·홈 대시보드 수동 검증 체크리스트 |
 | `docs/prompts/M0.md` | M0 인수·검증 프롬프트 (Claude Code에 전달) |
 | `docs/m0-test-report.md` | M0 실기기 테스트 보고서 틀 (사용자가 채움) |
 

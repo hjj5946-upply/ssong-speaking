@@ -1,5 +1,6 @@
-// 오늘의 학습 세션: 서버 응답 해석, 퀴즈 만들기, 정오답 집계·제출 데이터 (순수 함수).
-// 단어 선정은 서버(ssong_start_session)가 한다. 여기서는 받은 단어로 화면용 퀴즈만 만든다.
+// 학습·복습 세션: 서버 응답 해석, 제출 데이터, 결과 해석 (순수 함수).
+// 단어 선정·보기 만들기·정답 판정은 서버(ssong_start_session / ssong_start_review / ssong_submit_answers)가 한다.
+// 시작 응답에는 정답 표시가 없다. 화면은 고른 보기 번호만 보내고, 정답은 제출 응답으로 받는다(R-19).
 import {
   isLangId,
   isLevel,
@@ -8,9 +9,10 @@ import {
   type Level,
   type PurposeId,
 } from "@/lib/onboarding/options";
-import { shuffle, type Rng } from "@/lib/random";
-import { QUIZ_CHOICES } from "./config";
 
+export type SessionKind = "new" | "review";
+
+/** 새 단어 세션의 카드 (복습 세션에는 없다: 뜻을 먼저 보여 주지 않는다) */
 export type StudyWord = {
   id: string;
   word: string;
@@ -20,22 +22,25 @@ export type StudyWord = {
   level: Level;
 };
 
-export type DistractorCandidate = { meaning: string; level: Level };
+/** 서버가 만든 뜻 고르기 문제. 정답 번호는 없다 */
+export type QuizQuestion = { wordId: string; word: string; choices: string[] };
 
 export type StartedSession = {
   sessionId: string;
+  kind: SessionKind;
   resumed: boolean;
   filledFromDaily: boolean;
   lang: LangId;
   level: Level;
   purpose: PurposeId;
   words: StudyWord[];
-  distractors: DistractorCandidate[];
+  questions: QuizQuestion[];
 };
 
 export type StartSessionResult =
   | { status: "ok"; session: StartedSession }
   | { status: "exhausted" | "no_content"; lang: LangId; level: Level; purpose: PurposeId }
+  | { status: "empty" } // 복습: 지금 복습할 단어 없음
   | { status: "no_settings" | "not_registered" | "not_authenticated" };
 
 type Raw = Record<string, unknown>;
@@ -48,6 +53,10 @@ function nonEmpty(value: unknown): value is string {
   return typeof value === "string" && value.length > 0;
 }
 
+function isIndex(value: unknown): value is number {
+  return typeof value === "number" && Number.isInteger(value) && value >= 0;
+}
+
 function parseWord(raw: unknown): StudyWord | null {
   if (!isRecord(raw)) return null;
   const { id, word, meaning, example, example_ko: exampleKo, level } = raw;
@@ -56,11 +65,23 @@ function parseWord(raw: unknown): StudyWord | null {
   return { id, word, meaning, example, exampleTranslation: exampleKo, level };
 }
 
-// ssong_start_session 의 jsonb 응답 → 타입. 모르는 형식이면 null (화면은 오류 안내)
+function parseQuestion(raw: unknown): QuizQuestion | null {
+  if (!isRecord(raw)) return null;
+  const { word_id: wordId, word, choices } = raw;
+  if (!nonEmpty(wordId) || !nonEmpty(word) || !Array.isArray(choices) || choices.length === 0) return null;
+  if (!choices.every(nonEmpty) || new Set(choices).size !== choices.length) return null;
+  return { wordId, word, choices: choices as string[] };
+}
+
+function allParsed<T>(items: (T | null)[]): items is T[] {
+  return items.every((item) => item !== null);
+}
+
+// ssong_start_session / ssong_start_review 의 jsonb 응답 → 타입. 모르는 형식이면 null (화면은 오류 안내)
 export function parseStartSession(raw: unknown): StartSessionResult | null {
   if (!isRecord(raw)) return null;
   const { status } = raw;
-  if (status === "no_settings" || status === "not_registered" || status === "not_authenticated") {
+  if (status === "no_settings" || status === "not_registered" || status === "not_authenticated" || status === "empty") {
     return { status };
   }
   if (status === "exhausted" || status === "no_content") {
@@ -68,108 +89,118 @@ export function parseStartSession(raw: unknown): StartSessionResult | null {
     return { status, lang: raw.lang, level: raw.level, purpose: raw.purpose };
   }
   if (status !== "ok") return null;
+  const { kind } = raw;
+  if (kind !== "new" && kind !== "review") return null;
   if (!nonEmpty(raw.session_id) || !isLangId(raw.lang) || !isLevel(raw.level) || !isPurposeId(raw.purpose)) {
     return null;
   }
-  if (!Array.isArray(raw.words) || !Array.isArray(raw.distractors)) return null;
+  if (!Array.isArray(raw.words) || !Array.isArray(raw.questions)) return null;
   const words = raw.words.map(parseWord);
-  if (words.length === 0 || words.some((w) => w === null)) return null;
-  const distractors = raw.distractors.flatMap((d): DistractorCandidate[] =>
-    isRecord(d) && nonEmpty(d.meaning) && isLevel(d.level) ? [{ meaning: d.meaning, level: d.level }] : [],
-  );
+  const questions = raw.questions.map(parseQuestion);
+  if (!allParsed(words) || !allParsed(questions) || questions.length === 0) return null;
+  // 새 단어 세션: 카드와 문제가 같은 단어 집합이어야 한다
+  if (kind === "new") {
+    const ids = new Set(words.map((w) => w.id));
+    if (words.length !== questions.length || !questions.every((q) => ids.has(q.wordId))) return null;
+  }
   return {
     status: "ok",
     session: {
       sessionId: raw.session_id,
+      kind,
       resumed: raw.resumed === true,
       filledFromDaily: raw.filled_from_daily === true,
       lang: raw.lang,
       level: raw.level,
       purpose: raw.purpose,
-      words: words as StudyWord[],
-      distractors,
+      words,
+      questions,
     },
   };
 }
 
-export type StudyQuizQuestion = { wordId: string; word: string; answer: string; choices: string[] };
-
-// 단어마다 뜻 고르기 한 문제. 오답 보기는 같은 레벨에서 먼저, 모자라면 레벨이 가까운 순서로.
-// 후보 = 세션의 다른 단어 뜻 + 서버가 준 오답 후보. 같은 뜻은 한 번만, 정답과 같은 뜻은 제외.
-export function buildStudyQuiz(
-  words: readonly StudyWord[],
-  distractors: readonly DistractorCandidate[],
-  rng: Rng,
-  choiceCount: number = QUIZ_CHOICES,
-): StudyQuizQuestion[] {
-  return shuffle(words, rng).map((word) => {
-    const candidates: DistractorCandidate[] = [
-      ...words.filter((w) => w.id !== word.id).map((w) => ({ meaning: w.meaning, level: w.level })),
-      ...distractors,
-    ];
-    const byDistance = new Map<number, DistractorCandidate[]>();
-    for (const c of candidates) {
-      const d = Math.abs(c.level - word.level);
-      byDistance.set(d, [...(byDistance.get(d) ?? []), c]);
-    }
-    const picked = new Set<string>([word.meaning]);
-    const wrong: string[] = [];
-    for (const distance of [...byDistance.keys()].sort((a, b) => a - b)) {
-      for (const c of shuffle(byDistance.get(distance) ?? [], rng)) {
-        if (wrong.length >= choiceCount - 1) break;
-        if (picked.has(c.meaning)) continue;
-        picked.add(c.meaning);
-        wrong.push(c.meaning);
-      }
-    }
-    return { wordId: word.id, word: word.word, answer: word.meaning, choices: shuffle([word.meaning, ...wrong], rng) };
-  });
+/**
+ * 새 단어 세션에서 바로 보여 줄 정오 표시용 정답 번호.
+ * 카드에서 이미 뜻을 보여 준 단어라 화면이 즉시 피드백할 수 있다(표시용, 기록은 서버 판정).
+ * 복습 세션(카드 없음)이거나 찾지 못하면 null → 제출 후 서버 결과로 보여 준다.
+ */
+export function knownAnswerIndex(question: QuizQuestion, words: readonly StudyWord[]): number | null {
+  const word = words.find((w) => w.id === question.wordId);
+  if (!word) return null;
+  const index = question.choices.indexOf(word.meaning);
+  return index >= 0 ? index : null;
 }
 
-export type AnswerRecord = { wordId: string; correct: boolean };
+export type AnswerRecord = { wordId: string; choice: number };
 
-export type SessionSummary = { total: number; correct: number; wrongWordIds: string[] };
+export type AnswerPayload = { word_id: string; choice: number }[];
 
-export function summarize(records: readonly AnswerRecord[]): SessionSummary {
-  return {
-    total: records.length,
-    correct: records.filter((r) => r.correct).length,
-    wrongWordIds: records.filter((r) => !r.correct).map((r) => r.wordId),
-  };
-}
-
-export type AnswerPayload = { word_id: string; is_correct: boolean }[];
-
-// 제출 데이터: 세션 단어마다 정확히 한 번씩 답했을 때만 만든다(서버도 같은 검사를 한다)
+// 제출 데이터: 문제마다 정확히 한 번씩, 있는 보기 번호로 답했을 때만 만든다(서버도 같은 검사를 한다)
 export function buildAnswerPayload(
-  words: readonly StudyWord[],
+  questions: readonly QuizQuestion[],
   records: readonly AnswerRecord[],
 ): AnswerPayload | null {
-  if (records.length !== words.length) return null;
-  const ids = new Set(words.map((w) => w.id));
+  if (records.length !== questions.length) return null;
+  const byId = new Map(questions.map((q) => [q.wordId, q]));
   const seen = new Set<string>();
   for (const r of records) {
-    if (!ids.has(r.wordId) || seen.has(r.wordId)) return null;
+    const q = byId.get(r.wordId);
+    if (!q || seen.has(r.wordId) || !isIndex(r.choice) || r.choice >= q.choices.length) return null;
     seen.add(r.wordId);
   }
-  return records.map((r) => ({ word_id: r.wordId, is_correct: r.correct }));
+  return records.map((r) => ({ word_id: r.wordId, choice: r.choice }));
 }
 
+/** 서버 판정 결과 한 문제 (문제 순서대로) */
+export type AnswerResult = {
+  wordId: string;
+  word: string;
+  meaning: string;
+  choice: number | null;
+  answer: number;
+  correct: boolean;
+  /** 지금 복습 상태: 상자 0~5, 다음 복습 시각 */
+  box: number;
+  dueAt: Date;
+};
+
+export type SubmittedSession = {
+  kind: SessionKind;
+  total: number;
+  correct: number;
+  results: AnswerResult[];
+};
+
 export type SubmitResult =
-  | { status: "ok"; correct: number; total: number }
-  | { status: "already_submitted" | "not_found" | "invalid_answers" | "not_authenticated" };
+  | ({ status: "ok" | "already_submitted" } & SubmittedSession)
+  | { status: "not_found" | "invalid_answers" | "expired" | "not_authenticated" };
+
+function parseAnswerResult(raw: unknown): AnswerResult | null {
+  if (!isRecord(raw)) return null;
+  const { word_id: wordId, word, meaning, choice, answer, is_correct: correct, box, due_at: dueAt } = raw;
+  if (!nonEmpty(wordId) || !nonEmpty(word) || !nonEmpty(meaning) || !isIndex(answer)) return null;
+  if (typeof correct !== "boolean" || !(choice === null || isIndex(choice))) return null;
+  if (!isIndex(box) || box > 5 || typeof dueAt !== "string") return null;
+  const due = new Date(dueAt);
+  if (Number.isNaN(due.getTime())) return null;
+  return { wordId, word, meaning, choice, answer, correct, box, dueAt: due };
+}
 
 export function parseSubmitResult(raw: unknown): SubmitResult | null {
   if (!isRecord(raw)) return null;
   const { status } = raw;
-  if (status === "ok") {
-    if (typeof raw.correct !== "number" || typeof raw.total !== "number") return null;
-    return { status, correct: raw.correct, total: raw.total };
+  if (status === "ok" || status === "already_submitted") {
+    const { kind, total, correct } = raw;
+    if (kind !== "new" && kind !== "review") return null;
+    if (!isIndex(total) || !isIndex(correct) || !Array.isArray(raw.results)) return null;
+    const results = raw.results.map(parseAnswerResult);
+    if (!allParsed(results)) return null;
+    return { status, kind, total, correct, results };
   }
   if (
-    status === "already_submitted" ||
     status === "not_found" ||
     status === "invalid_answers" ||
+    status === "expired" ||
     status === "not_authenticated"
   ) {
     return { status };
