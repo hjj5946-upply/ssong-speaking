@@ -2,35 +2,1089 @@
   "lang": "en",
   "level": 2,
   "words": [
-    {"key": "en-2-weather", "word": "weather", "meaning": "날씨", "example": "The weather is nice today.", "exampleTranslation": "오늘은 날씨가 좋아요.", "tracks": ["daily", "travel"]},
-    {"key": "en-2-order", "word": "order", "meaning": "주문하다", "example": "I will order a coffee.", "exampleTranslation": "커피를 한 잔 주문할게요.", "tracks": ["daily", "travel"]},
-    {"key": "en-2-comfortable", "word": "comfortable", "meaning": "편안한", "example": "This chair is very comfortable.", "exampleTranslation": "이 의자는 아주 편안해요.", "tracks": ["daily"]},
-    {"key": "en-2-arrive", "word": "arrive", "meaning": "도착하다", "example": "The train will arrive at noon.", "exampleTranslation": "기차는 정오에 도착할 거예요.", "tracks": ["daily", "travel"]},
-    {"key": "en-2-decide", "word": "decide", "meaning": "결정하다", "example": "I can't decide what to eat.", "exampleTranslation": "무엇을 먹을지 결정을 못 하겠어요.", "tracks": ["daily"]},
-    {"key": "en-2-borrow", "word": "borrow", "meaning": "빌리다", "example": "Can I borrow your pen?", "exampleTranslation": "펜 좀 빌려도 될까요?", "tracks": ["daily"]},
-    {"key": "en-2-ticket", "word": "ticket", "meaning": "표", "example": "I bought two tickets.", "exampleTranslation": "나는 표를 두 장 샀어요.", "tracks": ["daily", "travel"]},
-    {"key": "en-2-delicious", "word": "delicious", "meaning": "맛있는", "example": "The soup is delicious.", "exampleTranslation": "수프가 맛있어요.", "tracks": ["daily"]},
-    {"key": "en-2-invite", "word": "invite", "meaning": "초대하다", "example": "I want to invite you to dinner.", "exampleTranslation": "저녁 식사에 초대하고 싶어요.", "tracks": ["daily"]},
-    {"key": "en-2-forget", "word": "forget", "meaning": "잊다", "example": "Don't forget your umbrella.", "exampleTranslation": "우산 잊지 마세요.", "tracks": ["daily"]},
-    {"key": "en-2-nervous", "word": "nervous", "meaning": "긴장한", "example": "I feel nervous before tests.", "exampleTranslation": "나는 시험 전에 긴장돼요.", "tracks": ["daily"]},
-    {"key": "en-2-crowded", "word": "crowded", "meaning": "붐비는", "example": "The subway is crowded.", "exampleTranslation": "지하철이 붐벼요.", "tracks": ["daily", "travel"]},
-    {"key": "en-2-repair", "word": "repair", "meaning": "수리하다", "example": "He can repair bikes.", "exampleTranslation": "그는 자전거를 수리할 수 있어요.", "tracks": ["daily"]},
-    {"key": "en-2-airport", "word": "airport", "meaning": "공항", "example": "The airport is far from here.", "exampleTranslation": "공항은 여기서 멀어요.", "tracks": ["daily", "travel"]},
-    {"key": "en-2-hotel", "word": "hotel", "meaning": "호텔", "example": "We stayed at a small hotel.", "exampleTranslation": "우리는 작은 호텔에 묵었어요.", "tracks": ["daily", "travel"]},
-    {"key": "en-2-reservation", "word": "reservation", "meaning": "예약", "example": "I have a reservation for two.", "exampleTranslation": "두 명 예약을 했어요.", "tracks": ["daily", "travel"]},
-    {"key": "en-2-passport", "word": "passport", "meaning": "여권", "example": "Don't lose your passport.", "exampleTranslation": "여권을 잃어버리지 마세요.", "tracks": ["daily", "travel"]},
-    {"key": "en-2-direction", "word": "direction", "meaning": "방향", "example": "Which direction is the station?", "exampleTranslation": "역은 어느 방향이에요?", "tracks": ["daily", "travel"]},
-    {"key": "en-2-meeting", "word": "meeting", "meaning": "회의", "example": "I have a meeting at three.", "exampleTranslation": "나는 세 시에 회의가 있어요.", "tracks": ["daily", "business", "exam"]},
-    {"key": "en-2-customer", "word": "customer", "meaning": "고객", "example": "The customer is waiting.", "exampleTranslation": "고객이 기다리고 있어요.", "tracks": ["daily", "business"]},
-    {"key": "en-2-email", "word": "email", "meaning": "이메일", "example": "I will send you an email.", "exampleTranslation": "이메일을 보낼게요.", "tracks": ["daily", "business"]},
-    {"key": "en-2-price", "word": "price", "meaning": "가격", "example": "What is the price?", "exampleTranslation": "가격이 얼마예요?", "tracks": ["daily", "business", "exam"]},
-    {"key": "en-2-discount", "word": "discount", "meaning": "할인", "example": "Is there a discount today?", "exampleTranslation": "오늘 할인이 있나요?", "tracks": ["daily", "travel", "business"]},
-    {"key": "en-2-receipt", "word": "receipt", "meaning": "영수증", "example": "Please keep the receipt.", "exampleTranslation": "영수증을 보관해 주세요.", "tracks": ["daily", "exam"]},
-    {"key": "en-2-appointment", "word": "appointment", "meaning": "약속", "example": "I have an appointment at noon.", "exampleTranslation": "나는 정오에 약속이 있어요.", "tracks": ["daily", "business", "exam"]},
-    {"key": "en-2-luggage", "word": "luggage", "meaning": "짐", "example": "My luggage is heavy.", "exampleTranslation": "내 짐이 무거워요.", "tracks": ["daily", "travel"]},
-    {"key": "en-2-cancel", "word": "cancel", "meaning": "취소하다", "example": "I need to cancel my order.", "exampleTranslation": "주문을 취소해야 해요.", "tracks": ["daily", "travel", "business", "exam"]},
-    {"key": "en-2-empty", "word": "empty", "meaning": "비어 있는", "example": "The box is empty.", "exampleTranslation": "상자가 비어 있어요.", "tracks": ["daily"]},
-    {"key": "en-2-leave", "word": "leave", "meaning": "떠나다", "example": "We leave at eight.", "exampleTranslation": "우리는 여덟 시에 떠나요.", "tracks": ["daily", "travel"]},
-    {"key": "en-2-wait", "word": "wait", "meaning": "기다리다", "example": "Please wait here.", "exampleTranslation": "여기서 기다려 주세요.", "tracks": ["daily", "travel"]}
+    {
+      "key": "en-2-weather",
+      "word": "weather",
+      "meaning": "날씨",
+      "example": "The weather is nice today.",
+      "exampleTranslation": "오늘은 날씨가 좋아요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-order",
+      "word": "order",
+      "meaning": "주문하다",
+      "example": "I will order a coffee.",
+      "exampleTranslation": "커피를 한 잔 주문할게요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-comfortable",
+      "word": "comfortable",
+      "meaning": "편안한",
+      "example": "This chair is very comfortable.",
+      "exampleTranslation": "이 의자는 아주 편안해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-arrive",
+      "word": "arrive",
+      "meaning": "도착하다",
+      "example": "The train will arrive at noon.",
+      "exampleTranslation": "기차는 정오에 도착할 거예요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-decide",
+      "word": "decide",
+      "meaning": "결정하다",
+      "example": "I can't decide what to eat.",
+      "exampleTranslation": "무엇을 먹을지 결정을 못 하겠어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-borrow",
+      "word": "borrow",
+      "meaning": "빌리다",
+      "example": "Can I borrow your pen?",
+      "exampleTranslation": "펜 좀 빌려도 될까요?",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-ticket",
+      "word": "ticket",
+      "meaning": "표",
+      "example": "I bought two tickets.",
+      "exampleTranslation": "나는 표를 두 장 샀어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-delicious",
+      "word": "delicious",
+      "meaning": "맛있는",
+      "example": "The soup is delicious.",
+      "exampleTranslation": "수프가 맛있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-invite",
+      "word": "invite",
+      "meaning": "초대하다",
+      "example": "I want to invite you to dinner.",
+      "exampleTranslation": "저녁 식사에 초대하고 싶어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-forget",
+      "word": "forget",
+      "meaning": "잊다",
+      "example": "Don't forget your umbrella.",
+      "exampleTranslation": "우산 잊지 마세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-nervous",
+      "word": "nervous",
+      "meaning": "긴장한",
+      "example": "I feel nervous before tests.",
+      "exampleTranslation": "나는 시험 전에 긴장돼요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-crowded",
+      "word": "crowded",
+      "meaning": "붐비는",
+      "example": "The subway is crowded.",
+      "exampleTranslation": "지하철이 붐벼요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-repair",
+      "word": "repair",
+      "meaning": "수리하다",
+      "example": "He can repair bikes.",
+      "exampleTranslation": "그는 자전거를 수리할 수 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-airport",
+      "word": "airport",
+      "meaning": "공항",
+      "example": "The airport is far from here.",
+      "exampleTranslation": "공항은 여기서 멀어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-hotel",
+      "word": "hotel",
+      "meaning": "호텔",
+      "example": "We stayed at a small hotel.",
+      "exampleTranslation": "우리는 작은 호텔에 묵었어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-reservation",
+      "word": "reservation",
+      "meaning": "예약",
+      "example": "I have a reservation for two.",
+      "exampleTranslation": "두 명 예약을 했어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-passport",
+      "word": "passport",
+      "meaning": "여권",
+      "example": "Don't lose your passport.",
+      "exampleTranslation": "여권을 잃어버리지 마세요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-direction",
+      "word": "direction",
+      "meaning": "방향",
+      "example": "Which direction is the station?",
+      "exampleTranslation": "역은 어느 방향이에요?",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-meeting",
+      "word": "meeting",
+      "meaning": "회의",
+      "example": "I have a meeting at three.",
+      "exampleTranslation": "나는 세 시에 회의가 있어요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-customer",
+      "word": "customer",
+      "meaning": "고객",
+      "example": "The customer is waiting.",
+      "exampleTranslation": "고객이 기다리고 있어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-email",
+      "word": "email",
+      "meaning": "이메일",
+      "example": "I will send you an email.",
+      "exampleTranslation": "이메일을 보낼게요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-price",
+      "word": "price",
+      "meaning": "가격",
+      "example": "What is the price?",
+      "exampleTranslation": "가격이 얼마예요?",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-discount",
+      "word": "discount",
+      "meaning": "할인",
+      "example": "Is there a discount today?",
+      "exampleTranslation": "오늘 할인이 있나요?",
+      "tracks": [
+        "daily",
+        "travel",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-receipt",
+      "word": "receipt",
+      "meaning": "영수증",
+      "example": "Please keep the receipt.",
+      "exampleTranslation": "영수증을 보관해 주세요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-appointment",
+      "word": "appointment",
+      "meaning": "약속",
+      "example": "I have an appointment at noon.",
+      "exampleTranslation": "나는 정오에 약속이 있어요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-luggage",
+      "word": "luggage",
+      "meaning": "짐",
+      "example": "My luggage is heavy.",
+      "exampleTranslation": "내 짐이 무거워요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-cancel",
+      "word": "cancel",
+      "meaning": "취소하다",
+      "example": "I need to cancel my order.",
+      "exampleTranslation": "주문을 취소해야 해요.",
+      "tracks": [
+        "daily",
+        "travel",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-empty",
+      "word": "empty",
+      "meaning": "비어 있는",
+      "example": "The box is empty.",
+      "exampleTranslation": "상자가 비어 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-leave",
+      "word": "leave",
+      "meaning": "떠나다",
+      "example": "We leave at eight.",
+      "exampleTranslation": "우리는 여덟 시에 떠나요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-wait",
+      "word": "wait",
+      "meaning": "기다리다",
+      "example": "Please wait here.",
+      "exampleTranslation": "여기서 기다려 주세요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-suitcase",
+      "word": "suitcase",
+      "meaning": "여행용 가방",
+      "example": "My suitcase is very heavy.",
+      "exampleTranslation": "내 여행용 가방은 아주 무거워요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-flight",
+      "word": "flight",
+      "meaning": "항공편",
+      "example": "The flight leaves at noon.",
+      "exampleTranslation": "그 항공편은 정오에 출발해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-tourist",
+      "word": "tourist",
+      "meaning": "관광객",
+      "example": "Many tourists visit this city.",
+      "exampleTranslation": "많은 관광객이 이 도시를 찾아요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-souvenir",
+      "word": "souvenir",
+      "meaning": "기념품",
+      "example": "I bought a souvenir for my friend.",
+      "exampleTranslation": "나는 친구에게 줄 기념품을 샀어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-currency",
+      "word": "currency",
+      "meaning": "통화",
+      "example": "What currency do they use here?",
+      "exampleTranslation": "여기서는 어떤 통화를 쓰나요?",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-exchange",
+      "word": "exchange",
+      "meaning": "환전하다",
+      "example": "I need to exchange some money.",
+      "exampleTranslation": "나는 돈을 좀 환전해야 해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-trip",
+      "word": "trip",
+      "meaning": "짧은 여행",
+      "example": "We took a short trip to the sea.",
+      "exampleTranslation": "우리는 바다로 짧은 여행을 갔어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-journey",
+      "word": "journey",
+      "meaning": "긴 여정",
+      "example": "The journey took ten hours.",
+      "exampleTranslation": "그 여정은 열 시간이 걸렸어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-neighbor",
+      "word": "neighbor",
+      "meaning": "이웃",
+      "example": "My neighbor is very friendly.",
+      "exampleTranslation": "내 이웃은 매우 다정해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-apartment",
+      "word": "apartment",
+      "meaning": "아파트",
+      "example": "They live in a small apartment.",
+      "exampleTranslation": "그들은 작은 아파트에 살아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-rent",
+      "word": "rent",
+      "meaning": "월세",
+      "example": "The rent is too high.",
+      "exampleTranslation": "월세가 너무 비싸요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-laundry",
+      "word": "laundry",
+      "meaning": "빨래",
+      "example": "I do the laundry on Sunday.",
+      "exampleTranslation": "나는 일요일에 빨래를 해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-grocery",
+      "word": "grocery",
+      "meaning": "식료품",
+      "example": "I buy groceries every week.",
+      "exampleTranslation": "나는 매주 식료품을 사요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-cashier",
+      "word": "cashier",
+      "meaning": "계산원",
+      "example": "The cashier smiled at me.",
+      "exampleTranslation": "계산원이 나에게 미소를 지었어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-bill",
+      "word": "bill",
+      "meaning": "계산서",
+      "example": "Can I have the bill, please?",
+      "exampleTranslation": "계산서 부탁드려요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-tip",
+      "word": "tip",
+      "meaning": "팁",
+      "example": "We left a tip for the waiter.",
+      "exampleTranslation": "우리는 종업원에게 팁을 남겼어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-choose",
+      "word": "choose",
+      "meaning": "고르다",
+      "example": "Please choose a seat.",
+      "exampleTranslation": "좌석을 골라 주세요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-suggest",
+      "word": "suggest",
+      "meaning": "제안하다",
+      "example": "I suggest we leave early.",
+      "exampleTranslation": "일찍 떠나는 것을 제안해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-mention",
+      "word": "mention",
+      "meaning": "언급하다",
+      "example": "He did not mention the price.",
+      "exampleTranslation": "그는 가격을 언급하지 않았어요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-remember",
+      "word": "remember",
+      "meaning": "기억하다",
+      "example": "I remember her name.",
+      "exampleTranslation": "나는 그녀의 이름을 기억해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-practice",
+      "word": "practice",
+      "meaning": "연습하다",
+      "example": "I practice English every day.",
+      "exampleTranslation": "나는 매일 영어를 연습해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-receive",
+      "word": "receive",
+      "meaning": "받다",
+      "example": "I received your message.",
+      "exampleTranslation": "저는 당신의 메시지를 받았어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-deliver",
+      "word": "deliver",
+      "meaning": "배달하다",
+      "example": "They deliver food to your door.",
+      "exampleTranslation": "그들은 음식을 문 앞까지 배달해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-collect",
+      "word": "collect",
+      "meaning": "모으다",
+      "example": "He collects old coins.",
+      "exampleTranslation": "그는 오래된 동전을 모아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-search",
+      "word": "search",
+      "meaning": "검색하다",
+      "example": "I search for a good restaurant.",
+      "exampleTranslation": "나는 좋은 식당을 검색해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-notice",
+      "word": "notice",
+      "meaning": "알아차리다",
+      "example": "Did you notice the change?",
+      "exampleTranslation": "그 변화를 알아차렸나요?",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-miss",
+      "word": "miss",
+      "meaning": "놓치다",
+      "example": "I missed the last bus.",
+      "exampleTranslation": "나는 마지막 버스를 놓쳤어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-hurry",
+      "word": "hurry",
+      "meaning": "서두르다",
+      "example": "We must hurry.",
+      "exampleTranslation": "우리는 서둘러야 해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-share",
+      "word": "share",
+      "meaning": "나누다",
+      "example": "Let's share the cake.",
+      "exampleTranslation": "케이크를 나눠 먹어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-lend",
+      "word": "lend",
+      "meaning": "빌려주다",
+      "example": "Can you lend me a pen?",
+      "exampleTranslation": "펜 좀 빌려줄 수 있나요?",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-join",
+      "word": "join",
+      "meaning": "참여하다",
+      "example": "Please join our team.",
+      "exampleTranslation": "저희 팀에 참여해 주세요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-refuse",
+      "word": "refuse",
+      "meaning": "거절하다",
+      "example": "She refused the offer.",
+      "exampleTranslation": "그녀는 그 제안을 거절했어요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-accept",
+      "word": "accept",
+      "meaning": "받아들이다",
+      "example": "He accepted my advice.",
+      "exampleTranslation": "그는 내 조언을 받아들였어요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-offer",
+      "word": "offer",
+      "meaning": "제공하다",
+      "example": "The hotel offers free breakfast.",
+      "exampleTranslation": "그 호텔은 무료 아침 식사를 제공해요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-popular",
+      "word": "popular",
+      "meaning": "인기 있는",
+      "example": "This place is popular with tourists.",
+      "exampleTranslation": "이곳은 관광객에게 인기가 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-famous",
+      "word": "famous",
+      "meaning": "유명한",
+      "example": "The city is famous for its food.",
+      "exampleTranslation": "그 도시는 음식으로 유명해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-quiet",
+      "word": "quiet",
+      "meaning": "조용한",
+      "example": "The hotel room is quiet.",
+      "exampleTranslation": "그 호텔 방은 조용해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-noisy",
+      "word": "noisy",
+      "meaning": "시끄러운",
+      "example": "The street is noisy at night.",
+      "exampleTranslation": "밤에는 거리가 시끄러워요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-safe",
+      "word": "safe",
+      "meaning": "안전한",
+      "example": "This area is safe at night.",
+      "exampleTranslation": "이 지역은 밤에도 안전해요.",
+      "tracks": [
+        "daily",
+        "travel",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-dangerous",
+      "word": "dangerous",
+      "meaning": "위험한",
+      "example": "The road is dangerous in the rain.",
+      "exampleTranslation": "비가 오면 그 길은 위험해요.",
+      "tracks": [
+        "daily",
+        "travel",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-expensive",
+      "word": "expensive",
+      "meaning": "비싼",
+      "example": "The hotel is too expensive.",
+      "exampleTranslation": "그 호텔은 너무 비싸요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-useful",
+      "word": "useful",
+      "meaning": "유용한",
+      "example": "This map is very useful.",
+      "exampleTranslation": "이 지도는 매우 유용해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-ordinary",
+      "word": "ordinary",
+      "meaning": "평범한",
+      "example": "It was an ordinary day.",
+      "exampleTranslation": "평범한 하루였어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-special",
+      "word": "special",
+      "meaning": "특별한",
+      "example": "Today is a special day.",
+      "exampleTranslation": "오늘은 특별한 날이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-lonely",
+      "word": "lonely",
+      "meaning": "외로운",
+      "example": "He felt lonely in the city.",
+      "exampleTranslation": "그는 도시에서 외로움을 느꼈어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-proud",
+      "word": "proud",
+      "meaning": "자랑스러운",
+      "example": "I am proud of you.",
+      "exampleTranslation": "나는 당신이 자랑스러워요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-serious",
+      "word": "serious",
+      "meaning": "심각한",
+      "example": "It is a serious problem.",
+      "exampleTranslation": "그것은 심각한 문제예요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-funny",
+      "word": "funny",
+      "meaning": "웃긴",
+      "example": "That movie was really funny.",
+      "exampleTranslation": "그 영화는 정말 웃겼어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-noise",
+      "word": "noise",
+      "meaning": "소음",
+      "example": "I cannot sleep with this noise.",
+      "exampleTranslation": "이 소음 때문에 잠을 못 자요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-traffic",
+      "word": "traffic",
+      "meaning": "교통",
+      "example": "The traffic is bad today.",
+      "exampleTranslation": "오늘은 교통 상황이 안 좋아요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-trouble",
+      "word": "trouble",
+      "meaning": "곤란",
+      "example": "I am in trouble.",
+      "exampleTranslation": "나는 곤란한 처지예요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-mistake",
+      "word": "mistake",
+      "meaning": "실수",
+      "example": "I made a mistake.",
+      "exampleTranslation": "나는 실수를 했어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-habit",
+      "word": "habit",
+      "meaning": "습관",
+      "example": "Reading is a good habit.",
+      "exampleTranslation": "독서는 좋은 습관이에요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-mood",
+      "word": "mood",
+      "meaning": "기분",
+      "example": "She is in a good mood.",
+      "exampleTranslation": "그녀는 기분이 좋아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-hobby",
+      "word": "hobby",
+      "meaning": "취미",
+      "example": "My hobby is cooking.",
+      "exampleTranslation": "내 취미는 요리예요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-memory",
+      "word": "memory",
+      "meaning": "추억",
+      "example": "This is a happy memory.",
+      "exampleTranslation": "이것은 행복한 추억이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-culture",
+      "word": "culture",
+      "meaning": "문화",
+      "example": "Korean culture is interesting.",
+      "exampleTranslation": "한국 문화는 흥미로워요.",
+      "tracks": [
+        "daily",
+        "travel",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-custom",
+      "word": "custom",
+      "meaning": "관습",
+      "example": "It is a local custom.",
+      "exampleTranslation": "그것은 지역 관습이에요.",
+      "tracks": [
+        "daily",
+        "travel",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-budget",
+      "word": "budget",
+      "meaning": "예산",
+      "example": "We have a small budget.",
+      "exampleTranslation": "우리는 예산이 적어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-salary",
+      "word": "salary",
+      "meaning": "급여",
+      "example": "His salary is high.",
+      "exampleTranslation": "그의 급여는 높아요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-contract",
+      "word": "contract",
+      "meaning": "계약서",
+      "example": "Please sign the contract.",
+      "exampleTranslation": "계약서에 서명해 주세요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-document",
+      "word": "document",
+      "meaning": "서류",
+      "example": "I need one more document.",
+      "exampleTranslation": "서류가 하나 더 필요해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-report",
+      "word": "report",
+      "meaning": "보고서",
+      "example": "I wrote a short report.",
+      "exampleTranslation": "나는 짧은 보고서를 썼어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-manager",
+      "word": "manager",
+      "meaning": "관리자",
+      "example": "The manager is in a meeting.",
+      "exampleTranslation": "관리자는 회의 중이에요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-employee",
+      "word": "employee",
+      "meaning": "직원",
+      "example": "Every employee has a card.",
+      "exampleTranslation": "모든 직원은 카드가 있어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-topic",
+      "word": "topic",
+      "meaning": "주제",
+      "example": "The topic is interesting.",
+      "exampleTranslation": "그 주제는 흥미로워요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-passage",
+      "word": "passage",
+      "meaning": "지문",
+      "example": "Read the passage carefully.",
+      "exampleTranslation": "그 지문을 주의 깊게 읽으세요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-correct",
+      "word": "correct",
+      "meaning": "정확한",
+      "example": "Your answer is correct.",
+      "exampleTranslation": "당신의 답은 정확해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-statement",
+      "word": "statement",
+      "meaning": "진술",
+      "example": "This statement is true.",
+      "exampleTranslation": "이 진술은 사실이에요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-survey",
+      "word": "survey",
+      "meaning": "설문 조사",
+      "example": "We did a short survey.",
+      "exampleTranslation": "우리는 짧은 설문 조사를 했어요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    }
   ]
 }

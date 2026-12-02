@@ -2,35 +2,1026 @@
   "lang": "en",
   "level": 0,
   "words": [
-    {"key": "en-0-apple", "word": "apple", "meaning": "사과", "example": "I eat an apple.", "exampleTranslation": "나는 사과를 먹어요.", "tracks": ["daily"]},
-    {"key": "en-0-cat", "word": "cat", "meaning": "고양이", "example": "The cat is on the bed.", "exampleTranslation": "고양이가 침대 위에 있어요.", "tracks": ["daily"]},
-    {"key": "en-0-red", "word": "red", "meaning": "빨간색", "example": "My bag is red.", "exampleTranslation": "내 가방은 빨간색이에요.", "tracks": ["daily"]},
-    {"key": "en-0-water", "word": "water", "meaning": "물", "example": "Can I have some water?", "exampleTranslation": "물 좀 마셔도 될까요?", "tracks": ["daily", "travel"]},
-    {"key": "en-0-book", "word": "book", "meaning": "책", "example": "I read a book every day.", "exampleTranslation": "나는 매일 책을 읽어요.", "tracks": ["daily"]},
-    {"key": "en-0-mother", "word": "mother", "meaning": "어머니", "example": "My mother cooks well.", "exampleTranslation": "우리 어머니는 요리를 잘하세요.", "tracks": ["daily"]},
-    {"key": "en-0-one", "word": "one", "meaning": "하나", "example": "I have one sister.", "exampleTranslation": "나는 여동생이 한 명 있어요.", "tracks": ["daily"]},
-    {"key": "en-0-hello", "word": "hello", "meaning": "안녕하세요", "example": "Hello, my name is Jin.", "exampleTranslation": "안녕하세요, 제 이름은 진이에요.", "tracks": ["daily", "travel"]},
-    {"key": "en-0-dog", "word": "dog", "meaning": "개", "example": "I have a dog.", "exampleTranslation": "나는 개가 한 마리 있어요.", "tracks": ["daily"]},
-    {"key": "en-0-milk", "word": "milk", "meaning": "우유", "example": "I like milk.", "exampleTranslation": "나는 우유를 좋아해요.", "tracks": ["daily"]},
-    {"key": "en-0-happy", "word": "happy", "meaning": "행복한", "example": "I am happy today.", "exampleTranslation": "나는 오늘 행복해요.", "tracks": ["daily"]},
-    {"key": "en-0-school", "word": "school", "meaning": "학교", "example": "This is my school.", "exampleTranslation": "여기가 우리 학교예요.", "tracks": ["daily"]},
-    {"key": "en-0-yes", "word": "yes", "meaning": "네", "example": "Yes, I can.", "exampleTranslation": "네, 할 수 있어요.", "tracks": ["daily", "travel"]},
-    {"key": "en-0-father", "word": "father", "meaning": "아버지", "example": "My father drives a bus.", "exampleTranslation": "우리 아버지는 버스를 운전하세요.", "tracks": ["daily"]},
-    {"key": "en-0-house", "word": "house", "meaning": "집", "example": "Their house is big.", "exampleTranslation": "그들의 집은 커요.", "tracks": ["daily"]},
-    {"key": "en-0-eat", "word": "eat", "meaning": "먹다", "example": "We eat dinner at six.", "exampleTranslation": "우리는 여섯 시에 저녁을 먹어요.", "tracks": ["daily"]},
-    {"key": "en-0-drink", "word": "drink", "meaning": "마시다", "example": "I drink tea in the morning.", "exampleTranslation": "나는 아침에 차를 마셔요.", "tracks": ["daily"]},
-    {"key": "en-0-big", "word": "big", "meaning": "큰", "example": "That is a big tree.", "exampleTranslation": "저것은 큰 나무예요.", "tracks": ["daily"]},
-    {"key": "en-0-small", "word": "small", "meaning": "작은", "example": "I have a small bag.", "exampleTranslation": "나는 작은 가방이 있어요.", "tracks": ["daily"]},
-    {"key": "en-0-blue", "word": "blue", "meaning": "파란색", "example": "The sky is blue.", "exampleTranslation": "하늘은 파란색이에요.", "tracks": ["daily"]},
-    {"key": "en-0-two", "word": "two", "meaning": "둘", "example": "I have two brothers.", "exampleTranslation": "나는 형제가 둘 있어요.", "tracks": ["daily"]},
-    {"key": "en-0-three", "word": "three", "meaning": "셋", "example": "There are three cups.", "exampleTranslation": "컵이 셋 있어요.", "tracks": ["daily"]},
-    {"key": "en-0-sleep", "word": "sleep", "meaning": "자다", "example": "I sleep at ten.", "exampleTranslation": "나는 열 시에 자요.", "tracks": ["daily"]},
-    {"key": "en-0-run", "word": "run", "meaning": "달리다", "example": "I run in the park.", "exampleTranslation": "나는 공원에서 달려요.", "tracks": ["daily"]},
-    {"key": "en-0-sun", "word": "sun", "meaning": "해", "example": "The sun is bright.", "exampleTranslation": "해가 밝아요.", "tracks": ["daily"]},
-    {"key": "en-0-bread", "word": "bread", "meaning": "빵", "example": "I want some bread.", "exampleTranslation": "빵을 좀 먹고 싶어요.", "tracks": ["daily", "travel"]},
-    {"key": "en-0-name", "word": "name", "meaning": "이름", "example": "What is your name?", "exampleTranslation": "이름이 뭐예요?", "tracks": ["daily"]},
-    {"key": "en-0-girl", "word": "girl", "meaning": "소녀", "example": "The girl is singing.", "exampleTranslation": "소녀가 노래하고 있어요.", "tracks": ["daily"]},
-    {"key": "en-0-good", "word": "good", "meaning": "좋은", "example": "This is a good idea.", "exampleTranslation": "그거 좋은 생각이에요.", "tracks": ["daily"]},
-    {"key": "en-0-thanks", "word": "thanks", "meaning": "고마워요", "example": "Thanks for your help.", "exampleTranslation": "도와줘서 고마워요.", "tracks": ["daily", "travel"]}
+    {
+      "key": "en-0-apple",
+      "word": "apple",
+      "meaning": "사과",
+      "example": "I eat an apple.",
+      "exampleTranslation": "나는 사과를 먹어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-cat",
+      "word": "cat",
+      "meaning": "고양이",
+      "example": "The cat is on the bed.",
+      "exampleTranslation": "고양이가 침대 위에 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-red",
+      "word": "red",
+      "meaning": "빨간색",
+      "example": "My bag is red.",
+      "exampleTranslation": "내 가방은 빨간색이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-water",
+      "word": "water",
+      "meaning": "물",
+      "example": "Can I have some water?",
+      "exampleTranslation": "물 좀 마셔도 될까요?",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-book",
+      "word": "book",
+      "meaning": "책",
+      "example": "I read a book every day.",
+      "exampleTranslation": "나는 매일 책을 읽어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-mother",
+      "word": "mother",
+      "meaning": "어머니",
+      "example": "My mother cooks well.",
+      "exampleTranslation": "우리 어머니는 요리를 잘하세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-one",
+      "word": "one",
+      "meaning": "하나",
+      "example": "I have one sister.",
+      "exampleTranslation": "나는 여동생이 한 명 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-hello",
+      "word": "hello",
+      "meaning": "안녕하세요",
+      "example": "Hello, my name is Jin.",
+      "exampleTranslation": "안녕하세요, 제 이름은 진이에요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-dog",
+      "word": "dog",
+      "meaning": "개",
+      "example": "I have a dog.",
+      "exampleTranslation": "나는 개가 한 마리 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-milk",
+      "word": "milk",
+      "meaning": "우유",
+      "example": "I like milk.",
+      "exampleTranslation": "나는 우유를 좋아해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-happy",
+      "word": "happy",
+      "meaning": "행복한",
+      "example": "I am happy today.",
+      "exampleTranslation": "나는 오늘 행복해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-school",
+      "word": "school",
+      "meaning": "학교",
+      "example": "This is my school.",
+      "exampleTranslation": "여기가 우리 학교예요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-yes",
+      "word": "yes",
+      "meaning": "네",
+      "example": "Yes, I can.",
+      "exampleTranslation": "네, 할 수 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-father",
+      "word": "father",
+      "meaning": "아버지",
+      "example": "My father drives a bus.",
+      "exampleTranslation": "우리 아버지는 버스를 운전하세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-house",
+      "word": "house",
+      "meaning": "집",
+      "example": "Their house is big.",
+      "exampleTranslation": "그들의 집은 커요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-eat",
+      "word": "eat",
+      "meaning": "먹다",
+      "example": "We eat dinner at six.",
+      "exampleTranslation": "우리는 여섯 시에 저녁을 먹어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-drink",
+      "word": "drink",
+      "meaning": "마시다",
+      "example": "I drink tea in the morning.",
+      "exampleTranslation": "나는 아침에 차를 마셔요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-big",
+      "word": "big",
+      "meaning": "큰",
+      "example": "That is a big tree.",
+      "exampleTranslation": "저것은 큰 나무예요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-small",
+      "word": "small",
+      "meaning": "작은",
+      "example": "I have a small bag.",
+      "exampleTranslation": "나는 작은 가방이 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-blue",
+      "word": "blue",
+      "meaning": "파란색",
+      "example": "The sky is blue.",
+      "exampleTranslation": "하늘은 파란색이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-two",
+      "word": "two",
+      "meaning": "둘",
+      "example": "I have two brothers.",
+      "exampleTranslation": "나는 형제가 둘 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-three",
+      "word": "three",
+      "meaning": "셋",
+      "example": "There are three cups.",
+      "exampleTranslation": "컵이 셋 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-sleep",
+      "word": "sleep",
+      "meaning": "자다",
+      "example": "I sleep at ten.",
+      "exampleTranslation": "나는 열 시에 자요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-run",
+      "word": "run",
+      "meaning": "달리다",
+      "example": "I run in the park.",
+      "exampleTranslation": "나는 공원에서 달려요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-sun",
+      "word": "sun",
+      "meaning": "해",
+      "example": "The sun is bright.",
+      "exampleTranslation": "해가 밝아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-bread",
+      "word": "bread",
+      "meaning": "빵",
+      "example": "I want some bread.",
+      "exampleTranslation": "빵을 좀 먹고 싶어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-name",
+      "word": "name",
+      "meaning": "이름",
+      "example": "What is your name?",
+      "exampleTranslation": "이름이 뭐예요?",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-girl",
+      "word": "girl",
+      "meaning": "소녀",
+      "example": "The girl is singing.",
+      "exampleTranslation": "소녀가 노래하고 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-good",
+      "word": "good",
+      "meaning": "좋은",
+      "example": "This is a good idea.",
+      "exampleTranslation": "그거 좋은 생각이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-thanks",
+      "word": "thanks",
+      "meaning": "고마워요",
+      "example": "Thanks for your help.",
+      "exampleTranslation": "도와줘서 고마워요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-boy",
+      "word": "boy",
+      "meaning": "소년",
+      "example": "The boy is tall.",
+      "exampleTranslation": "그 소년은 키가 커요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-man",
+      "word": "man",
+      "meaning": "남자",
+      "example": "The man is my teacher.",
+      "exampleTranslation": "그 남자는 우리 선생님이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-woman",
+      "word": "woman",
+      "meaning": "여자",
+      "example": "The woman has a bag.",
+      "exampleTranslation": "그 여자는 가방을 가지고 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-baby",
+      "word": "baby",
+      "meaning": "아기",
+      "example": "The baby is sleeping.",
+      "exampleTranslation": "아기가 자고 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-brother",
+      "word": "brother",
+      "meaning": "남자 형제",
+      "example": "I have one brother.",
+      "exampleTranslation": "나는 남자 형제가 한 명 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-sister",
+      "word": "sister",
+      "meaning": "여자 형제",
+      "example": "My sister likes cats.",
+      "exampleTranslation": "내 여자 형제는 고양이를 좋아해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-egg",
+      "word": "egg",
+      "meaning": "달걀",
+      "example": "I eat an egg.",
+      "exampleTranslation": "나는 달걀을 먹어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-rice",
+      "word": "rice",
+      "meaning": "밥",
+      "example": "I like rice.",
+      "exampleTranslation": "나는 밥을 좋아해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-fish",
+      "word": "fish",
+      "meaning": "물고기",
+      "example": "The fish is small.",
+      "exampleTranslation": "그 물고기는 작아요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-bird",
+      "word": "bird",
+      "meaning": "새",
+      "example": "A bird is in the tree.",
+      "exampleTranslation": "새가 나무 위에 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-tree",
+      "word": "tree",
+      "meaning": "나무",
+      "example": "The tree is big.",
+      "exampleTranslation": "그 나무는 커요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-flower",
+      "word": "flower",
+      "meaning": "꽃",
+      "example": "This flower is red.",
+      "exampleTranslation": "이 꽃은 빨개요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-moon",
+      "word": "moon",
+      "meaning": "달",
+      "example": "The moon is bright.",
+      "exampleTranslation": "달이 밝아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-star",
+      "word": "star",
+      "meaning": "별",
+      "example": "I see a star.",
+      "exampleTranslation": "나는 별을 봐요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-car",
+      "word": "car",
+      "meaning": "자동차",
+      "example": "My father has a car.",
+      "exampleTranslation": "우리 아버지는 자동차가 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-bag",
+      "word": "bag",
+      "meaning": "가방",
+      "example": "My bag is blue.",
+      "exampleTranslation": "내 가방은 파란색이에요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-pen",
+      "word": "pen",
+      "meaning": "펜",
+      "example": "I have a pen.",
+      "exampleTranslation": "나는 펜이 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-chair",
+      "word": "chair",
+      "meaning": "의자",
+      "example": "Sit on the chair.",
+      "exampleTranslation": "의자에 앉으세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-table",
+      "word": "table",
+      "meaning": "탁자",
+      "example": "The book is on the table.",
+      "exampleTranslation": "책이 탁자 위에 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-bed",
+      "word": "bed",
+      "meaning": "침대",
+      "example": "I sleep in a big bed.",
+      "exampleTranslation": "나는 큰 침대에서 자요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-room",
+      "word": "room",
+      "meaning": "방",
+      "example": "This room is small.",
+      "exampleTranslation": "이 방은 작아요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-hand",
+      "word": "hand",
+      "meaning": "손",
+      "example": "Wash your hand.",
+      "exampleTranslation": "손을 씻으세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-eye",
+      "word": "eye",
+      "meaning": "눈",
+      "example": "My eye is red.",
+      "exampleTranslation": "내 눈이 빨개요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-nose",
+      "word": "nose",
+      "meaning": "코",
+      "example": "I have a small nose.",
+      "exampleTranslation": "나는 코가 작아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-mouth",
+      "word": "mouth",
+      "meaning": "입",
+      "example": "Open your mouth.",
+      "exampleTranslation": "입을 벌리세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-ear",
+      "word": "ear",
+      "meaning": "귀",
+      "example": "The dog has a big ear.",
+      "exampleTranslation": "그 개는 귀가 커요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-head",
+      "word": "head",
+      "meaning": "머리",
+      "example": "My head is big.",
+      "exampleTranslation": "내 머리는 커요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-foot",
+      "word": "foot",
+      "meaning": "발",
+      "example": "My foot is small.",
+      "exampleTranslation": "내 발은 작아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-black",
+      "word": "black",
+      "meaning": "검은색",
+      "example": "The cat is black.",
+      "exampleTranslation": "그 고양이는 검은색이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-white",
+      "word": "white",
+      "meaning": "흰색",
+      "example": "The milk is white.",
+      "exampleTranslation": "우유는 흰색이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-green",
+      "word": "green",
+      "meaning": "초록색",
+      "example": "The tree is green.",
+      "exampleTranslation": "그 나무는 초록색이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-yellow",
+      "word": "yellow",
+      "meaning": "노란색",
+      "example": "The sun is yellow.",
+      "exampleTranslation": "해는 노란색이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-four",
+      "word": "four",
+      "meaning": "넷",
+      "example": "I have four books.",
+      "exampleTranslation": "나는 책이 네 권 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-five",
+      "word": "five",
+      "meaning": "다섯",
+      "example": "Five girls run.",
+      "exampleTranslation": "소녀 다섯 명이 달려요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-six",
+      "word": "six",
+      "meaning": "여섯",
+      "example": "I eat six apples.",
+      "exampleTranslation": "나는 사과를 여섯 개 먹어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-seven",
+      "word": "seven",
+      "meaning": "일곱",
+      "example": "I sleep at seven.",
+      "exampleTranslation": "나는 일곱 시에 자요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-eight",
+      "word": "eight",
+      "meaning": "여덟",
+      "example": "I have eight pens.",
+      "exampleTranslation": "나는 펜이 여덟 개 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-nine",
+      "word": "nine",
+      "meaning": "아홉",
+      "example": "Nine dogs run.",
+      "exampleTranslation": "개 아홉 마리가 달려요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-ten",
+      "word": "ten",
+      "meaning": "열",
+      "example": "I have ten books.",
+      "exampleTranslation": "나는 책이 열 권 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-go",
+      "word": "go",
+      "meaning": "가다",
+      "example": "I go to school.",
+      "exampleTranslation": "나는 학교에 가요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-come",
+      "word": "come",
+      "meaning": "오다",
+      "example": "Come here, please.",
+      "exampleTranslation": "이리 오세요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-see",
+      "word": "see",
+      "meaning": "보다",
+      "example": "I see a bird.",
+      "exampleTranslation": "나는 새를 봐요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-like",
+      "word": "like",
+      "meaning": "좋아하다",
+      "example": "I like milk.",
+      "exampleTranslation": "나는 우유를 좋아해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-love",
+      "word": "love",
+      "meaning": "사랑하다",
+      "example": "I love my mother.",
+      "exampleTranslation": "나는 어머니를 사랑해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-sit",
+      "word": "sit",
+      "meaning": "앉다",
+      "example": "Sit here.",
+      "exampleTranslation": "여기 앉으세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-stand",
+      "word": "stand",
+      "meaning": "서다",
+      "example": "Stand up.",
+      "exampleTranslation": "일어서세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-open",
+      "word": "open",
+      "meaning": "열다",
+      "example": "Open the book.",
+      "exampleTranslation": "책을 여세요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-close",
+      "word": "close",
+      "meaning": "닫다",
+      "example": "Close the book.",
+      "exampleTranslation": "책을 덮으세요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-read",
+      "word": "read",
+      "meaning": "읽다",
+      "example": "I read a book.",
+      "exampleTranslation": "나는 책을 읽어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-write",
+      "word": "write",
+      "meaning": "쓰다",
+      "example": "I write my name.",
+      "exampleTranslation": "나는 내 이름을 써요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-play",
+      "word": "play",
+      "meaning": "놀다",
+      "example": "The dog plays.",
+      "exampleTranslation": "개가 놀아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-give",
+      "word": "give",
+      "meaning": "주다",
+      "example": "Give me water.",
+      "exampleTranslation": "저에게 물을 주세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-day",
+      "word": "day",
+      "meaning": "하루",
+      "example": "It is a good day.",
+      "exampleTranslation": "좋은 하루예요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-night",
+      "word": "night",
+      "meaning": "밤",
+      "example": "Good night.",
+      "exampleTranslation": "안녕히 주무세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-today",
+      "word": "today",
+      "meaning": "오늘",
+      "example": "I run today.",
+      "exampleTranslation": "나는 오늘 달려요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-tomorrow",
+      "word": "tomorrow",
+      "meaning": "내일",
+      "example": "See you tomorrow.",
+      "exampleTranslation": "내일 봐요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-yesterday",
+      "word": "yesterday",
+      "meaning": "어제",
+      "example": "I ate bread yesterday.",
+      "exampleTranslation": "나는 어제 빵을 먹었어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-sorry",
+      "word": "sorry",
+      "meaning": "미안한",
+      "example": "I am sorry.",
+      "exampleTranslation": "미안해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-please",
+      "word": "please",
+      "meaning": "부탁해요",
+      "example": "Water, please.",
+      "exampleTranslation": "물 부탁해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-goodbye",
+      "word": "goodbye",
+      "meaning": "안녕히 가세요",
+      "example": "Goodbye, mother.",
+      "exampleTranslation": "안녕히 가세요, 어머니.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-old",
+      "word": "old",
+      "meaning": "나이 든",
+      "example": "My father is old.",
+      "exampleTranslation": "우리 아버지는 나이가 드셨어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-new",
+      "word": "new",
+      "meaning": "새로운",
+      "example": "I have a new bag.",
+      "exampleTranslation": "나는 새 가방이 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-long",
+      "word": "long",
+      "meaning": "긴",
+      "example": "The book is long.",
+      "exampleTranslation": "그 책은 길어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-short",
+      "word": "short",
+      "meaning": "짧은",
+      "example": "The pen is short.",
+      "exampleTranslation": "그 펜은 짧아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-fast",
+      "word": "fast",
+      "meaning": "빠른",
+      "example": "The dog is fast.",
+      "exampleTranslation": "그 개는 빨라요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-slow",
+      "word": "slow",
+      "meaning": "느린",
+      "example": "The cat is slow.",
+      "exampleTranslation": "그 고양이는 느려요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-up",
+      "word": "up",
+      "meaning": "위로",
+      "example": "Look up.",
+      "exampleTranslation": "위를 보세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-down",
+      "word": "down",
+      "meaning": "아래로",
+      "example": "Look down.",
+      "exampleTranslation": "아래를 보세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-cup",
+      "word": "cup",
+      "meaning": "컵",
+      "example": "I drink water from a cup.",
+      "exampleTranslation": "나는 컵으로 물을 마셔요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-food",
+      "word": "food",
+      "meaning": "음식",
+      "example": "I like this food.",
+      "exampleTranslation": "나는 이 음식이 좋아요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    }
   ]
 }
