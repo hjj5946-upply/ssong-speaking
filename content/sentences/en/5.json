@@ -349,6 +349,96 @@
       "tracks": [
         "daily"
       ]
+    },
+    {
+      "key": "sen-en-5-41",
+      "sentence": "The hotel offers a panoramic view of the harbor from every room.",
+      "translation": "그 호텔은 모든 객실에서 항구의 넓은 전망을 보여 줘요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-5-42",
+      "sentence": "We spent an idyllic week in a quiet village beside the sea.",
+      "translation": "우리는 바닷가의 조용한 마을에서 목가적인 한 주를 보냈어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-5-43",
+      "sentence": "This island still has pristine beaches that very few travelers have seen.",
+      "translation": "이 섬에는 여행자가 거의 보지 못한 손대지 않은 해변이 남아 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-5-44",
+      "sentence": "Our hosts were so hospitable that we felt at home right away.",
+      "translation": "우리를 맞아 준 분들이 너무 환대해 주어서 우리는 곧 편안해졌어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-5-45",
+      "sentence": "The pilot warned us about turbulence while we crossed the high mountains.",
+      "translation": "조종사는 우리가 높은 산을 넘는 동안 난기류를 미리 알려 주었어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-5-46",
+      "sentence": "We had a long layover and explored the city near the airport.",
+      "translation": "우리는 긴 경유 대기 동안 공항 근처 도시를 둘러봤어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-5-47",
+      "sentence": "The narrow lanes meander between old stone houses and small quiet gardens.",
+      "translation": "좁은 길들이 오래된 돌집과 작고 조용한 정원 사이로 구불구불 이어져요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-5-48",
+      "sentence": "Her wanderlust has taken her to almost every country on the continent.",
+      "translation": "그녀의 여행 욕구는 그녀를 그 대륙의 거의 모든 나라로 데려갔어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-5-49",
+      "sentence": "The museum explains the indigenous traditions of the people living here.",
+      "translation": "그 박물관은 여기 사는 사람들의 토착 전통을 설명해 줘요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-5-50",
+      "sentence": "The resort includes every amenity a tired traveler could possibly want.",
+      "translation": "그 리조트에는 지친 여행자가 원할 만한 모든 편의 시설이 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
     }
   ]
 }

@@ -14,6 +14,7 @@
 | 복습(간격 반복, 상자 0~5)·서버 정답 판정·대시보드 집계는 DB 함수(`ssong_srs_next`, `ssong_start_review`, `ssong_submit_answers`, `ssong_get_dashboard`) | `supabase/migrations/20261205000000_ssong_review.sql` |
 | 단어 시드 SQL 생성: `content/words/{lang}/{level}.json` → `npm run seed:words -- --out supabase/migrations/<타임스탬프>_ssong_words_seed.sql` (DB 접속 없음, 적용은 승인 후 db push) | `scripts/gen-word-seed.mjs` |
 | 문장 시드 SQL 생성: `content/sentences/{lang}/{level}.json` → `npm run seed:sentences -- --out supabase/migrations/<타임스탬프>_ssong_sentences_seed.sql` (같은 방식) | `scripts/gen-sentence-seed.mjs` |
+| 콘텐츠 집필 규칙 검사: `npm run validate:content` (글자 종류·길이·트랙·전역 유일성·레벨별 개수. `npm test` 에도 들어 있다) | `scripts/validate-content.mjs`, `src/lib/content/` |
 | Supabase 클라이언트(공개 env 2개만), 닉네임 규칙·가입 결과 코드(순수 함수 + 테스트) | `src/lib/supabase/`, `src/lib/auth/` |
 | DB 마이그레이션(`ssong_profiles`, `ssong_invite_codes`, `ssong_redeem_invite`, RLS) | `supabase/migrations/` |
 | Next.js(App Router) + TypeScript strict, 정적 export, 하위 경로(basePath) 지원 | `next.config.ts` |
@@ -37,6 +38,7 @@ npm run lint       # 린트
 npm run typecheck  # 타입 검사
 npm test           # 단위 테스트 + DB 테스트(PGlite, 메모리 DB)
 npm run test:db    # DB 테스트만 (supabase/tests, 마이그레이션 SQL 동작 확인. 실제 DB 접속 없음)
+npm run validate:content  # 콘텐츠(단어·문장) 집필 규칙 검사
 npm run build      # 정적 export → out/ 폴더 생성
 ```
 

@@ -27,6 +27,7 @@
 | `--color-correct` | `#1FA97A` | `#3DD6A0` | 정답 (체크 아이콘과 함께) |
 | `--color-wrong` | `#E5484D` | `#FF6B6B` | 오답 (X 아이콘과 함께) |
 | `--color-grass-0` ~ `--color-grass-3` | 기존 토큰 혼합 | 기존 토큰 혼합 | 학습 잔디 4단계(0 / 1~10 / 11~20 / 21+). 0 = `--color-track`, 1 = 브랜드 50% + track, 2 = `--color-brand`, 3 = 브랜드 40% + `--color-streak-icon`(주황). 새 hex 없이 `color-mix`로 만든다 |
+| `--color-scrim` | 기존 토큰 혼합 | 기존 토큰 혼합 | 확인 팝업 뒤를 덮는 막. `--color-text` 55% + 투명. 새 hex 없이 `color-mix`로 만든다 |
 
 - 학습 잔디는 색만으로 의미를 전달하지 않는다: 칸마다 날짜·학습 수 `aria-label`, 누른 칸의 날짜·학습 수 표시, 범례(숫자 구간)를 함께 둔다. `color-mix`는 iOS Safari 16.2+, Chrome 111+에서 동작한다.
 

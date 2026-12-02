@@ -155,7 +155,8 @@ describe("유형 선택 ssong_pick_quiz_type", () => {
     close(await ratio("new", 0), { meaning_choice: 0.4, word_choice: 0.3, sentence_blank: 0.3 });
     close(await ratio("review", 1), { meaning_choice: 0.7, word_choice: 0.15, sentence_blank: 0.15 });
     close(await ratio("review", 4), { meaning_choice: 1 / 3, word_choice: 1 / 3, sentence_blank: 1 / 3 });
-  });
+    // 2만 행 x 3번을 PGlite 에서 돌리므로 기본 5초로는 모자랄 때가 있다 (테스트 파일을 여러 개 동시에 돌릴 때)
+  }, 60_000);
 });
 
 describe("예문 빈칸 ssong_blank_example", () => {

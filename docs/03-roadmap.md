@@ -127,9 +127,20 @@ M0 관문(Gate): 테스트 결과로 아래 중 하나를 결정한다.
 - [ ] 화면 배포 확인
 - [ ] 실기기 확인(갤럭시 크롬, 아이폰 사파리·홈 화면 설치, 카카오톡 인앱: 마이크 권한 거부·무음·네트워크 오류·자기 평가 진행)
 
-## M5. 콘텐츠 투입
+## M5. 친구 관리 + 보안 정리 + 콘텐츠 투입
 - 영어 일상 회화 + 토익형 오리지널 콘텐츠 대량 생성·검수·입력 (레벨당 약 100개부터)
 - 레벨 정확도 검수 방법 확정
+
+### M5-A. 친구 관리 + R-25 + 콘텐츠 3차
+- [x] 친구 삭제·인원 상한 마이그레이션 (`20261212000000_ssong_friends_manage.sql`: `ssong_friend_limit`(30) 신규, `ssong_remove_friend`(닉네임으로 양쪽 삭제) 신규, `ssong_add_friend`·`ssong_weekly_ranking` 교체) — PGlite DB 테스트(`supabase/tests/friends.db.test.ts`)
+- [x] R-25 마이그레이션 (`20261213000000_ssong_words_lockdown.sql`: `ssong_words`·`ssong_word_tracks` 의 조회 정책·권한 회수. 단어를 읽는 길은 SECURITY DEFINER 함수뿐)
+- [x] 화면: 랭킹 탭 순위 줄에 [삭제] + 확인 팝업(`src/components/ConfirmDialog.tsx`), 친구 추가 칸에 상한 안내
+- [x] 콘텐츠 3차: Lv5 여행 단어 18개·문장 10개 추가 (단어 618개, 문장 250개). 시드 `20261214000000_ssong_words_seed_4.sql`, `20261215000000_ssong_sentences_seed_2.sql`
+- [x] 콘텐츠 검증 스크립트 `npm run validate:content` (`src/lib/content/validate.ts`, `npm test` 에도 포함)
+- [ ] 목업 응답 기반 화면 확인(390px, 라이트·다크)
+- [ ] 마이그레이션 적용 → 읽기 확인 (화면 먼저 배포 → 적용 순서, R-22 와 같은 이유)
+- [ ] 화면 배포 확인
+- [ ] 실기기 확인(삭제 확인 팝업의 터치 영역·Esc·막 누르기, 상한 안내)
 
 ## 이후 후보
 1:1 단어 대결, 리그 승강제, 하트, 상점, 듣기·쓰기, 일본어 열기, 도메인·Cloudflare 이전, 네이티브 앱.

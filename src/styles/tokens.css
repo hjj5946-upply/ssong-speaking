@@ -53,6 +53,9 @@
   --color-grass-1: color-mix(in srgb, var(--color-brand) 50%, var(--color-track));
   --color-grass-2: var(--color-brand);
   --color-grass-3: color-mix(in srgb, var(--color-brand) 40%, var(--color-streak-icon));
+
+  /* 확인 팝업 뒤를 덮는 막. 새 hex 없이 본문 글자색을 반투명하게 섞는다(잔디와 같은 방식). */
+  --color-scrim: color-mix(in srgb, var(--color-text) 55%, transparent);
 }
 
 :root {

@@ -12,7 +12,17 @@ const MIG_DIR = join(__dirname, "..", "migrations");
 const SP = "20261210000000_ssong_speaking.sql";
 const SEED = "20261211000000_ssong_sentences_seed.sql";
 
-// A: 기본 흐름(daily Lv0), B: 다른 사용자, T: 트랙 부족(travel Lv5), P: 미시도 우선(daily Lv1), V: vocab,
+// 시드 기대값은 콘텐츠 파일에서 계산한다 (콘텐츠를 더해도 숫자를 손으로 고치지 않게)
+const CONTENT_DIR = join(__dirname, "..", "..", "content", "sentences", "en");
+const CONTENT = readdirSync(CONTENT_DIR)
+  .filter((f) => f.endsWith(".json"))
+  .sort()
+  .map((f) => JSON.parse(readFileSync(join(CONTENT_DIR, f), "utf8")) as { level: number; sentences: { tracks: string[] }[] });
+const EXPECTED_SENTENCES = CONTENT.reduce((n, f) => n + f.sentences.length, 0);
+const EXPECTED_TRACKS = CONTENT.reduce((n, f) => n + f.sentences.reduce((m, s) => m + s.tracks.length, 0), 0);
+const EXPECTED_PER_LEVEL = CONTENT.map((f) => f.sentences.length);
+
+// A: 기본 흐름(daily Lv0), B: 다른 사용자, T: 트랙 부족(business Lv5), P: 미시도 우선(daily Lv1), V: vocab,
 // C: 상한, Y: 어제 XP, J: 콘텐츠 없음(ja), N: 설정 없음, R: 랭킹·대시보드·출석, W: 기존 단어 학습 기록
 const U = {
   A: "aaaaaaaa-0000-4000-8000-000000000001",
@@ -31,7 +41,7 @@ const U = {
 const SETTINGS: Partial<Record<keyof typeof U, [string, string, number]>> = {
   A: ["en", "daily", 0],
   B: ["en", "daily", 0],
-  T: ["en", "travel", 5],
+  T: ["en", "business", 5],
   P: ["en", "daily", 1],
   V: ["en", "vocab", 3],
   C: ["en", "daily", 2],
@@ -177,18 +187,18 @@ describe("채점 ssong_speaking_score", () => {
 });
 
 describe("문장 시드", () => {
-  it("문장 240개(레벨당 40), 트랙 연결 424개", async () => {
-    expect(await count("select count(*) c from public.ssong_sentences")).toBe(240);
-    expect(await count("select count(*) c from public.ssong_sentence_tracks")).toBe(424);
+  it("콘텐츠 파일과 같은 수의 문장·트랙 연결이 들어간다 (레벨별 개수까지)", async () => {
+    expect(await count("select count(*) c from public.ssong_sentences")).toBe(EXPECTED_SENTENCES);
+    expect(await count("select count(*) c from public.ssong_sentence_tracks")).toBe(EXPECTED_TRACKS);
     const perLevel = await rows("select level, count(*)::int c from public.ssong_sentences group by level order by level");
-    expect(perLevel.map((r) => r.c)).toEqual([40, 40, 40, 40, 40, 40]);
+    expect(perLevel.map((r) => r.c)).toEqual(EXPECTED_PER_LEVEL);
   });
 
   it("다시 실행해도 늘지 않는다(멱등), id 그대로", async () => {
     const before = await rows("select id, content_key from public.ssong_sentences order by content_key");
     await db.exec(sql(SEED));
-    expect(await count("select count(*) c from public.ssong_sentences")).toBe(240);
-    expect(await count("select count(*) c from public.ssong_sentence_tracks")).toBe(424);
+    expect(await count("select count(*) c from public.ssong_sentences")).toBe(EXPECTED_SENTENCES);
+    expect(await count("select count(*) c from public.ssong_sentence_tracks")).toBe(EXPECTED_TRACKS);
     expect(await rows("select id, content_key from public.ssong_sentences order by content_key")).toEqual(before);
   });
 });
@@ -218,24 +228,24 @@ describe("말하기 시작 ssong_start_speaking", () => {
     expect(again.sentences).toEqual(r.sentences);
   });
 
-  it("트랙 문장이 모자라면 같은 레벨 daily 로 채운다 (travel Lv5 = 4개)", async () => {
+  it("트랙 문장이 모자라면 같은 레벨 daily 로 채운다 (business Lv5 = 8개)", async () => {
     const r = await start(U.T);
     expect(r.status).toBe("ok");
     expect(r.sentences).toHaveLength(10);
     expect(r.filled_from_daily).toBe(true);
-    const travel = await rows(
-      "select s.id from public.ssong_sentences s join public.ssong_sentence_tracks t on t.sentence_id = s.id where s.level = 5 and t.track = 'travel'",
+    const business = await rows(
+      "select s.id from public.ssong_sentences s join public.ssong_sentence_tracks t on t.sentence_id = s.id where s.level = 5 and t.track = 'business'",
     );
-    expect(travel).toHaveLength(4);
+    expect(business).toHaveLength(8);
     const ids = r.sentences.map((s: any) => s.id);
     // 트랙 문장이 먼저, 모두 포함
-    expect(new Set(ids.slice(0, 4))).toEqual(new Set(travel.map((t) => t.id)));
+    expect(new Set(ids.slice(0, 8))).toEqual(new Set(business.map((t) => t.id)));
     expect(
       await count(
         "select count(*) c from public.ssong_sentences s where s.id = any($1::uuid[]) and s.level = 5 and exists (select 1 from public.ssong_sentence_tracks t where t.sentence_id = s.id and t.track = 'daily')",
-        [ids.slice(4)],
+        [ids.slice(8)],
       ),
-    ).toBe(6);
+    ).toBe(2);
   });
 
   it("아직 시도하지 않은 문장을 먼저 (daily Lv1 40개 → 4세트가 서로 겹치지 않음)", async () => {

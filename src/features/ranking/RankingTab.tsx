@@ -1,18 +1,22 @@
 "use client";
 
 import { useCallback, useEffect, useId, useState } from "react";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { BoltIcon, FlameIcon, TrophyIcon } from "@/components/Icons";
 import { useApp } from "@/features/app/AppShell";
 import {
   FRIEND_CODE_PATTERN,
+  REMOVE_FRIEND_CONFIRM,
   addFriendMessage,
+  friendLimitNotice,
   normalizeFriendCode,
+  removeFriendMessage,
   weekRangeLabel,
   type FriendCodeResult,
   type RankingResult,
   type WeeklyRanking,
 } from "@/lib/gamification/gamification";
-import { addFriend, fetchFriendCode, fetchWeeklyRanking } from "./api";
+import { addFriend, fetchFriendCode, fetchWeeklyRanking, removeFriend } from "./api";
 
 type Loaded = { key: string; ranking: RankingResult | "error"; code: FriendCodeResult | "error" };
 
@@ -52,14 +56,15 @@ export function RankingTab() {
   const codeCard = (
     <FriendCodeCard key="code" code={code && code !== "error" && code.status === "ok" ? code.code : null} />
   );
-  const addCard = <AddFriendCard key="add" onAdded={reload} />;
+  // 상한에 닿으면 친구 추가 칸에 안내를 띄운다 (서버도 friend_limit 으로 거절한다)
+  const addCard = <AddFriendCard key="add" onAdded={reload} limitNotice={ready ? friendLimitNotice(ready) : null} />;
   const intro = (
     <section key="intro" className="card notice-info ranking-intro">
       <p className="option-card-title">친구와 함께 이번 주 XP를 겨뤄 보세요</p>
       <p>내 코드를 친구에게 알려 주거나, 친구의 코드를 입력하면 바로 친구가 돼요.</p>
     </section>
   );
-  const rankingCard = ready ? <RankingCard key="ranking" ranking={ready} /> : null;
+  const rankingCard = ready ? <RankingCard key="ranking" ranking={ready} onChanged={reload} /> : null;
   const cards = noFriends ? [intro, codeCard, addCard, rankingCard] : [rankingCard, addCard, codeCard];
 
   return (
@@ -81,7 +86,27 @@ export function RankingTab() {
   );
 }
 
-function RankingCard({ ranking }: { ranking: WeeklyRanking }) {
+// 순위 목록이 곧 친구 목록이다(나 + 친구). 내가 아닌 줄에 [삭제] 버튼을 둔다.
+// 삭제는 확인 팝업을 거치고, 성공하면 목록을 다시 읽어 랭킹에서 바로 빠지게 한다.
+function RankingCard({ ranking, onChanged }: { ranking: WeeklyRanking; onChanged: () => void }) {
+  const [asking, setAsking] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const onRemove = async (nickname: string) => {
+    setBusy(true);
+    const result = await removeFriend(nickname);
+    setBusy(false);
+    setAsking(null);
+    if (result === "error") {
+      setMessage({ ok: false, text: "친구를 삭제하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요." });
+      return;
+    }
+    setMessage({ ok: result.status === "ok", text: removeFriendMessage(result) });
+    // not_found 도 목록이 어긋난 상태이므로 다시 읽는다
+    onChanged();
+  };
+
   return (
     <section className="card" aria-labelledby="ranking-title">
       <div className="stack-tight">
@@ -92,7 +117,10 @@ function RankingCard({ ranking }: { ranking: WeeklyRanking }) {
       </div>
       <ol className="ranking-list">
         {ranking.entries.map((entry) => (
-          <li key={`${entry.rank}-${entry.nickname}`} className={`ranking-row${entry.isMe ? " is-me" : ""}`}>
+          <li
+            key={`${entry.rank}-${entry.nickname}`}
+            className={`ranking-row${entry.isMe ? " is-me" : " has-remove"}`}
+          >
             <span className="ranking-rank">
               {entry.rank === 1 ? <TrophyIcon className="ranking-trophy" /> : null}
               {entry.rank}위
@@ -112,14 +140,42 @@ function RankingCard({ ranking }: { ranking: WeeklyRanking }) {
                 {entry.streak}일
               </span>
             </span>
+            {entry.isMe ? null : (
+              <button
+                type="button"
+                className="ranking-remove"
+                disabled={busy}
+                onClick={() => {
+                  setMessage(null);
+                  setAsking(entry.nickname);
+                }}
+              >
+                삭제<span className="sr-only"> {entry.nickname}</span>
+              </button>
+            )}
           </li>
         ))}
       </ol>
+      {message ? (
+        <p role={message.ok ? "status" : "alert"} className={`notice ${message.ok ? "notice-success" : "notice-error"}`}>
+          {message.text}
+        </p>
+      ) : null}
       {ranking.friendCount === 0 ? (
         <p className="muted small">친구를 추가하면 여기서 함께 순위를 볼 수 있어요.</p>
       ) : (
         <p className="muted small">XP가 같으면 그 점수에 먼저 도달한 사람이 위예요.</p>
       )}
+      {asking !== null ? (
+        <ConfirmDialog
+          title={`${asking}님을 삭제할까요?`}
+          description={`${REMOVE_FRIEND_CONFIRM}. 나중에 친구 코드로 다시 추가할 수 있어요.`}
+          confirmLabel="삭제"
+          busy={busy}
+          onConfirm={() => void onRemove(asking)}
+          onCancel={() => setAsking(null)}
+        />
+      ) : null}
     </section>
   );
 }
@@ -165,7 +221,7 @@ function FriendCodeCard({ code }: { code: string | null }) {
   );
 }
 
-function AddFriendCard({ onAdded }: { onAdded: () => void }) {
+function AddFriendCard({ onAdded, limitNotice }: { onAdded: () => void; limitNotice: string | null }) {
   const inputId = useId();
   const [value, setValue] = useState("");
   const [busy, setBusy] = useState(false);
@@ -202,6 +258,7 @@ function AddFriendCard({ onAdded }: { onAdded: () => void }) {
   return (
     <section className="card" aria-labelledby="add-friend-title">
       <h2 id="add-friend-title">친구 추가</h2>
+      {limitNotice ? <p className="notice notice-info">{limitNotice}</p> : null}
       <form className="stack" onSubmit={(e) => void onSubmit(e)}>
         <div className="field">
           <label htmlFor={inputId}>친구 코드 8자리</label>

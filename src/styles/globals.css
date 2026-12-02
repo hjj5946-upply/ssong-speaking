@@ -1704,3 +1704,59 @@ button.grass-cell {
   -webkit-user-select: all;
   -webkit-touch-callout: default;
 }
+
+/* ── M5-A: 확인 팝업과 친구 삭제 ── 색은 토큰만. 의미는 글자로도 전달한다 */
+.btn-danger {
+  background: var(--color-wrong-bg);
+  color: var(--color-wrong);
+  border-color: transparent;
+}
+
+/* 팝업 뒤를 덮는 막 */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: var(--color-scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.dialog {
+  width: 100%;
+  max-width: 360px;
+}
+
+.dialog-title {
+  font-weight: var(--font-weight-bold);
+}
+
+.dialog-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.dialog-actions .btn {
+  flex: 1;
+}
+
+/* 랭킹 줄에 삭제 버튼이 붙으면 네 칸이 된다 */
+.ranking-row.has-remove {
+  grid-template-columns: 48px 1fr auto auto;
+}
+
+.ranking-remove {
+  min-height: var(--tap-size);
+  min-width: var(--tap-size);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}

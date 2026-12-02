@@ -1,12 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
   addFriendMessage,
+  friendLimitNotice,
   normalizeFriendCode,
   parseAddFriend,
   parseEarnedXp,
   parseEffort,
   parseFriendCode,
   parseRanking,
+  parseRemoveFriend,
+  removeFriendMessage,
   streakMessage,
   weekRangeLabel,
 } from "./gamification";
@@ -58,6 +61,15 @@ describe("랭킹 해석", () => {
     expect(parseRanking({ status: "not_registered" })).toEqual({ status: "not_registered" });
   });
 
+  it("friend_limit: 있으면 값, 없으면 null (M5 적용 전 서버), 이상한 값이면 응답 전체가 null", () => {
+    const withLimit = parseRanking({ ...raw, friend_limit: 30 });
+    expect(withLimit?.status === "ok" && withLimit.ranking.friendLimit).toBe(30);
+    const without = parseRanking(raw);
+    expect(without?.status === "ok" && without.ranking.friendLimit).toBeNull();
+    expect(parseRanking({ ...raw, friend_limit: 0 })).toBeNull();
+    expect(parseRanking({ ...raw, friend_limit: "30" })).toBeNull();
+  });
+
   it("모르는 형식이면 null (본인 행이 정확히 하나여야 함)", () => {
     expect(parseRanking(null)).toBeNull();
     expect(parseRanking({ ...raw, week_start: "x" })).toBeNull();
@@ -92,5 +104,44 @@ describe("친구 코드", () => {
     }
     expect(parseAddFriend({ status: "weird" })).toBeNull();
     expect(addFriendMessage({ status: "ok", nickname: "쏭" })).toBe("쏭님과 친구가 됐어요!");
+  });
+
+  it("인원 상한 응답: limit·whose 가 있어야 해석된다, 문구는 누가 가득 찼는지 구분한다", () => {
+    expect(parseAddFriend({ status: "friend_limit", limit: 30, whose: "me" })).toEqual({
+      status: "friend_limit",
+      limit: 30,
+      whose: "me",
+    });
+    expect(parseAddFriend({ status: "friend_limit", limit: 30 })).toBeNull();
+    expect(parseAddFriend({ status: "friend_limit", limit: 30, whose: "other" })).toBeNull();
+    expect(parseAddFriend({ status: "friend_limit", limit: 0, whose: "me" })).toBeNull();
+    expect(addFriendMessage({ status: "friend_limit", limit: 30, whose: "me" })).toContain("30명까지");
+    expect(addFriendMessage({ status: "friend_limit", limit: 30, whose: "friend" })).toContain("상대의 친구");
+  });
+});
+
+describe("친구 삭제", () => {
+  it("응답 해석: ok 는 닉네임 필수, 모르는 status 는 null", () => {
+    expect(parseRemoveFriend({ status: "ok", nickname: "쏭" })).toEqual({ status: "ok", nickname: "쏭" });
+    expect(parseRemoveFriend({ status: "ok" })).toBeNull();
+    expect(parseRemoveFriend({ status: "weird" })).toBeNull();
+    expect(parseRemoveFriend(null)).toBeNull();
+    for (const status of ["not_found", "not_registered", "not_authenticated"]) {
+      const r = parseRemoveFriend({ status });
+      expect(r).toEqual({ status });
+      if (r) expect(removeFriendMessage(r).length).toBeGreaterThan(0);
+    }
+  });
+
+  it("문구", () => {
+    expect(removeFriendMessage({ status: "ok", nickname: "쏭" })).toBe("쏭님을 삭제했어요.");
+    expect(removeFriendMessage({ status: "not_found" })).toContain("이미 친구가 아니에요");
+  });
+
+  it("상한 안내: 여유가 있거나 상한을 모르면 숨긴다", () => {
+    expect(friendLimitNotice({ friendCount: 29, friendLimit: 30 })).toBeNull();
+    expect(friendLimitNotice({ friendCount: 30, friendLimit: null })).toBeNull();
+    expect(friendLimitNotice({ friendCount: 30, friendLimit: 30 })).toContain("30명까지");
+    expect(friendLimitNotice({ friendCount: 31, friendLimit: 30 })).toContain("30명까지");
   });
 });

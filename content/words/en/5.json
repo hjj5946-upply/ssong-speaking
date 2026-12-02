@@ -1085,6 +1085,204 @@
         "daily",
         "exam"
       ]
+    },
+    {
+      "key": "en-5-panoramic",
+      "word": "panoramic",
+      "meaning": "전망이 넓은",
+      "example": "The room had a panoramic view of the harbor.",
+      "exampleTranslation": "그 방에서는 항구의 넓은 전망이 보였어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-pristine",
+      "word": "pristine",
+      "meaning": "손대지 않은",
+      "example": "This island still has pristine beaches.",
+      "exampleTranslation": "이 섬에는 아직 손대지 않은 해변이 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-idyllic",
+      "word": "idyllic",
+      "meaning": "목가적인",
+      "example": "They stayed in an idyllic fishing village.",
+      "exampleTranslation": "그들은 목가적인 어촌 마을에 머물렀어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-majestic",
+      "word": "majestic",
+      "meaning": "장엄한",
+      "example": "The majestic peaks rose above the valley.",
+      "exampleTranslation": "장엄한 봉우리들이 골짜기 위로 솟아 있었어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-breathtaking",
+      "word": "breathtaking",
+      "meaning": "숨이 멎을 듯한",
+      "example": "The sunset over the desert was breathtaking.",
+      "exampleTranslation": "사막 위로 지는 해가 숨이 멎을 듯했어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-tranquil",
+      "word": "tranquil",
+      "meaning": "평온한",
+      "example": "We rested beside a tranquil lake.",
+      "exampleTranslation": "우리는 평온한 호수 옆에서 쉬었어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-rugged",
+      "word": "rugged",
+      "meaning": "험준한",
+      "example": "Hikers love this rugged coast.",
+      "exampleTranslation": "등산객들은 이 험준한 해안을 아주 좋아해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-sprawling",
+      "word": "sprawling",
+      "meaning": "넓게 뻗은",
+      "example": "The sprawling old town needs several days.",
+      "exampleTranslation": "넓게 뻗은 구시가지는 며칠이 필요해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-indigenous",
+      "word": "indigenous",
+      "meaning": "토착의",
+      "example": "The museum shows indigenous crafts.",
+      "exampleTranslation": "그 박물관은 토착 공예품을 보여 줘요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-culinary",
+      "word": "culinary",
+      "meaning": "요리의",
+      "example": "This tour follows local culinary traditions.",
+      "exampleTranslation": "이 여행은 현지 요리 전통을 따라가요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-hospitable",
+      "word": "hospitable",
+      "meaning": "환대하는",
+      "example": "Our hosts were warm and hospitable.",
+      "exampleTranslation": "우리를 맞아 준 분들은 따뜻하고 환대해 주었어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-turbulence",
+      "word": "turbulence",
+      "meaning": "난기류",
+      "example": "The pilot warned us about turbulence.",
+      "exampleTranslation": "조종사가 난기류를 미리 알려 주었어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-disembark",
+      "word": "disembark",
+      "meaning": "하선하다",
+      "example": "Passengers disembark through the front gate.",
+      "exampleTranslation": "승객들은 앞쪽 통로로 하선해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-layover",
+      "word": "layover",
+      "meaning": "경유 대기",
+      "example": "We had a long layover in the capital.",
+      "exampleTranslation": "우리는 수도에서 긴 경유 대기를 했어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-sojourn",
+      "word": "sojourn",
+      "meaning": "체류",
+      "example": "Her sojourn abroad lasted all summer.",
+      "exampleTranslation": "그녀의 해외 체류는 여름 내내 이어졌어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-amenity",
+      "word": "amenity",
+      "meaning": "편의 시설",
+      "example": "Every amenity here is free for guests.",
+      "exampleTranslation": "여기 모든 편의 시설은 손님에게 무료예요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-meander",
+      "word": "meander",
+      "meaning": "구불구불 가다",
+      "example": "Narrow lanes meander between the houses.",
+      "exampleTranslation": "좁은 길들이 집들 사이로 구불구불 가요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-wanderlust",
+      "word": "wanderlust",
+      "meaning": "여행 욕구",
+      "example": "His wanderlust never seems to fade.",
+      "exampleTranslation": "그의 여행 욕구는 사그라들지 않는 것 같아요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
     }
   ]
 }

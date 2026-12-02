@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:db": "vitest run supabase/tests",
+    "validate:content": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/validate-content.mjs",
     "seed:words": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/gen-word-seed.mjs",
     "seed:sentences": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/gen-sentence-seed.mjs",
     "og:image": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/gen-og-image.mjs",
