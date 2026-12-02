@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { InAppBanner } from "@/features/inapp/InAppNotice";
-import { DashboardError, GrassCard, ProgressCard, ReviewCard } from "@/features/dashboard/DashboardCards";
+import { DashboardError, EffortCard, GrassCard, ProgressCard, ReviewCard } from "@/features/dashboard/DashboardCards";
 import { useDashboard } from "@/features/dashboard/api";
 import { StudySettingTag } from "@/features/learn/StudySettingTag";
 import { DAILY_NEW_WORDS } from "@/lib/learn/config";
@@ -74,7 +74,7 @@ export function SettingsSummaryCard() {
   );
 }
 
-// 홈: 오늘의 학습 → 복습 → 학습 현황(누적·레벨별) → 12주 잔디 → 내 학습 설정
+// 홈: 연속 출석·XP → 오늘의 학습 → 복습 → 학습 현황(누적·레벨별) → 12주 잔디 → 내 학습 설정
 // 대시보드 숫자는 서버 RPC 하나(ssong_get_dashboard)로 한 번에 읽는다.
 export function Home() {
   const { profile, user, settings } = useApp();
@@ -89,6 +89,7 @@ export function Home() {
         <p className="muted">오늘도 조금씩 해 볼까요?</p>
       </header>
       <DashboardError state={state} />
+      {dashboard?.effort ? <EffortCard effort={dashboard.effort} /> : null}
       <TodayCard from="home" today={dashboard?.todayWords ?? null} />
       <ReviewCard due={dashboard?.reviewDue ?? null} />
       {dashboard ? (

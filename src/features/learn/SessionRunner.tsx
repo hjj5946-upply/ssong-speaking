@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { CheckIcon, CrossIcon, SpeakerIcon } from "@/components/Icons";
+import { BoltIcon, CheckIcon, CrossIcon, SpeakerIcon } from "@/components/Icons";
 import { LoadingScreen } from "@/features/auth/components";
-import { playFeedback } from "@/features/app/sound";
+import { playFeedback, playXpGain, unlockAudio } from "@/features/app/sound";
 import { StepLayout } from "@/features/guest/StepLayout";
 import { useTts } from "@/features/guest/useTts";
 import { DAILY_NEW_WORDS } from "@/lib/learn/config";
 import { filledFromDailyNotice } from "@/lib/learn/display";
+import type { EarnedXp } from "@/lib/gamification/gamification";
 import { summarizeSchedule } from "@/lib/learn/schedule";
 import {
   buildAnswerPayload,
@@ -68,6 +69,8 @@ export function SessionRunner({ session, onAgain }: { session: StartedSession; o
     const response = await submitAnswers(session.sessionId, payload);
     if (response === "error") setPhase({ kind: "submitFailed", retryable: true });
     else if (response.status === "ok" || response.status === "already_submitted") {
+      // 새로 저장된 세트만 XP 획득음 (재제출로 받은 저장된 결과에는 내지 않는다)
+      if (response.status === "ok" && response.xp && response.xp.total > 0) playXpGain();
       setPhase({ kind: "result", submitted: response });
     } else setPhase({ kind: "submitFailed", retryable: false });
   };
@@ -175,7 +178,10 @@ export function SessionRunner({ session, onAgain }: { session: StartedSession; o
       if (picked === null) return;
       const all = [...records, { wordId: question.wordId, choice: picked }];
       setRecords(all);
-      if (isLast) void submit(all);
+      if (isLast) {
+        unlockAudio(); // 결과의 XP 획득음을 위해 터치 안에서 깨워 둔다
+        void submit(all);
+      }
       else setPhase({ kind: "quiz", index: phase.index + 1, picked: null });
     };
 
@@ -258,7 +264,14 @@ export function SessionRunner({ session, onAgain }: { session: StartedSession; o
             : "이 세트는 저장할 수 없는 상태예요. 처음 화면에서 새로 시작해 주세요."}
         </p>
         {phase.retryable ? (
-          <button type="button" className="btn btn-brand btn-block btn-lg" onClick={() => void submit(records)}>
+          <button
+            type="button"
+            className="btn btn-brand btn-block btn-lg"
+            onClick={() => {
+              unlockAudio();
+              void submit(records);
+            }}
+          >
             다시 저장
           </button>
         ) : null}
@@ -307,6 +320,7 @@ function SessionResult({
           {submitted.total}문제 중 <strong>{submitted.correct}</strong>개 맞혔어요
         </p>
       </section>
+      {submitted.xp ? <EarnedXpCard xp={submitted.xp} /> : null}
       {schedule.length > 0 ? (
         <section className="card" aria-labelledby="schedule-title">
           <h2 id="schedule-title">다음 복습 예정</h2>
@@ -353,5 +367,33 @@ function SessionResult({
         </Link>
       </div>
     </StepLayout>
+  );
+}
+
+// 이번 세트로 얻은 XP: "+정답 XP, +보너스, 합계" (서버 기록 값). 색 외에 아이콘·글자로 전달한다
+function EarnedXpCard({ xp }: { xp: EarnedXp }) {
+  return (
+    <section className="card xp-earned" aria-labelledby="xp-earned-title">
+      <h2 id="xp-earned-title" className="xp-earned-title">
+        <BoltIcon className="xp-icon" />
+        <span>
+          이번 세트 <strong>+{xp.total} XP</strong>
+        </span>
+      </h2>
+      <ul className="xp-breakdown">
+        <li>
+          <span>정답</span>
+          <strong>+{xp.correct} XP</strong>
+        </li>
+        <li>
+          <span>세트 완료 보너스</span>
+          <strong>+{xp.bonus} XP</strong>
+        </li>
+        <li className="xp-breakdown-total">
+          <span>합계</span>
+          <strong>{xp.total} XP</strong>
+        </li>
+      </ul>
+    </section>
   );
 }

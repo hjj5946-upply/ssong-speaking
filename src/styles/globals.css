@@ -1432,3 +1432,212 @@ button.grass-cell {
   width: 14px;
   min-width: 14px;
 }
+
+/* ── M3: XP·연속 출석·랭킹 ── 색은 토큰만(XP = 브랜드 노랑, 연속 출석 = 주황). 의미는 아이콘·글자로도 전달 */
+.notice-success {
+  background: var(--color-correct-bg);
+  color: var(--color-correct);
+}
+
+.stack-tight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.xp-icon {
+  color: var(--color-text);
+  fill: var(--color-brand);
+  flex: none;
+}
+
+.streak-icon {
+  color: var(--color-streak-icon);
+  flex: none;
+}
+
+/* 홈: 연속 출석 + XP */
+.effort-streak {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.effort-streak-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-pill);
+  background: var(--color-streak-bg);
+  color: var(--color-streak-icon);
+  flex: none;
+}
+
+.effort-streak-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  color: var(--color-streak);
+}
+
+.effort-streak-num {
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+.effort-message {
+  font-size: 15px;
+}
+
+.effort-xp {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.effort-xp > div {
+  padding: var(--space-3);
+  border-radius: var(--radius-button);
+  background: var(--color-track);
+}
+
+.effort-xp dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.effort-xp dd {
+  margin: var(--space-1) 0 0;
+}
+
+.effort-xp dd strong {
+  font-size: 24px;
+}
+
+/* 세트 결과: 이번 세트 XP */
+.xp-earned-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.xp-earned-title .xp-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.xp-breakdown {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.xp-breakdown li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.xp-breakdown-total {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+/* 랭킹 */
+.ranking-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ranking-row {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-size);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+}
+
+.ranking-row.is-me {
+  border: 2px solid var(--color-accent);
+  background: var(--color-accent-bg);
+}
+
+.ranking-rank {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: var(--font-weight-bold);
+}
+
+.ranking-trophy {
+  color: var(--color-streak-icon);
+}
+
+.ranking-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.ranking-nickname {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ranking-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 14px;
+}
+
+.ranking-xp,
+.ranking-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ranking-streak {
+  color: var(--color-streak);
+}
+
+.ranking-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* 친구 코드: 길게 눌러 복사할 수 있게 전체 선택 */
+.friend-code {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.18em;
+  text-align: center;
+  padding: var(--space-3);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-button);
+  user-select: all;
+  -webkit-user-select: all;
+  -webkit-touch-callout: default;
+}

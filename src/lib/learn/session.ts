@@ -1,6 +1,7 @@
 // 학습·복습 세션: 서버 응답 해석, 제출 데이터, 결과 해석 (순수 함수).
 // 단어 선정·보기 만들기·정답 판정은 서버(ssong_start_session / ssong_start_review / ssong_submit_answers)가 한다.
 // 시작 응답에는 정답 표시가 없다. 화면은 고른 보기 번호만 보내고, 정답은 제출 응답으로 받는다(R-19).
+import { parseEarnedXp, type EarnedXp } from "@/lib/gamification/gamification";
 import {
   isLangId,
   isLevel,
@@ -169,6 +170,8 @@ export type SubmittedSession = {
   total: number;
   correct: number;
   results: AnswerResult[];
+  /** 이번 세트로 얻은 XP (M3). 서버가 XP 필드를 보내지 않으면 null */
+  xp: EarnedXp | null;
 };
 
 export type SubmitResult =
@@ -195,7 +198,7 @@ export function parseSubmitResult(raw: unknown): SubmitResult | null {
     if (!isIndex(total) || !isIndex(correct) || !Array.isArray(raw.results)) return null;
     const results = raw.results.map(parseAnswerResult);
     if (!allParsed(results)) return null;
-    return { status, kind, total, correct, results };
+    return { status, kind, total, correct, results, xp: parseEarnedXp(raw) };
   }
   if (
     status === "not_found" ||

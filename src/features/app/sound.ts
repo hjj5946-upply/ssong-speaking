@@ -141,6 +141,30 @@ function tone(ctx: AudioContext, frequency: number, start: number, duration: num
   osc.stop(ctx.currentTime + start + duration + 0.02);
 }
 
+// 클릭/터치 처리 안에서 미리 깨워 둔다 (나중에 비동기로 소리를 낼 때 iOS 에서도 나도록).
+// 효과음이 꺼져 있으면 아무것도 하지 않는다.
+export function unlockAudio(): void {
+  if (!readEnabled()) return;
+  try {
+    audio();
+  } catch {
+    // 소리는 부가 기능
+  }
+}
+
+// 세트 결과의 XP 획득음 (가벼운 세 음). 제출 응답을 받은 뒤(비동기) 부르므로 새 AudioContext 를 만들지 않고,
+// [결과 보기] 터치에서 unlockAudio() 로 깨워 둔 컨텍스트가 running 일 때만 낸다.
+export function playXpGain(): void {
+  if (!readEnabled() || !context || context.state !== "running") return;
+  try {
+    tone(context, 523, 0, 0.1, 0.16);
+    tone(context, 659, 0.08, 0.1, 0.16);
+    tone(context, 784, 0.16, 0.2, 0.18);
+  } catch {
+    // 소리는 부가 기능
+  }
+}
+
 // 반드시 클릭/터치 처리 안에서 부른다. 실패해도 조용히 넘어간다.
 export function playFeedback(correct: boolean): void {
   if (!readEnabled()) return;

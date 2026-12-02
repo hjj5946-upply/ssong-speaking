@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
+import { BoltIcon, FlameIcon } from "@/components/Icons";
+import { streakMessage, type Effort } from "@/lib/gamification/gamification";
 import {
   GRASS_LEGEND,
   buildGrassWeeks,
@@ -171,6 +173,50 @@ export function GrassCard({ dashboard }: { dashboard: Dashboard }) {
         ))}
         <span className="muted small">많음</span>
       </div>
+    </section>
+  );
+}
+
+/** 연속 출석(불꽃 + 일수) + 오늘·이번 주 XP. 숫자는 서버 집계, 색 외에 아이콘·글자로 전달한다 */
+export function EffortCard({ effort }: { effort: Effort }) {
+  return (
+    <section className="card effort-card" aria-labelledby="effort-title">
+      <h2 id="effort-title" className="sr-only">
+        연속 출석과 XP
+      </h2>
+      <div className="effort-streak">
+        <span className="effort-streak-icon" aria-hidden="true">
+          <FlameIcon width={28} height={28} />
+        </span>
+        <p className="effort-streak-text">
+          <span className="muted small">연속 출석</span>
+          <span>
+            <strong className="effort-streak-num">{effort.streak}</strong>일
+          </span>
+        </p>
+        <span className={`chip ${effort.attendedToday ? "chip-streak" : "chip-muted"}`}>
+          {effort.attendedToday ? "오늘 출석" : "오늘 아직"}
+        </span>
+      </div>
+      <p className="effort-message">{streakMessage(effort)}</p>
+      <dl className="effort-xp">
+        <div>
+          <dt>
+            <BoltIcon className="xp-icon" /> 오늘 XP
+          </dt>
+          <dd>
+            <strong>{effort.todayXp}</strong> XP
+          </dd>
+        </div>
+        <div>
+          <dt>
+            <BoltIcon className="xp-icon" /> 이번 주 XP
+          </dt>
+          <dd>
+            <strong>{effort.weekXp}</strong> XP
+          </dd>
+        </div>
+      </dl>
     </section>
   );
 }

@@ -24,7 +24,7 @@
 | PWA | 수동 구현(manifest + 최소 service worker) | 라이브러리는 정적 export와 충돌 가능성이 있어 보류 |
 | 호스팅 | GitHub Pages → (도메인 구입 후) Cloudflare Pages | |
 
-## 현재 폴더 구조 (M2-A 기준, 2026-12-02)
+## 현재 폴더 구조 (M3-A 기준, 2026-12-02)
 ```
 src/
   app/
@@ -34,10 +34,10 @@ src/
     auth/callback/       /auth/callback/ OAuth 복귀(코드 교환) + 오류 안내
     onboarding/          /onboarding/ 닉네임 가입(자유 가입)
     (app)/               로그인·가입을 마친 사용자 영역(라우트 그룹, URL 에는 안 붙음). layout = AppShell
-      home/              /home/ 오늘의 학습 카드 + 오늘의 복습 + 학습 현황(누적·레벨별) + 12주 잔디 + 내 학습 설정
+      home/              /home/ 연속 출석·XP + 오늘의 학습 카드 + 오늘의 복습 + 학습 현황(누적·레벨별) + 12주 잔디 + 내 학습 설정
       learn/             /learn/ 학습 탭, learn/session/ 오늘의 학습 세션(탭 숨김)
       review/            /review/ 복습 탭(대기 수·[복습 시작]), review/session/ 복습 세션(탭 숨김)
-      ranking/           준비 중 화면
+      ranking/           /ranking/ 이번 주 친구 랭킹 + 내 친구 코드 + 친구 추가
       me/                /me/ 내 정보(닉네임, 설정 요약, 효과음, 테마, 로그아웃), me/settings/ 학습 설정(첫 설정 겸용)
     start/               게스트 온보딩: / (언어), purpose/, level/, test/(짧은 테스트), taste/(맛보기), done/(종료)
     lab/speech/          음성 실험 페이지(M0 진단용. 화면 링크 없음, 주소로만 접근)
@@ -52,9 +52,10 @@ src/
     guest/               게스트 온보딩 화면(steps, PlacementTest, Taste, GuestDone, StepLayout, Flags),
                          storage(localStorage 저장소 훅), useGuestGate(가드), routes, migrate(로그인 후 이관), useTts
     settings/            api.ts — ssong_user_settings 조회, ssong_save_settings RPC 호출
-    app/                 AppShell(가드·설정 컨텍스트·하단 탭), Home(오늘의 학습·복습·현황·잔디·설정), pages(학습 탭·복습 탭·내 정보·설정·준비 중), sound(효과음)
+    app/                 AppShell(가드·설정 컨텍스트·하단 탭), Home(오늘의 학습·복습·현황·잔디·설정), pages(학습 탭·복습 탭·내 정보·설정), sound(효과음·XP 획득음)
     learn/               StudySession(새 단어·복습 세션 시작과 상태별 화면), SessionRunner(카드 → 퀴즈 → 제출 → 서버 판정 결과·다음 복습 예정, 두 종류 공용), StudySettingTag, api(시작·제출 RPC)
-    dashboard/           api(ssong_get_dashboard 호출·useDashboard), DashboardCards(복습 카드, 학습 현황, 12주 잔디)
+    dashboard/           api(ssong_get_dashboard 호출·useDashboard), DashboardCards(연속 출석·XP, 복습 카드, 학습 현황, 12주 잔디)
+    ranking/             api(랭킹·친구 코드·친구 추가 RPC), RankingTab(순위표, 코드 복사, 코드 입력)
     speech-lab/          SpeechLab.tsx (음성 실험 화면, 진단에 인앱 여부·AudioContext 상태 포함)
     inapp/               InAppNotice(카카오톡 인앱일 때만: 랜딩·홈 위 안내 띠, 로그인 버튼 옆 한 줄 안내, useIsKakaoInApp)
     legal/               LegalDoc(약관·방침 공통 틀), constants(서비스명·시행일·문의 창구)
@@ -69,6 +70,7 @@ src/
     settings/settings.ts 서버 설정 행 파싱, 저장 결과 코드, 저장 후 복귀 경로(?from=home|learn → /home/·/learn/, 허용 목록 고정)
     learn/               config.ts(DAILY_NEW_WORDS·REVIEW_SET_SIZE), session.ts(시작·제출 응답 해석, 보기 번호 제출 데이터), schedule.ts(다음 복습 예정 요약), day.ts(KST 날짜), display.ts, wordSeed.ts + 테스트
     dashboard/           dashboard.ts(대시보드 응답 해석, 잔디 4단계·12주 배치) + 테스트
+    gamification/        gamification.ts(XP·연속 출석·랭킹·친구 코드 응답 해석, 안내 문구, 코드 입력 정리) + 테스트
     random.ts            난수 주입(Rng), 섞기, 시드 난수(테스트용)
     basePath.ts          하위 경로 환경변수
     inapp.ts             카카오톡 인앱 판정(user agent), 외부 열기 주소(같은 origin·basePath 아래만 허용), 듣기 불가 문구 + 테스트
@@ -138,7 +140,7 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
 - 게스트 값 이관: `AppShell`이 `loadSettingsAndMigrateGuest`(M1-B-0에서 만든 함수)로 서버 설정을 읽는다. 서버 설정이 없고 게스트 대기 값이 완전하면 저장(가입 직후 이관 실패 재시도), 서버 설정이 있으면 덮어쓰지 않고 대기 값만 버린다.
 - 효과음: Web Audio로 짧은 음을 만든다(파일 없음). 정답·오답 버튼 클릭 안에서만 재생(iOS 자동 재생 제한).
 
-## 복습·서버 판정·대시보드 흐름 (M2-A, 적용 대기)
+## 복습·서버 판정·대시보드 흐름 (M2-A, 적용됨 2026-12-02)
 ```
 새 단어: rpc ssong_start_session(10) → 서버: 단어 선정 + ssong_build_quiz(보기 4개·정답 위치) → 세션.quiz 에 저장
          응답: words(카드) + questions[{word_id, word, choices}]  ← 정답 표시 없음
@@ -152,6 +154,20 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
 - 간격 반복은 상자 0~5: 0 = 바로(다음 복습 세트), 1 = 1일, 2 = 3일, 3 = 7일, 4 = 14일, 5 = 30일. 맞히면 +1(최대 5), 틀리면 0. 1일 이상은 한국 날짜 + 간격일의 0시(KST)부터 대상. **교체 단위는 SQL 함수 `ssong_srs_next(box, is_correct, now)` 하나**(FSRS 등으로 바꿀 때 이 함수와 필요한 열만 바꾼다). 클라이언트에는 SRS 계산이 없다.
 - 새 단어 세트는 카드에서 뜻을 이미 보여 주므로 화면이 고르는 즉시 정오를 표시한다(표시용, 기록은 서버 판정). 복습 세트는 정답을 모르므로 [다음]까지 선택을 바꿀 수 있고 정오는 결과 화면에서 보여 준다.
 - "학습한 단어 수"(오늘·잔디)는 그날 학습·복습한 **서로 다른 단어 수**다. 누적·레벨별·복습 대기는 현재 설정 언어 기준.
+
+## XP·연속 출석·친구 랭킹 흐름 (M3-A, 적용됨 2026-12-02)
+```
+제출:   rpc ssong_submit_answers → (M2와 같이 판정·기록) + ssong_xp_for(정답 수) → ssong_xp_events(correct, set_bonus)
+        응답에 xp_correct·xp_bonus·xp_total 추가. 재제출(already_submitted)은 저장된 XP 를 그대로 돌려준다
+홈:     rpc ssong_get_dashboard → + today_xp, week_xp, streak, attended_today
+랭킹:   rpc ssong_get_weekly_ranking → {week_start, friend_count, entries[{rank, nickname, xp, streak, is_me}]}
+친구:   rpc ssong_get_friend_code(없으면 생성) / rpc ssong_add_friend(code) → ok·invalid_code·self·already_friends·too_many_attempts·…
+```
+- XP 값은 `ssong_xp_for` 하나(정답당 10, 세트 보너스 20). 0XP 행은 만들지 않는다. `(session_id, kind)` 유니크.
+- 연속 출석(`ssong_streak`): 출석일 = 세트 보너스 기록이 있는 한국 날짜. 기준일 = 오늘 출석했으면 오늘, 아니면 어제. 기준일부터 거꾸로 빠짐없이 이어진 날 수.
+- 주간 랭킹(`ssong_weekly_ranking`): 이번 주 월 0시(KST, `ssong_week_start`)부터의 XP 합. 정렬 = XP 내림차순 → 마지막 XP 시각 오름차순 → 닉네임. 초기화 작업 없이 기간으로 집계한다(pg_cron 불필요).
+- 다른 사용자에게 보이는 값은 닉네임·이번 주 XP·연속 출석뿐(user_id 를 응답에 넣지 않는다). 테이블은 모두 본인 행만 조회.
+- 화면은 XP·연속 출석 필드가 없으면(M3 적용 전 서버) 해당 카드만 숨긴다.
 
 ## 정적 export 제약 (GitHub Pages)
 사용하지 않는 것: API Routes/Route Handlers, SSR, middleware, 서버 액션, `next/image` 서버 최적화(`images.unoptimized: true` 사용).
@@ -198,7 +214,7 @@ interface SpeechProvider {
 - 규칙(닉네임 2~12자, 휴면 코드 정규화)은 `src/lib/auth/signup.ts`에도 같은 내용이 있다(화면 안내용). 최종 판단은 DB.
 - 초대 코드 발급: `docs/07-invite-codes.md` (휴면).
 
-### 적용 대기 (M2-A, `supabase/migrations/20261205000000_ssong_review.sql`)
+### 적용됨 (M2-A, 2026-12-02, `supabase/migrations/20261205000000_ssong_review.sql`)
 | 객체 | 내용 | 접근 |
 |---|---|---|
 | `ssong_user_words` | PK(user_id, word_id), `box`(0~5), `due_at`, `correct_count`, `wrong_count`, `last_answered_at`. 인덱스 (user_id, due_at) | RLS: 본인 행 SELECT만. 쓰기는 RPC로만 |
@@ -214,14 +230,26 @@ interface SpeechProvider {
 | `ssong_get_dashboard()` | 홈 집계(읽기 전용) | authenticated만 |
 - 적용 시 기존 `ssong_study_logs`를 시간 순서대로 `ssong_srs_next`에 넣어 `ssong_user_words`를 채운다(기록은 그대로).
 
+### 적용됨 (M3-A, 2026-12-02, `supabase/migrations/20261206000000_ssong_gamification.sql`)
+| 객체 | 내용 | 접근 |
+|---|---|---|
+| `ssong_xp_events` | `id`, `user_id`, `session_id`, `kind`('correct'/'set_bonus'), `xp`(>0), `created_at`. unique(session_id, kind), 인덱스 (user_id, created_at) | RLS: 본인 행 SELECT만. 쓰기는 RPC로만 |
+| `ssong_friend_codes` | `user_id`(PK), `code`(unique, 8자 형식 check), `created_at` | RLS: 본인 행 SELECT만 |
+| `ssong_friendships` | PK(user_id, friend_id), 자기 자신 불가 check, 양방향 두 행 | RLS: 본인(user_id) 행 SELECT만 |
+| `ssong_friend_code_failures` | `user_id`(PK), `window_started_at`, `failures` (1시간 고정 구간 실패 수) | RLS 켜고 정책·권한 없음(RPC 전용) |
+| `ssong_xp_for`, `ssong_week_start` | XP 값·주 시작(순수 계산) | 내부 전용 |
+| `ssong_streak`, `ssong_weekly_ranking`, `ssong_ensure_friend_code` | 연속 출석·랭킹 집계·코드 생성 | 내부 전용 |
+| `ssong_session_result`·`ssong_submit_answers`·`ssong_get_dashboard` (교체) | XP 필드 추가(기존 필드 유지) | 기존과 같음 |
+| `ssong_get_friend_code()`, `ssong_add_friend(text)`, `ssong_get_weekly_ranking()` | 친구 코드·친구 추가·주간 랭킹 | authenticated만 |
+- 적용 시 제출된 세션마다 학습 기록의 정답 수로 XP 를 채운다(INSERT 만, 멱등).
+
 ### 이후 (개념 초안 — 진행하며 확정, 모두 `ssong_` 접두어)
 - `ssong_profiles` 확장: 현재 레벨, 환경설정(테마, 효과음)
 - `languages`, `tracks`, `levels`, `units`: 학습 구조 (언어 코드 en/ja, 트랙 태그)
 - `items`: 학습 항목(단어/문장), 언어 코드, 레벨, 한국어 뜻, 예문
 - `item_tracks`: 항목과 트랙의 다대다 연결
 - ~~`user_item_state`, `review_logs`~~ → M2-A `ssong_user_words`, `ssong_study_logs`(복습 기록도 같은 테이블, 세션 kind로 구분)
-- `xp_events`, `streaks`: 노력 기반 점수와 연속 출석
-- `friendships`, 주간 랭킹 뷰
+- ~~`xp_events`, `streaks`, `friendships`, 주간 랭킹 뷰~~ → M3-A `ssong_xp_events`(연속 출석은 이 기록에서 계산), `ssong_friendships`, 랭킹 RPC
 모든 테이블에 RLS. 사용자 데이터는 본인만 읽고 쓰며, 랭킹용 최소 정보만 친구에게 공개한다.
 
 ## 외부 서비스 제약 (2026-11-30 확인, 변경될 수 있음)

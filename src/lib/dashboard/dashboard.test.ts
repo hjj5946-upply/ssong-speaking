@@ -27,6 +27,18 @@ describe("대시보드 응답 해석", () => {
     expect(d.grass.get("2026-12-01")).toBe(20);
   });
 
+  it("M3 XP·연속 출석: 있으면 읽고, 없으면(M3 적용 전 서버) null", () => {
+    const withEffort = parseDashboard({ ...raw, today_xp: 90, week_xp: 200, streak: 2, attended_today: true });
+    expect(withEffort?.status === "ok" && withEffort.dashboard.effort).toEqual({
+      todayXp: 90,
+      weekXp: 200,
+      streak: 2,
+      attendedToday: true,
+    });
+    const without = parseDashboard(raw);
+    expect(without?.status === "ok" && without.dashboard.effort).toBeNull();
+  });
+
   it("상태 코드", () => {
     expect(parseDashboard({ status: "not_registered" })).toEqual({ status: "not_registered" });
   });

@@ -2,6 +2,7 @@
 // 집계는 서버가 한다. 여기서는 표시용 모양만 만든다.
 import { isLangId, isLevel, type LangId, type Level } from "@/lib/onboarding/options";
 import { dayNumberOf, isoDateOf, koreanDateLabel } from "@/lib/learn/day";
+import { parseEffort, type Effort } from "@/lib/gamification/gamification";
 
 export type LevelProgress = { level: Level; learned: number; total: number };
 
@@ -17,6 +18,8 @@ export type Dashboard = {
   grassStart: string;
   /** 날짜별 학습 단어 수 (0인 날은 없음) */
   grass: Map<string, number>;
+  /** XP·연속 출석 (M3). 서버가 보내지 않으면 null */
+  effort: Effort | null;
 };
 
 export type DashboardResult =
@@ -58,7 +61,17 @@ export function parseDashboard(raw: unknown): DashboardResult | null {
   }
   return {
     status: "ok",
-    dashboard: { lang, today, todayWords, reviewDue, learnedWords, levels, grassStart: raw.grass_start, grass },
+    dashboard: {
+      lang,
+      today,
+      todayWords,
+      reviewDue,
+      learnedWords,
+      levels,
+      grassStart: raw.grass_start,
+      grass,
+      effort: parseEffort(raw),
+    },
   };
 }
 

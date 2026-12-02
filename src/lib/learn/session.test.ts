@@ -203,6 +203,15 @@ describe("제출 응답 해석", () => {
     expect(parsed?.status === "already_submitted" && parsed.results[0]?.choice).toBeNull();
   });
 
+  it("M3 XP 필드: 있으면 읽고, 없으면(M3 적용 전 서버) null 로 결과는 그대로", () => {
+    const base = { status: "ok", kind: "new", total: 1, correct: 0, results: [result] };
+    const withXp = parseSubmitResult({ ...base, xp_correct: 0, xp_bonus: 20, xp_total: 20 });
+    expect(withXp?.status === "ok" && withXp.xp).toEqual({ correct: 0, bonus: 20, total: 20 });
+    const without = parseSubmitResult(base);
+    expect(without?.status === "ok" && without.xp).toBeNull();
+    expect(without?.status === "ok" && without.results).toHaveLength(1);
+  });
+
   it("오류 상태", () => {
     for (const status of ["not_found", "invalid_answers", "expired", "not_authenticated"]) {
       expect(parseSubmitResult({ status })).toEqual({ status });

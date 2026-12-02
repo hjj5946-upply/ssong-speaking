@@ -56,19 +56,6 @@ export function ReviewTab() {
   );
 }
 
-// 랭킹: 준비 중
-export function ComingSoon({ title, body }: { title: string; body: string }) {
-  return (
-    <main className="container">
-      <h1>{title}</h1>
-      <section className="card placeholder">
-        <p className="option-card-title">준비 중이에요</p>
-        <p className="muted">{body}</p>
-      </section>
-    </main>
-  );
-}
-
 // 내 정보: 닉네임, 학습 설정, 효과음, 테마, 로그아웃
 export function MePage() {
   const { profile } = useApp();
