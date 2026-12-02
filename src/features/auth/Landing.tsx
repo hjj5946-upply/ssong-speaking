@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -7,6 +8,7 @@ import { BoltIcon, MicIcon, RepeatIcon, UserIcon } from "@/components/Icons";
 import { useAuth, type AuthState } from "./AuthProvider";
 import { WELCOME_ROUTE } from "@/features/guest/routes";
 import { InAppBanner } from "@/features/inapp/InAppNotice";
+import { BASE_PATH } from "@/lib/basePath";
 
 const FEATURES = [
   { icon: <UserIcon />, title: "친구와 함께", body: "서로의 학습을 보며 응원하고, 같이 꾸준히 이어 가요" },
@@ -128,14 +130,22 @@ export function Landing() {
   );
 }
 
-// 히어로 왼쪽(모바일에서는 위)의 메인 로고. 떠오르듯 위아래로 움직인다.
-// 원본 public/images/ssong_logo.png(174KB)를 WebP 로 줄인 파일을 쓴다 (npm run icons 로 생성).
+// 히어로 왼쪽(모바일에서는 위)의 캐릭터. 떠오르듯 위아래로 움직인다.
+// 원본 public/images/character_image.png(392KB, 투명 여백 포함)를 여백을 잘라 WebP 로 줄인 파일을 쓴다 (npm run icons 로 생성).
 // 움직임은 prefers-reduced-motion 에서 전역 규칙이 모두 끈다.
+const HERO_CHARACTER = { file: "character_image.webp", width: 598, height: 900 };
+
 function HeroMark() {
   return (
     <div className="hero-mark">
       <span className="hero-mark-float">
-        <BrandLogo height={667} alt="쏭스피킹 로고" priority />
+        <Image
+          src={`${BASE_PATH}/images/${HERO_CHARACTER.file}`}
+          alt="쏭스피킹 캐릭터 병아리"
+          width={HERO_CHARACTER.width}
+          height={HERO_CHARACTER.height}
+          priority
+        />
       </span>
     </div>
   );

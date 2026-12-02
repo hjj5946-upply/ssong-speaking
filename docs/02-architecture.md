@@ -85,8 +85,8 @@ content/                 정적 학습 콘텐츠(빌드 때 번들, 서버 요�
 scripts/gen-word-seed.mjs 단어 시드 SQL 생성(로컬 전용, DB 접속 없음. Node 타입 제거 실행으로 src/lib/learn/wordSeed.ts 사용)
 supabase/migrations/     DB 마이그레이션 SQL (ssong_ 객체만)
 supabase/tests/          DB 테스트(PGlite 메모리 DB에 마이그레이션 적용 후 RPC·RLS 확인, npm test 에 포함)
-public/                  sw.js, icons/, images/symbol_logo.png(심볼 로고 원본), og.png(공유 카드), .nojekyll
-scripts/gen-icons.mjs    심볼 로고(public/images/symbol_logo.png) → 앱 아이콘 5개 생성 (npm run icons)
+public/                  sw.js, icons/, images/(symbol_logo.png 앱 아이콘 원본, ssong_logo.png→.webp 화면 로고, character_image.png→.webp 랜딩 히어로 캐릭터), og.png(공유 카드), .nojekyll
+scripts/gen-icons.mjs    이미지 산출물 생성(npm run icons): 앱 아이콘 5개, 로고 WebP, 히어로 캐릭터 WebP(투명 여백 자름 + 눈 반짝임 같은 안쪽 투명 구멍을 흰색으로 채움)
 scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run og:image)
 .github/workflows/deploy.yml
 ```
