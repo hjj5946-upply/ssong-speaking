@@ -2,35 +2,1089 @@
   "lang": "en",
   "level": 5,
   "words": [
-    {"key": "en-5-eloquent", "word": "eloquent", "meaning": "달변의", "example": "She gave an eloquent speech.", "exampleTranslation": "그녀는 달변의 연설을 했어요.", "tracks": ["daily", "exam"]},
-    {"key": "en-5-resilient", "word": "resilient", "meaning": "회복력 있는", "example": "Children are often resilient.", "exampleTranslation": "아이들은 흔히 회복력이 있어요.", "tracks": ["daily", "business"]},
-    {"key": "en-5-elaborate", "word": "elaborate", "meaning": "정교한", "example": "They made an elaborate plan.", "exampleTranslation": "그들은 정교한 계획을 세웠어요.", "tracks": ["daily", "business"]},
-    {"key": "en-5-undermine", "word": "undermine", "meaning": "약화시키다", "example": "Rumors can undermine trust.", "exampleTranslation": "소문은 신뢰를 약화시킬 수 있어요.", "tracks": ["daily", "business"]},
-    {"key": "en-5-paradox", "word": "paradox", "meaning": "역설", "example": "It is a strange paradox.", "exampleTranslation": "그것은 묘한 역설이에요.", "tracks": ["daily", "exam"]},
-    {"key": "en-5-meticulous", "word": "meticulous", "meaning": "꼼꼼한", "example": "She is meticulous about details.", "exampleTranslation": "그녀는 세부 사항에 꼼꼼해요.", "tracks": ["daily", "business"]},
-    {"key": "en-5-ephemeral", "word": "ephemeral", "meaning": "덧없는", "example": "Fame can be ephemeral.", "exampleTranslation": "명성은 덧없을 수 있어요.", "tracks": ["daily"]},
-    {"key": "en-5-mitigate", "word": "mitigate", "meaning": "완화하다", "example": "We must mitigate the risk.", "exampleTranslation": "우리는 위험을 완화해야 해요.", "tracks": ["daily", "business"]},
-    {"key": "en-5-scrutinize", "word": "scrutinize", "meaning": "면밀히 조사하다", "example": "Auditors scrutinize every report.", "exampleTranslation": "감사관은 모든 보고서를 면밀히 조사해요.", "tracks": ["daily", "business"]},
-    {"key": "en-5-pragmatic", "word": "pragmatic", "meaning": "실용적인", "example": "He takes a pragmatic approach.", "exampleTranslation": "그는 실용적인 접근을 해요.", "tracks": ["daily", "business"]},
-    {"key": "en-5-ubiquitous", "word": "ubiquitous", "meaning": "어디에나 있는", "example": "Smartphones are ubiquitous now.", "exampleTranslation": "스마트폰은 이제 어디에나 있어요.", "tracks": ["daily"]},
-    {"key": "en-5-plausible", "word": "plausible", "meaning": "그럴듯한", "example": "That sounds plausible.", "exampleTranslation": "그럴듯하게 들려요.", "tracks": ["daily", "exam"]},
-    {"key": "en-5-reconcile", "word": "reconcile", "meaning": "조화시키다", "example": "They tried to reconcile their views.", "exampleTranslation": "그들은 서로의 견해를 조화시키려 했어요.", "tracks": ["daily"]},
-    {"key": "en-5-candid", "word": "candid", "meaning": "솔직한", "example": "Please give me your candid opinion.", "exampleTranslation": "솔직한 의견을 말해 주세요.", "tracks": ["daily", "exam"]},
-    {"key": "en-5-coherent", "word": "coherent", "meaning": "일관성 있는", "example": "Her argument was clear and coherent.", "exampleTranslation": "그녀의 주장은 명확하고 일관성 있었어요.", "tracks": ["daily", "exam"]},
-    {"key": "en-5-concise", "word": "concise", "meaning": "간결한", "example": "Keep the summary concise.", "exampleTranslation": "요약은 간결하게 하세요.", "tracks": ["daily", "business", "exam"]},
-    {"key": "en-5-discrepancy", "word": "discrepancy", "meaning": "불일치", "example": "I found a discrepancy in the data.", "exampleTranslation": "자료에서 불일치를 발견했어요.", "tracks": ["daily", "business", "exam"]},
-    {"key": "en-5-diligent", "word": "diligent", "meaning": "부지런한", "example": "He is a diligent student.", "exampleTranslation": "그는 부지런한 학생이에요.", "tracks": ["daily"]},
-    {"key": "en-5-fluctuate", "word": "fluctuate", "meaning": "변동하다", "example": "Prices fluctuate during the year.", "exampleTranslation": "가격은 연중에 변동해요.", "tracks": ["daily", "business"]},
-    {"key": "en-5-hinder", "word": "hinder", "meaning": "방해하다", "example": "Noise can hinder concentration.", "exampleTranslation": "소음은 집중을 방해할 수 있어요.", "tracks": ["daily"]},
-    {"key": "en-5-implication", "word": "implication", "meaning": "함축", "example": "Consider the implication of that remark.", "exampleTranslation": "그 발언의 함축을 생각해 보세요.", "tracks": ["daily", "business", "exam"]},
-    {"key": "en-5-inherent", "word": "inherent", "meaning": "내재된", "example": "Risk is inherent in any investment.", "exampleTranslation": "위험은 모든 투자에 내재돼 있어요.", "tracks": ["daily", "exam"]},
-    {"key": "en-5-nuance", "word": "nuance", "meaning": "미묘한 차이", "example": "He noticed the nuance in her tone.", "exampleTranslation": "그는 그녀 어조의 미묘한 차이를 알아챘어요.", "tracks": ["daily", "exam"]},
-    {"key": "en-5-obsolete", "word": "obsolete", "meaning": "쓸모없게 된", "example": "That software is now obsolete.", "exampleTranslation": "그 소프트웨어는 이제 쓸모없게 됐어요.", "tracks": ["daily", "business"]},
-    {"key": "en-5-arbitrary", "word": "arbitrary", "meaning": "임의의", "example": "The rule seems arbitrary.", "exampleTranslation": "그 규칙은 임의로 보여요.", "tracks": ["daily", "exam"]},
-    {"key": "en-5-skeptical", "word": "skeptical", "meaning": "회의적인", "example": "I am skeptical about the claim.", "exampleTranslation": "나는 그 주장에 회의적이에요.", "tracks": ["daily", "exam"]},
-    {"key": "en-5-tangible", "word": "tangible", "meaning": "실체가 있는", "example": "We need tangible results.", "exampleTranslation": "우리는 실체가 있는 결과가 필요해요.", "tracks": ["daily", "business", "exam"]},
-    {"key": "en-5-volatile", "word": "volatile", "meaning": "불안정한", "example": "The market is volatile.", "exampleTranslation": "시장이 불안정해요.", "tracks": ["daily", "business"]},
-    {"key": "en-5-ambivalent", "word": "ambivalent", "meaning": "상반된 감정의", "example": "She felt ambivalent about moving.", "exampleTranslation": "그녀는 이사에 대해 상반된 감정이었어요.", "tracks": ["daily"]},
-    {"key": "en-5-endorse", "word": "endorse", "meaning": "지지하다", "example": "Many experts endorse this plan.", "exampleTranslation": "많은 전문가가 이 계획을 지지해요.", "tracks": ["daily", "business"]}
+    {
+      "key": "en-5-eloquent",
+      "word": "eloquent",
+      "meaning": "달변의",
+      "example": "She gave an eloquent speech.",
+      "exampleTranslation": "그녀는 달변의 연설을 했어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-resilient",
+      "word": "resilient",
+      "meaning": "회복력 있는",
+      "example": "Children are often resilient.",
+      "exampleTranslation": "아이들은 흔히 회복력이 있어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-elaborate",
+      "word": "elaborate",
+      "meaning": "정교한",
+      "example": "They made an elaborate plan.",
+      "exampleTranslation": "그들은 정교한 계획을 세웠어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-undermine",
+      "word": "undermine",
+      "meaning": "약화시키다",
+      "example": "Rumors can undermine trust.",
+      "exampleTranslation": "소문은 신뢰를 약화시킬 수 있어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-paradox",
+      "word": "paradox",
+      "meaning": "역설",
+      "example": "It is a strange paradox.",
+      "exampleTranslation": "그것은 묘한 역설이에요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-meticulous",
+      "word": "meticulous",
+      "meaning": "꼼꼼한",
+      "example": "She is meticulous about details.",
+      "exampleTranslation": "그녀는 세부 사항에 꼼꼼해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-ephemeral",
+      "word": "ephemeral",
+      "meaning": "덧없는",
+      "example": "Fame can be ephemeral.",
+      "exampleTranslation": "명성은 덧없을 수 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-mitigate",
+      "word": "mitigate",
+      "meaning": "완화하다",
+      "example": "We must mitigate the risk.",
+      "exampleTranslation": "우리는 위험을 완화해야 해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-scrutinize",
+      "word": "scrutinize",
+      "meaning": "면밀히 조사하다",
+      "example": "Auditors scrutinize every report.",
+      "exampleTranslation": "감사관은 모든 보고서를 면밀히 조사해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-pragmatic",
+      "word": "pragmatic",
+      "meaning": "실용적인",
+      "example": "He takes a pragmatic approach.",
+      "exampleTranslation": "그는 실용적인 접근을 해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-ubiquitous",
+      "word": "ubiquitous",
+      "meaning": "어디에나 있는",
+      "example": "Smartphones are ubiquitous now.",
+      "exampleTranslation": "스마트폰은 이제 어디에나 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-plausible",
+      "word": "plausible",
+      "meaning": "그럴듯한",
+      "example": "That sounds plausible.",
+      "exampleTranslation": "그럴듯하게 들려요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-reconcile",
+      "word": "reconcile",
+      "meaning": "조화시키다",
+      "example": "They tried to reconcile their views.",
+      "exampleTranslation": "그들은 서로의 견해를 조화시키려 했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-candid",
+      "word": "candid",
+      "meaning": "솔직한",
+      "example": "Please give me your candid opinion.",
+      "exampleTranslation": "솔직한 의견을 말해 주세요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-coherent",
+      "word": "coherent",
+      "meaning": "일관성 있는",
+      "example": "Her argument was clear and coherent.",
+      "exampleTranslation": "그녀의 주장은 명확하고 일관성 있었어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-concise",
+      "word": "concise",
+      "meaning": "간결한",
+      "example": "Keep the summary concise.",
+      "exampleTranslation": "요약은 간결하게 하세요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-discrepancy",
+      "word": "discrepancy",
+      "meaning": "불일치",
+      "example": "I found a discrepancy in the data.",
+      "exampleTranslation": "자료에서 불일치를 발견했어요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-diligent",
+      "word": "diligent",
+      "meaning": "부지런한",
+      "example": "He is a diligent student.",
+      "exampleTranslation": "그는 부지런한 학생이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-fluctuate",
+      "word": "fluctuate",
+      "meaning": "변동하다",
+      "example": "Prices fluctuate during the year.",
+      "exampleTranslation": "가격은 연중에 변동해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-hinder",
+      "word": "hinder",
+      "meaning": "방해하다",
+      "example": "Noise can hinder concentration.",
+      "exampleTranslation": "소음은 집중을 방해할 수 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-implication",
+      "word": "implication",
+      "meaning": "함축",
+      "example": "Consider the implication of that remark.",
+      "exampleTranslation": "그 발언의 함축을 생각해 보세요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-inherent",
+      "word": "inherent",
+      "meaning": "내재된",
+      "example": "Risk is inherent in any investment.",
+      "exampleTranslation": "위험은 모든 투자에 내재돼 있어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-nuance",
+      "word": "nuance",
+      "meaning": "미묘한 차이",
+      "example": "He noticed the nuance in her tone.",
+      "exampleTranslation": "그는 그녀 어조의 미묘한 차이를 알아챘어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-obsolete",
+      "word": "obsolete",
+      "meaning": "쓸모없게 된",
+      "example": "That software is now obsolete.",
+      "exampleTranslation": "그 소프트웨어는 이제 쓸모없게 됐어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-arbitrary",
+      "word": "arbitrary",
+      "meaning": "임의의",
+      "example": "The rule seems arbitrary.",
+      "exampleTranslation": "그 규칙은 임의로 보여요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-skeptical",
+      "word": "skeptical",
+      "meaning": "회의적인",
+      "example": "I am skeptical about the claim.",
+      "exampleTranslation": "나는 그 주장에 회의적이에요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-tangible",
+      "word": "tangible",
+      "meaning": "실체가 있는",
+      "example": "We need tangible results.",
+      "exampleTranslation": "우리는 실체가 있는 결과가 필요해요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-volatile",
+      "word": "volatile",
+      "meaning": "불안정한",
+      "example": "The market is volatile.",
+      "exampleTranslation": "시장이 불안정해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-ambivalent",
+      "word": "ambivalent",
+      "meaning": "상반된 감정의",
+      "example": "She felt ambivalent about moving.",
+      "exampleTranslation": "그녀는 이사에 대해 상반된 감정이었어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-endorse",
+      "word": "endorse",
+      "meaning": "지지하다",
+      "example": "Many experts endorse this plan.",
+      "exampleTranslation": "많은 전문가가 이 계획을 지지해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-secluded",
+      "word": "secluded",
+      "meaning": "한적한",
+      "example": "We found a secluded beach.",
+      "exampleTranslation": "우리는 한적한 해변을 찾았어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-picturesque",
+      "word": "picturesque",
+      "meaning": "그림 같은",
+      "example": "It is a picturesque fishing village.",
+      "exampleTranslation": "그곳은 그림 같은 어촌 마을이에요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-bustling",
+      "word": "bustling",
+      "meaning": "북적이는",
+      "example": "The bustling market was full of tourists.",
+      "exampleTranslation": "북적이는 시장은 관광객으로 가득했어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-quaint",
+      "word": "quaint",
+      "meaning": "예스러운",
+      "example": "We stayed in a quaint little inn.",
+      "exampleTranslation": "우리는 예스러운 작은 여관에 묵었어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-exotic",
+      "word": "exotic",
+      "meaning": "이국적인",
+      "example": "The menu offers exotic fruits.",
+      "exampleTranslation": "메뉴에는 이국적인 과일이 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-serene",
+      "word": "serene",
+      "meaning": "고요한",
+      "example": "The lake was calm and serene.",
+      "exampleTranslation": "호수는 잔잔하고 고요했어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-lavish",
+      "word": "lavish",
+      "meaning": "호화로운",
+      "example": "They stayed in a lavish hotel suite.",
+      "exampleTranslation": "그들은 호화로운 호텔 스위트룸에 묵었어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-scalable",
+      "word": "scalable",
+      "meaning": "확장 가능한",
+      "example": "We need a scalable system.",
+      "exampleTranslation": "우리는 확장 가능한 시스템이 필요해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-synergy",
+      "word": "synergy",
+      "meaning": "시너지",
+      "example": "The merger created real synergy.",
+      "exampleTranslation": "그 합병은 진짜 시너지를 만들었어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-stagnant",
+      "word": "stagnant",
+      "meaning": "침체된",
+      "example": "The market has been stagnant for years.",
+      "exampleTranslation": "시장은 수년간 침체되어 있었어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-incentive",
+      "word": "incentive",
+      "meaning": "유인책",
+      "example": "A bonus is a strong incentive.",
+      "exampleTranslation": "보너스는 강력한 유인책이에요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-monopoly",
+      "word": "monopoly",
+      "meaning": "독점",
+      "example": "The company holds a monopoly.",
+      "exampleTranslation": "그 회사는 독점권을 가지고 있어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-bankruptcy",
+      "word": "bankruptcy",
+      "meaning": "파산",
+      "example": "The firm declared bankruptcy.",
+      "exampleTranslation": "그 회사는 파산을 선언했어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-feasible",
+      "word": "feasible",
+      "meaning": "실현 가능한",
+      "example": "The plan is feasible but costly.",
+      "exampleTranslation": "그 계획은 실현 가능하지만 비용이 많이 들어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-contingency",
+      "word": "contingency",
+      "meaning": "우발 상황",
+      "example": "We have a plan for every contingency.",
+      "exampleTranslation": "우리는 모든 우발 상황에 대한 계획이 있어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-arbitration",
+      "word": "arbitration",
+      "meaning": "중재",
+      "example": "The dispute went to arbitration.",
+      "exampleTranslation": "그 분쟁은 중재로 넘어갔어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-transparency",
+      "word": "transparency",
+      "meaning": "투명성",
+      "example": "Transparency builds trust.",
+      "exampleTranslation": "투명성은 신뢰를 쌓아요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-accountability",
+      "word": "accountability",
+      "meaning": "책임성",
+      "example": "The job requires clear accountability.",
+      "exampleTranslation": "그 일에는 분명한 책임성이 필요해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-mandate",
+      "word": "mandate",
+      "meaning": "위임된 권한",
+      "example": "The committee has a clear mandate.",
+      "exampleTranslation": "그 위원회는 분명한 권한을 위임받았어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-overhaul",
+      "word": "overhaul",
+      "meaning": "전면 개편",
+      "example": "The system needs a complete overhaul.",
+      "exampleTranslation": "그 시스템은 전면 개편이 필요해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-streamline",
+      "word": "streamline",
+      "meaning": "간소화하다",
+      "example": "We want to streamline the process.",
+      "exampleTranslation": "우리는 그 절차를 간소화하고 싶어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-diversify",
+      "word": "diversify",
+      "meaning": "다각화하다",
+      "example": "The company plans to diversify its products.",
+      "exampleTranslation": "그 회사는 제품을 다각화할 계획이에요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-consolidate",
+      "word": "consolidate",
+      "meaning": "통합하다",
+      "example": "They consolidated three offices into one.",
+      "exampleTranslation": "그들은 사무실 세 곳을 하나로 통합했어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-redundant",
+      "word": "redundant",
+      "meaning": "불필요한",
+      "example": "Several steps are redundant.",
+      "exampleTranslation": "몇몇 단계는 불필요해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-proprietary",
+      "word": "proprietary",
+      "meaning": "소유권이 있는",
+      "example": "The software is proprietary.",
+      "exampleTranslation": "그 소프트웨어는 소유권이 있는 제품이에요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-lucrative",
+      "word": "lucrative",
+      "meaning": "수익성 좋은",
+      "example": "It was a lucrative business.",
+      "exampleTranslation": "그것은 수익성 좋은 사업이었어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-reimburse",
+      "word": "reimburse",
+      "meaning": "상환하다",
+      "example": "The company will reimburse your travel costs.",
+      "exampleTranslation": "회사가 출장 비용을 상환해 줄 거예요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-liquidity",
+      "word": "liquidity",
+      "meaning": "유동성",
+      "example": "The bank lacks liquidity.",
+      "exampleTranslation": "그 은행은 유동성이 부족해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-acquisition",
+      "word": "acquisition",
+      "meaning": "인수 건",
+      "example": "The acquisition was completed in May.",
+      "exampleTranslation": "그 인수 건은 오월에 완료됐어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-leverage",
+      "word": "leverage",
+      "meaning": "영향력",
+      "example": "Our size gives us leverage in talks.",
+      "exampleTranslation": "우리 규모는 협상에서 영향력을 줘요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-dichotomy",
+      "word": "dichotomy",
+      "meaning": "이분법",
+      "example": "The dichotomy between work and life is false.",
+      "exampleTranslation": "일과 삶의 이분법은 틀렸어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-juxtapose",
+      "word": "juxtapose",
+      "meaning": "나란히 놓다",
+      "example": "The artist juxtaposes old and new images.",
+      "exampleTranslation": "그 화가는 옛 이미지와 새 이미지를 나란히 놓아요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-corroborate",
+      "word": "corroborate",
+      "meaning": "확증하다",
+      "example": "Two witnesses corroborated his story.",
+      "exampleTranslation": "목격자 두 명이 그의 이야기를 확증했어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-bolster",
+      "word": "bolster",
+      "meaning": "강화하다",
+      "example": "The new data bolsters her argument.",
+      "exampleTranslation": "새 자료가 그녀의 주장을 강화해 줘요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-exacerbate",
+      "word": "exacerbate",
+      "meaning": "악화시키다",
+      "example": "Stress can exacerbate the problem.",
+      "exampleTranslation": "스트레스는 문제를 악화시킬 수 있어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-alleviate",
+      "word": "alleviate",
+      "meaning": "덜어 주다",
+      "example": "This medicine will alleviate the pain.",
+      "exampleTranslation": "이 약이 통증을 덜어 줄 거예요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-pervasive",
+      "word": "pervasive",
+      "meaning": "만연한",
+      "example": "Fear was pervasive in the town.",
+      "exampleTranslation": "그 마을에는 두려움이 만연했어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-nuanced",
+      "word": "nuanced",
+      "meaning": "미묘한 차이가 있는",
+      "example": "It is a nuanced issue.",
+      "exampleTranslation": "그것은 미묘한 차이가 있는 문제예요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-tenuous",
+      "word": "tenuous",
+      "meaning": "미약한",
+      "example": "The link between them is tenuous.",
+      "exampleTranslation": "둘 사이의 연결은 미약해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-profound",
+      "word": "profound",
+      "meaning": "심오한",
+      "example": "The book has a profound message.",
+      "exampleTranslation": "그 책에는 심오한 메시지가 있어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-discern",
+      "word": "discern",
+      "meaning": "분별하다",
+      "example": "It is hard to discern the truth.",
+      "exampleTranslation": "진실을 분별하기는 어려워요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-refute",
+      "word": "refute",
+      "meaning": "반박하다",
+      "example": "She refuted every claim.",
+      "exampleTranslation": "그녀는 모든 주장을 반박했어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-concede",
+      "word": "concede",
+      "meaning": "시인하다",
+      "example": "He conceded that he was wrong.",
+      "exampleTranslation": "그는 자신이 틀렸다고 시인했어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-advocate",
+      "word": "advocate",
+      "meaning": "옹호하다",
+      "example": "They advocate for equal rights.",
+      "exampleTranslation": "그들은 평등한 권리를 옹호해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-disparity",
+      "word": "disparity",
+      "meaning": "격차",
+      "example": "There is a large disparity in income.",
+      "exampleTranslation": "소득 격차가 커요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-autonomy",
+      "word": "autonomy",
+      "meaning": "자율성",
+      "example": "Workers want more autonomy.",
+      "exampleTranslation": "직원들은 더 많은 자율성을 원해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-equilibrium",
+      "word": "equilibrium",
+      "meaning": "균형",
+      "example": "The market reached equilibrium.",
+      "exampleTranslation": "시장은 균형에 도달했어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-hierarchy",
+      "word": "hierarchy",
+      "meaning": "위계",
+      "example": "The company has a strict hierarchy.",
+      "exampleTranslation": "그 회사는 위계가 엄격해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-inconsistent",
+      "word": "inconsistent",
+      "meaning": "일관성 없는",
+      "example": "His answers were inconsistent.",
+      "exampleTranslation": "그의 답변은 일관성이 없었어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-unprecedented",
+      "word": "unprecedented",
+      "meaning": "전례 없는",
+      "example": "It was an unprecedented event.",
+      "exampleTranslation": "그것은 전례 없는 사건이었어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-intricate",
+      "word": "intricate",
+      "meaning": "복잡하고 정교한",
+      "example": "The clock has an intricate design.",
+      "exampleTranslation": "그 시계는 복잡하고 정교한 디자인이에요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-comprehensive",
+      "word": "comprehensive",
+      "meaning": "포괄적인",
+      "example": "We need a comprehensive plan.",
+      "exampleTranslation": "우리는 포괄적인 계획이 필요해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-preliminary",
+      "word": "preliminary",
+      "meaning": "예비의",
+      "example": "The preliminary results look good.",
+      "exampleTranslation": "예비 결과는 좋아 보여요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-subsequent",
+      "word": "subsequent",
+      "meaning": "그 다음의",
+      "example": "Subsequent events proved him right.",
+      "exampleTranslation": "그 다음 사건들이 그가 옳았음을 증명했어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-empirical",
+      "word": "empirical",
+      "meaning": "경험적인",
+      "example": "The claim needs empirical evidence.",
+      "exampleTranslation": "그 주장에는 경험적인 증거가 필요해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-nostalgia",
+      "word": "nostalgia",
+      "meaning": "향수",
+      "example": "The song filled her with nostalgia.",
+      "exampleTranslation": "그 노래는 그녀를 향수에 젖게 했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-solitude",
+      "word": "solitude",
+      "meaning": "고독",
+      "example": "He enjoys the solitude of the mountains.",
+      "exampleTranslation": "그는 산의 고독을 즐겨요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-serendipity",
+      "word": "serendipity",
+      "meaning": "뜻밖의 행운",
+      "example": "Meeting her was pure serendipity.",
+      "exampleTranslation": "그녀를 만난 것은 순전히 뜻밖의 행운이었어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-whimsical",
+      "word": "whimsical",
+      "meaning": "엉뚱한",
+      "example": "She has a whimsical sense of humor.",
+      "exampleTranslation": "그녀는 엉뚱한 유머 감각이 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-frugal",
+      "word": "frugal",
+      "meaning": "검소한",
+      "example": "He lives a frugal life.",
+      "exampleTranslation": "그는 검소하게 살아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-stoic",
+      "word": "stoic",
+      "meaning": "금욕적인",
+      "example": "She stayed stoic during the crisis.",
+      "exampleTranslation": "그녀는 위기 동안 금욕적인 태도를 지켰어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-gregarious",
+      "word": "gregarious",
+      "meaning": "사교적인",
+      "example": "My uncle is a gregarious man.",
+      "exampleTranslation": "우리 삼촌은 사교적인 사람이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-melancholy",
+      "word": "melancholy",
+      "meaning": "우울",
+      "example": "A strange melancholy filled the room.",
+      "exampleTranslation": "묘한 우울이 방을 채웠어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-impeccable",
+      "word": "impeccable",
+      "meaning": "흠잡을 데 없는",
+      "example": "Her manners are impeccable.",
+      "exampleTranslation": "그녀의 예의는 흠잡을 데 없어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-tenacious",
+      "word": "tenacious",
+      "meaning": "끈질긴",
+      "example": "He is a tenacious runner.",
+      "exampleTranslation": "그는 끈질긴 달리기 선수예요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-nonchalant",
+      "word": "nonchalant",
+      "meaning": "무심한",
+      "example": "She seemed nonchalant about the news.",
+      "exampleTranslation": "그녀는 그 소식에 무심해 보였어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-benevolent",
+      "word": "benevolent",
+      "meaning": "자애로운",
+      "example": "The benevolent king helped the poor.",
+      "exampleTranslation": "자애로운 왕은 가난한 이들을 도왔어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-idiosyncratic",
+      "word": "idiosyncratic",
+      "meaning": "특이한",
+      "example": "He has an idiosyncratic style.",
+      "exampleTranslation": "그는 특이한 스타일을 가지고 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-cognitive",
+      "word": "cognitive",
+      "meaning": "인지의",
+      "example": "Cognitive skills develop in childhood.",
+      "exampleTranslation": "인지 능력은 어린 시절에 발달해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-paradigm",
+      "word": "paradigm",
+      "meaning": "패러다임",
+      "example": "This discovery changed the paradigm.",
+      "exampleTranslation": "이 발견은 패러다임을 바꿨어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    }
   ]
 }

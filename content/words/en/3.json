@@ -2,35 +2,1122 @@
   "lang": "en",
   "level": 3,
   "words": [
-    {"key": "en-3-experience", "word": "experience", "meaning": "경험", "example": "She has a lot of experience.", "exampleTranslation": "그녀는 경험이 많아요.", "tracks": ["daily", "travel"]},
-    {"key": "en-3-recommend", "word": "recommend", "meaning": "추천하다", "example": "Can you recommend a good restaurant?", "exampleTranslation": "좋은 식당을 추천해 주실 수 있나요?", "tracks": ["daily", "travel"]},
-    {"key": "en-3-convenient", "word": "convenient", "meaning": "편리한", "example": "The station is very convenient.", "exampleTranslation": "그 역은 매우 편리해요.", "tracks": ["daily", "travel"]},
-    {"key": "en-3-explain", "word": "explain", "meaning": "설명하다", "example": "Please explain it again.", "exampleTranslation": "다시 한번 설명해 주세요.", "tracks": ["daily"]},
-    {"key": "en-3-prepare", "word": "prepare", "meaning": "준비하다", "example": "I need to prepare for the meeting.", "exampleTranslation": "나는 회의를 준비해야 해요.", "tracks": ["daily", "business"]},
-    {"key": "en-3-achieve", "word": "achieve", "meaning": "달성하다", "example": "He worked hard to achieve his goal.", "exampleTranslation": "그는 목표를 달성하려고 열심히 일했어요.", "tracks": ["daily", "exam"]},
-    {"key": "en-3-improve", "word": "improve", "meaning": "향상시키다", "example": "I want to improve my English.", "exampleTranslation": "나는 영어 실력을 향상시키고 싶어요.", "tracks": ["daily", "exam"]},
-    {"key": "en-3-opinion", "word": "opinion", "meaning": "의견", "example": "What is your opinion?", "exampleTranslation": "당신의 의견은 무엇인가요?", "tracks": ["daily"]},
-    {"key": "en-3-require", "word": "require", "meaning": "요구하다", "example": "This job requires patience.", "exampleTranslation": "이 일은 인내심을 요구해요.", "tracks": ["daily", "business", "exam"]},
-    {"key": "en-3-polite", "word": "polite", "meaning": "예의 바른", "example": "He is always polite to guests.", "exampleTranslation": "그는 손님에게 늘 예의 발라요.", "tracks": ["daily"]},
-    {"key": "en-3-schedule", "word": "schedule", "meaning": "일정", "example": "Let me check my schedule.", "exampleTranslation": "제 일정을 확인해 볼게요.", "tracks": ["daily", "travel", "business", "exam"]},
-    {"key": "en-3-exhausted", "word": "exhausted", "meaning": "기진맥진한", "example": "I was exhausted after the trip.", "exampleTranslation": "나는 여행 후에 기진맥진했어요.", "tracks": ["daily", "travel"]},
-    {"key": "en-3-compare", "word": "compare", "meaning": "비교하다", "example": "Compare the two prices.", "exampleTranslation": "두 가격을 비교해 보세요.", "tracks": ["daily", "business", "exam"]},
-    {"key": "en-3-environment", "word": "environment", "meaning": "환경", "example": "We must protect the environment.", "exampleTranslation": "우리는 환경을 보호해야 해요.", "tracks": ["daily"]},
-    {"key": "en-3-agree", "word": "agree", "meaning": "동의하다", "example": "I agree with you.", "exampleTranslation": "나는 당신에게 동의해요.", "tracks": ["daily"]},
-    {"key": "en-3-advice", "word": "advice", "meaning": "조언", "example": "Thank you for your advice.", "exampleTranslation": "조언해 주셔서 감사해요.", "tracks": ["daily", "travel"]},
-    {"key": "en-3-affect", "word": "affect", "meaning": "영향을 주다", "example": "Stress can affect your sleep.", "exampleTranslation": "스트레스는 수면에 영향을 줄 수 있어요.", "tracks": ["daily"]},
-    {"key": "en-3-available", "word": "available", "meaning": "이용 가능한", "example": "Is this seat available?", "exampleTranslation": "이 자리 이용 가능한가요?", "tracks": ["daily", "travel", "exam"]},
-    {"key": "en-3-consider", "word": "consider", "meaning": "고려하다", "example": "Please consider my offer.", "exampleTranslation": "제 제안을 고려해 주세요.", "tracks": ["daily", "business"]},
-    {"key": "en-3-depend", "word": "depend", "meaning": "의존하다", "example": "It depends on the weather.", "exampleTranslation": "그건 날씨에 달려 있어요.", "tracks": ["daily"]},
-    {"key": "en-3-increase", "word": "increase", "meaning": "증가하다", "example": "Prices increase every year.", "exampleTranslation": "물가는 해마다 증가해요.", "tracks": ["daily", "business", "exam"]},
-    {"key": "en-3-reduce", "word": "reduce", "meaning": "줄이다", "example": "We want to reduce costs.", "exampleTranslation": "우리는 비용을 줄이고 싶어요.", "tracks": ["daily", "business", "exam"]},
-    {"key": "en-3-manage", "word": "manage", "meaning": "관리하다", "example": "She manages a small team.", "exampleTranslation": "그녀는 작은 팀을 관리해요.", "tracks": ["daily", "business"]},
-    {"key": "en-3-avoid", "word": "avoid", "meaning": "피하다", "example": "Avoid the main road at noon.", "exampleTranslation": "정오에는 큰길을 피하세요.", "tracks": ["daily", "travel"]},
-    {"key": "en-3-complain", "word": "complain", "meaning": "불평하다", "example": "Customers complain about the noise.", "exampleTranslation": "고객들이 소음에 대해 불평해요.", "tracks": ["daily", "business"]},
-    {"key": "en-3-responsible", "word": "responsible", "meaning": "책임이 있는", "example": "He is responsible for the project.", "exampleTranslation": "그는 그 프로젝트를 책임지고 있어요.", "tracks": ["daily", "business", "exam"]},
-    {"key": "en-3-apply", "word": "apply", "meaning": "지원하다", "example": "I want to apply for that job.", "exampleTranslation": "나는 그 일자리에 지원하고 싶어요.", "tracks": ["daily", "business", "exam"]},
-    {"key": "en-3-deadline", "word": "deadline", "meaning": "마감일", "example": "The deadline is Friday.", "exampleTranslation": "마감일은 금요일이에요.", "tracks": ["daily", "business", "exam"]},
-    {"key": "en-3-proposal", "word": "proposal", "meaning": "제안", "example": "They accepted our proposal.", "exampleTranslation": "그들은 우리 제안을 받아들였어요.", "tracks": ["daily", "business", "exam"]},
-    {"key": "en-3-colleague", "word": "colleague", "meaning": "동료", "example": "My colleague helped me.", "exampleTranslation": "내 동료가 나를 도와줬어요.", "tracks": ["daily", "business"]}
+    {
+      "key": "en-3-experience",
+      "word": "experience",
+      "meaning": "경험",
+      "example": "She has a lot of experience.",
+      "exampleTranslation": "그녀는 경험이 많아요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-recommend",
+      "word": "recommend",
+      "meaning": "추천하다",
+      "example": "Can you recommend a good restaurant?",
+      "exampleTranslation": "좋은 식당을 추천해 주실 수 있나요?",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-convenient",
+      "word": "convenient",
+      "meaning": "편리한",
+      "example": "The station is very convenient.",
+      "exampleTranslation": "그 역은 매우 편리해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-explain",
+      "word": "explain",
+      "meaning": "설명하다",
+      "example": "Please explain it again.",
+      "exampleTranslation": "다시 한번 설명해 주세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-prepare",
+      "word": "prepare",
+      "meaning": "준비하다",
+      "example": "I need to prepare for the meeting.",
+      "exampleTranslation": "나는 회의를 준비해야 해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-achieve",
+      "word": "achieve",
+      "meaning": "달성하다",
+      "example": "He worked hard to achieve his goal.",
+      "exampleTranslation": "그는 목표를 달성하려고 열심히 일했어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-improve",
+      "word": "improve",
+      "meaning": "향상시키다",
+      "example": "I want to improve my English.",
+      "exampleTranslation": "나는 영어 실력을 향상시키고 싶어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-opinion",
+      "word": "opinion",
+      "meaning": "의견",
+      "example": "What is your opinion?",
+      "exampleTranslation": "당신의 의견은 무엇인가요?",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-require",
+      "word": "require",
+      "meaning": "요구하다",
+      "example": "This job requires patience.",
+      "exampleTranslation": "이 일은 인내심을 요구해요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-polite",
+      "word": "polite",
+      "meaning": "예의 바른",
+      "example": "He is always polite to guests.",
+      "exampleTranslation": "그는 손님에게 늘 예의 발라요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-schedule",
+      "word": "schedule",
+      "meaning": "일정",
+      "example": "Let me check my schedule.",
+      "exampleTranslation": "제 일정을 확인해 볼게요.",
+      "tracks": [
+        "daily",
+        "travel",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-exhausted",
+      "word": "exhausted",
+      "meaning": "기진맥진한",
+      "example": "I was exhausted after the trip.",
+      "exampleTranslation": "나는 여행 후에 기진맥진했어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-compare",
+      "word": "compare",
+      "meaning": "비교하다",
+      "example": "Compare the two prices.",
+      "exampleTranslation": "두 가격을 비교해 보세요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-environment",
+      "word": "environment",
+      "meaning": "환경",
+      "example": "We must protect the environment.",
+      "exampleTranslation": "우리는 환경을 보호해야 해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-agree",
+      "word": "agree",
+      "meaning": "동의하다",
+      "example": "I agree with you.",
+      "exampleTranslation": "나는 당신에게 동의해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-advice",
+      "word": "advice",
+      "meaning": "조언",
+      "example": "Thank you for your advice.",
+      "exampleTranslation": "조언해 주셔서 감사해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-affect",
+      "word": "affect",
+      "meaning": "영향을 주다",
+      "example": "Stress can affect your sleep.",
+      "exampleTranslation": "스트레스는 수면에 영향을 줄 수 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-available",
+      "word": "available",
+      "meaning": "이용 가능한",
+      "example": "Is this seat available?",
+      "exampleTranslation": "이 자리 이용 가능한가요?",
+      "tracks": [
+        "daily",
+        "travel",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-consider",
+      "word": "consider",
+      "meaning": "고려하다",
+      "example": "Please consider my offer.",
+      "exampleTranslation": "제 제안을 고려해 주세요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-depend",
+      "word": "depend",
+      "meaning": "의존하다",
+      "example": "It depends on the weather.",
+      "exampleTranslation": "그건 날씨에 달려 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-increase",
+      "word": "increase",
+      "meaning": "증가하다",
+      "example": "Prices increase every year.",
+      "exampleTranslation": "물가는 해마다 증가해요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-reduce",
+      "word": "reduce",
+      "meaning": "줄이다",
+      "example": "We want to reduce costs.",
+      "exampleTranslation": "우리는 비용을 줄이고 싶어요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-manage",
+      "word": "manage",
+      "meaning": "관리하다",
+      "example": "She manages a small team.",
+      "exampleTranslation": "그녀는 작은 팀을 관리해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-avoid",
+      "word": "avoid",
+      "meaning": "피하다",
+      "example": "Avoid the main road at noon.",
+      "exampleTranslation": "정오에는 큰길을 피하세요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-complain",
+      "word": "complain",
+      "meaning": "불평하다",
+      "example": "Customers complain about the noise.",
+      "exampleTranslation": "고객들이 소음에 대해 불평해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-responsible",
+      "word": "responsible",
+      "meaning": "책임이 있는",
+      "example": "He is responsible for the project.",
+      "exampleTranslation": "그는 그 프로젝트를 책임지고 있어요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-apply",
+      "word": "apply",
+      "meaning": "지원하다",
+      "example": "I want to apply for that job.",
+      "exampleTranslation": "나는 그 일자리에 지원하고 싶어요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-deadline",
+      "word": "deadline",
+      "meaning": "마감일",
+      "example": "The deadline is Friday.",
+      "exampleTranslation": "마감일은 금요일이에요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-proposal",
+      "word": "proposal",
+      "meaning": "제안",
+      "example": "They accepted our proposal.",
+      "exampleTranslation": "그들은 우리 제안을 받아들였어요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-colleague",
+      "word": "colleague",
+      "meaning": "동료",
+      "example": "My colleague helped me.",
+      "exampleTranslation": "내 동료가 나를 도와줬어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-accommodation",
+      "word": "accommodation",
+      "meaning": "숙소",
+      "example": "We booked our accommodation online.",
+      "exampleTranslation": "우리는 숙소를 온라인으로 예약했어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-itinerary",
+      "word": "itinerary",
+      "meaning": "여행 일정",
+      "example": "The itinerary includes three cities.",
+      "exampleTranslation": "여행 일정에는 도시 세 곳이 들어 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-destination",
+      "word": "destination",
+      "meaning": "목적지",
+      "example": "Our final destination is Busan.",
+      "exampleTranslation": "우리의 최종 목적지는 부산이에요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-delay",
+      "word": "delay",
+      "meaning": "지연",
+      "example": "There was a long delay at the airport.",
+      "exampleTranslation": "공항에서 오랜 지연이 있었어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-customs",
+      "word": "customs",
+      "meaning": "세관",
+      "example": "We passed through customs quickly.",
+      "exampleTranslation": "우리는 세관을 빠르게 통과했어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-security",
+      "word": "security",
+      "meaning": "보안",
+      "example": "Airport security checks every bag.",
+      "exampleTranslation": "공항 보안 검색에서는 모든 가방을 확인해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-departure",
+      "word": "departure",
+      "meaning": "출발",
+      "example": "The departure time is six o'clock.",
+      "exampleTranslation": "출발 시간은 여섯 시예요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-sightseeing",
+      "word": "sightseeing",
+      "meaning": "관광",
+      "example": "We went sightseeing all afternoon.",
+      "exampleTranslation": "우리는 오후 내내 관광을 했어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-refund",
+      "word": "refund",
+      "meaning": "환불",
+      "example": "I asked for a refund.",
+      "exampleTranslation": "나는 환불을 요청했어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-insurance",
+      "word": "insurance",
+      "meaning": "보험",
+      "example": "Travel insurance is a good idea.",
+      "exampleTranslation": "여행자 보험을 드는 것은 좋은 생각이에요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-attraction",
+      "word": "attraction",
+      "meaning": "명소",
+      "example": "The castle is a popular attraction.",
+      "exampleTranslation": "그 성은 인기 있는 명소예요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-ancient",
+      "word": "ancient",
+      "meaning": "고대의",
+      "example": "We visited an ancient temple.",
+      "exampleTranslation": "우리는 고대 사원을 방문했어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-local",
+      "word": "local",
+      "meaning": "현지의",
+      "example": "I tried the local food.",
+      "exampleTranslation": "나는 현지 음식을 먹어 봤어요.",
+      "tracks": [
+        "daily",
+        "travel",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-view",
+      "word": "view",
+      "meaning": "전망",
+      "example": "The hotel has a great view.",
+      "exampleTranslation": "그 호텔은 전망이 아주 좋아요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-abroad",
+      "word": "abroad",
+      "meaning": "해외로",
+      "example": "She wants to study abroad.",
+      "exampleTranslation": "그녀는 해외로 공부하러 가고 싶어 해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-transportation",
+      "word": "transportation",
+      "meaning": "교통수단",
+      "example": "Public transportation is cheap here.",
+      "exampleTranslation": "이곳은 대중교통이 저렴해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-temperature",
+      "word": "temperature",
+      "meaning": "기온",
+      "example": "The temperature dropped at night.",
+      "exampleTranslation": "밤에 기온이 떨어졌어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-agenda",
+      "word": "agenda",
+      "meaning": "안건",
+      "example": "Let's review the agenda first.",
+      "exampleTranslation": "먼저 안건부터 검토해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-client",
+      "word": "client",
+      "meaning": "의뢰인",
+      "example": "The client called this morning.",
+      "exampleTranslation": "의뢰인이 오늘 아침에 전화했어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-deal",
+      "word": "deal",
+      "meaning": "거래",
+      "example": "We made a good deal.",
+      "exampleTranslation": "우리는 좋은 거래를 했어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-profit",
+      "word": "profit",
+      "meaning": "이익",
+      "example": "The company made a large profit.",
+      "exampleTranslation": "그 회사는 큰 이익을 냈어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-income",
+      "word": "income",
+      "meaning": "수입",
+      "example": "Her monthly income is stable.",
+      "exampleTranslation": "그녀의 월 수입은 안정적이에요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-expense",
+      "word": "expense",
+      "meaning": "비용",
+      "example": "Travel expenses are high this year.",
+      "exampleTranslation": "올해는 출장 비용이 많이 들어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-invest",
+      "word": "invest",
+      "meaning": "투자하다",
+      "example": "He decided to invest in a new shop.",
+      "exampleTranslation": "그는 새 가게에 투자하기로 했어요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-approve",
+      "word": "approve",
+      "meaning": "승인하다",
+      "example": "The manager approved my request.",
+      "exampleTranslation": "관리자가 내 요청을 승인했어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-confirm",
+      "word": "confirm",
+      "meaning": "확인해 주다",
+      "example": "Please confirm your reservation.",
+      "exampleTranslation": "예약을 확인해 주세요.",
+      "tracks": [
+        "daily",
+        "business",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-attach",
+      "word": "attach",
+      "meaning": "첨부하다",
+      "example": "I attached the file to the email.",
+      "exampleTranslation": "나는 이메일에 파일을 첨부했어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-submit",
+      "word": "submit",
+      "meaning": "제출하다",
+      "example": "You must submit the form today.",
+      "exampleTranslation": "오늘 양식을 제출해야 해요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-request",
+      "word": "request",
+      "meaning": "요청하다",
+      "example": "I request a quiet room.",
+      "exampleTranslation": "저는 조용한 방을 요청해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-reply",
+      "word": "reply",
+      "meaning": "답장하다",
+      "example": "Please reply by Friday.",
+      "exampleTranslation": "금요일까지 답장해 주세요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-complete",
+      "word": "complete",
+      "meaning": "완료하다",
+      "example": "I completed the work on time.",
+      "exampleTranslation": "나는 일을 제시간에 완료했어요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-progress",
+      "word": "progress",
+      "meaning": "진행 상황",
+      "example": "We made good progress this week.",
+      "exampleTranslation": "이번 주에 진행이 잘 되었어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-goal",
+      "word": "goal",
+      "meaning": "목표",
+      "example": "My goal is to learn English.",
+      "exampleTranslation": "내 목표는 영어를 배우는 거예요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-department",
+      "word": "department",
+      "meaning": "부서",
+      "example": "She works in the sales department.",
+      "exampleTranslation": "그녀는 영업 부서에서 일해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-branch",
+      "word": "branch",
+      "meaning": "지점",
+      "example": "The bank has a branch downtown.",
+      "exampleTranslation": "그 은행은 시내에 지점이 있어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-supply",
+      "word": "supply",
+      "meaning": "공급하다",
+      "example": "The farm supplies fresh eggs.",
+      "exampleTranslation": "그 농장은 신선한 달걀을 공급해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-demand",
+      "word": "demand",
+      "meaning": "수요",
+      "example": "The demand for tickets is high.",
+      "exampleTranslation": "표에 대한 수요가 높아요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-quality",
+      "word": "quality",
+      "meaning": "품질",
+      "example": "The quality of this bag is excellent.",
+      "exampleTranslation": "이 가방의 품질은 훌륭해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-product",
+      "word": "product",
+      "meaning": "제품",
+      "example": "The new product sells well.",
+      "exampleTranslation": "새 제품은 잘 팔려요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-competitor",
+      "word": "competitor",
+      "meaning": "경쟁자",
+      "example": "Our competitor lowered its price.",
+      "exampleTranslation": "우리 경쟁자가 가격을 내렸어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-advertise",
+      "word": "advertise",
+      "meaning": "광고하다",
+      "example": "They advertise on the radio.",
+      "exampleTranslation": "그들은 라디오에 광고해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-trend",
+      "word": "trend",
+      "meaning": "동향",
+      "example": "Prices follow a clear trend.",
+      "exampleTranslation": "가격은 뚜렷한 동향을 따라요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-analyze",
+      "word": "analyze",
+      "meaning": "분석하다",
+      "example": "We analyze the data every month.",
+      "exampleTranslation": "우리는 매달 자료를 분석해요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-summarize",
+      "word": "summarize",
+      "meaning": "요약하다",
+      "example": "Can you summarize the story?",
+      "exampleTranslation": "그 이야기를 요약해 줄 수 있나요?",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-describe",
+      "word": "describe",
+      "meaning": "묘사하다",
+      "example": "Please describe the man you saw.",
+      "exampleTranslation": "당신이 본 남자를 묘사해 주세요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-predict",
+      "word": "predict",
+      "meaning": "예측하다",
+      "example": "No one can predict the weather exactly.",
+      "exampleTranslation": "아무도 날씨를 정확히 예측할 수 없어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-conclude",
+      "word": "conclude",
+      "meaning": "결론짓다",
+      "example": "The study concluded that sleep matters.",
+      "exampleTranslation": "그 연구는 잠이 중요하다고 결론지었어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-ignore",
+      "word": "ignore",
+      "meaning": "무시하다",
+      "example": "Do not ignore the warning.",
+      "exampleTranslation": "경고를 무시하지 마세요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-involve",
+      "word": "involve",
+      "meaning": "포함하다",
+      "example": "The job involves a lot of travel.",
+      "exampleTranslation": "그 일에는 출장이 많이 포함돼요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-reveal",
+      "word": "reveal",
+      "meaning": "드러내다",
+      "example": "The test revealed a small problem.",
+      "exampleTranslation": "그 검사에서 작은 문제가 드러났어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-attitude",
+      "word": "attitude",
+      "meaning": "태도",
+      "example": "His attitude is very positive.",
+      "exampleTranslation": "그의 태도는 매우 긍정적이에요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-opportunity",
+      "word": "opportunity",
+      "meaning": "기회",
+      "example": "This is a great opportunity.",
+      "exampleTranslation": "이것은 좋은 기회예요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-ability",
+      "word": "ability",
+      "meaning": "능력",
+      "example": "She has the ability to lead.",
+      "exampleTranslation": "그녀는 이끄는 능력이 있어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-effort",
+      "word": "effort",
+      "meaning": "노력",
+      "example": "Thank you for your effort.",
+      "exampleTranslation": "당신의 노력에 감사해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-knowledge",
+      "word": "knowledge",
+      "meaning": "지식",
+      "example": "He has deep knowledge of history.",
+      "exampleTranslation": "그는 역사에 대한 깊은 지식이 있어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-research",
+      "word": "research",
+      "meaning": "연구",
+      "example": "The research took two years.",
+      "exampleTranslation": "그 연구는 이 년이 걸렸어요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-society",
+      "word": "society",
+      "meaning": "사회",
+      "example": "Society is changing fast.",
+      "exampleTranslation": "사회는 빠르게 변하고 있어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-population",
+      "word": "population",
+      "meaning": "인구",
+      "example": "The population of the city is growing.",
+      "exampleTranslation": "그 도시의 인구가 늘고 있어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-tradition",
+      "word": "tradition",
+      "meaning": "전통",
+      "example": "It is a family tradition.",
+      "exampleTranslation": "그것은 우리 가족의 전통이에요.",
+      "tracks": [
+        "daily",
+        "travel",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-health",
+      "word": "health",
+      "meaning": "건강",
+      "example": "Good health is important.",
+      "exampleTranslation": "건강은 중요해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-education",
+      "word": "education",
+      "meaning": "교육",
+      "example": "Education is free in this country.",
+      "exampleTranslation": "이 나라에서는 교육이 무료예요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-technology",
+      "word": "technology",
+      "meaning": "기술",
+      "example": "New technology saves time.",
+      "exampleTranslation": "새로운 기술은 시간을 아껴 줘요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-benefit",
+      "word": "benefit",
+      "meaning": "이점",
+      "example": "Exercise has many benefits.",
+      "exampleTranslation": "운동에는 이점이 많아요.",
+      "tracks": [
+        "daily",
+        "business",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-damage",
+      "word": "damage",
+      "meaning": "피해",
+      "example": "The storm caused serious damage.",
+      "exampleTranslation": "폭풍은 심각한 피해를 입혔어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-protect",
+      "word": "protect",
+      "meaning": "보호하다",
+      "example": "We must protect the environment.",
+      "exampleTranslation": "우리는 환경을 보호해야 해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-cause",
+      "word": "cause",
+      "meaning": "야기하다",
+      "example": "Smoking can cause many diseases.",
+      "exampleTranslation": "흡연은 여러 질병을 일으킬 수 있어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-express",
+      "word": "express",
+      "meaning": "표현하다",
+      "example": "It is hard to express my feelings.",
+      "exampleTranslation": "내 감정을 표현하기는 어려워요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-exist",
+      "word": "exist",
+      "meaning": "존재하다",
+      "example": "Some animals no longer exist.",
+      "exampleTranslation": "어떤 동물들은 더 이상 존재하지 않아요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-relative",
+      "word": "relative",
+      "meaning": "친척",
+      "example": "My relative lives in Busan.",
+      "exampleTranslation": "내 친척은 부산에 살아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-memorize",
+      "word": "memorize",
+      "meaning": "외우다",
+      "example": "I memorize ten words a day.",
+      "exampleTranslation": "나는 하루에 단어 열 개를 외워요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    }
   ]
 }
