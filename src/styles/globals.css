@@ -911,10 +911,72 @@ input.input[aria-invalid="true"] {
   word-break: break-word;
 }
 
+/* 퀴즈 유형별 문제 (단어 고르기·예문 빈칸) */
+.quiz-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.quiz-prompt-label {
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
+.quiz-meaning {
+  font-size: 28px;
+  font-weight: var(--font-weight-bold);
+  padding-bottom: var(--space-3);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.quiz-sentence {
+  font-size: 21px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* 빈칸: 색이 아니라 밑줄 칸 모양으로 표시 (화면 낭독기는 "빈칸"으로 읽는다) */
+.quiz-blank {
+  display: inline-block;
+  min-width: 4.5em;
+  height: 1.1em;
+  margin: 0 var(--space-1);
+  border-bottom: 3px solid var(--color-text);
+  vertical-align: baseline;
+}
+
+.quiz-sentence-ko {
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
 .choice-list {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+}
+
+/* 한 손 조작(학습·복습 퀴즈): 보기는 화면 폭 전체, 높이 60px 이상 */
+.choice-list-lg .choice {
+  min-height: 60px;
+}
+
+/* 영어 단어 보기는 조금 더 크게 */
+.choice-en {
+  font-size: 20px;
+}
+
+/* 고른 보기(정오를 아직 모를 때): 색 외에 "선택" 글자 표시 */
+.choice-picked {
+  flex: none;
+  padding: 2px var(--space-2);
+  border: 2px solid currentColor;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
 }
 
 .choice {

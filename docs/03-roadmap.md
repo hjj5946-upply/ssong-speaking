@@ -93,6 +93,13 @@ M0 관문(Gate): 테스트 결과로 아래 중 하나를 결정한다.
 - [x] 목업 응답 기반 화면 E2E(홈 라이트·다크, 복습 탭·세션·0개, 새 단어 세션)
 - [ ] DB 연동 E2E·실기기 확인(적용 후 `docs/m2-manual-checklist.md`)
 
+### M2-B. 퀴즈 유형 추가 (뜻 → 단어, 예문 빈칸)
+- [x] 마이그레이션 SQL 작성 (`20261208000000_ssong_quiz_types.sql`: 유형 선택 `ssong_pick_quiz_type`(비율 상수 한 곳), 예문 빈칸 `ssong_blank_example`, 문제 만들기 `ssong_build_question`·`ssong_build_typed_quiz`, 세션 응답·새 단어 시작·복습 시작·제출 교체, `quiz_type` 허용 값 확장) — PGlite DB 테스트(`supabase/tests/quizTypes.db.test.ts`, 22개)
+- [x] 화면: 유형별 문제(뜻 고르기 / 단어 고르기 / 예문 빈칸), 보기 높이 60px, 고른 보기 "선택" 표시, 이전 형식(type 없음) 응답 호환
+- [x] 목업 응답 기반 화면 확인(390px, 라이트·다크, 새 단어·복습·이전 형식)
+- [ ] 화면 배포 → 마이그레이션 적용(승인 후) → 읽기 확인
+- [ ] 실기기 확인(한 손 조작, 빈칸 표시)
+
 ## M3. 게임화
 - XP, 연속 출석, 주간 친구 랭킹 (서버 계산, 주간 초기화)
 - 마스코트 재논의

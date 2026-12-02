@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Level } from "@/lib/onboarding/options";
+import { splitBlank } from "./display";
 import {
   buildAnswerPayload,
   knownAnswerIndex,
@@ -27,13 +28,17 @@ const rawWord = (w: StudyWord) => ({
   level: w.level,
 });
 
-const question = (n: number, choices = [`뜻${n}`, "다른1", "다른2", "다른3"]): QuizQuestion => ({
+type MeaningQuestion = Extract<QuizQuestion, { type: "meaning_choice" }>;
+
+const question = (n: number, choices = [`뜻${n}`, "다른1", "다른2", "다른3"]): MeaningQuestion => ({
   wordId: `w${n}`,
+  type: "meaning_choice",
   word: `word${n}`,
   choices,
 });
 
-const rawQuestion = (q: QuizQuestion) => ({ word_id: q.wordId, word: q.word, choices: q.choices });
+// 퀴즈 유형 추가 이전 서버 형식(type 없음)
+const rawQuestion = (q: MeaningQuestion) => ({ word_id: q.wordId, word: q.word, choices: q.choices });
 
 const base = { session_id: "s1", resumed: false, filled_from_daily: false, lang: "en", level: 2, purpose: "daily" };
 
@@ -225,5 +230,69 @@ describe("제출 응답 해석", () => {
       parseSubmitResult({ status: "ok", kind: "new", total: 1, correct: 0, results: [{ ...result, due_at: "x" }] }),
     ).toBeNull();
     expect(parseSubmitResult(null)).toBeNull();
+  });
+});
+
+describe("퀴즈 유형 (M2-B)", () => {
+  const review = (questions: unknown[]) =>
+    parseStartSession({ ...base, status: "ok", kind: "review", words: [], questions });
+  const words = ["apple", "banana", "cherry", "grape"];
+
+  it("유형별 문제를 읽는다 (정답 번호·단어는 읽지 않는다)", () => {
+    const parsed = review([
+      { word_id: "w1", type: "meaning_choice", word: "apple", choices: ["사과", "a", "b", "c"] },
+      { word_id: "w2", type: "word_choice", meaning: "사과", choices: words, answer: 0, word: "apple" },
+      {
+        word_id: "w3",
+        type: "sentence_blank",
+        sentence: "I eat an ____.",
+        sentence_ko: "나는 사과를 먹어요.",
+        choices: words,
+      },
+    ]);
+    expect(parsed?.status === "ok" && parsed.session.questions).toEqual([
+      { wordId: "w1", type: "meaning_choice", word: "apple", choices: ["사과", "a", "b", "c"] },
+      { wordId: "w2", type: "word_choice", meaning: "사과", choices: words },
+      {
+        wordId: "w3",
+        type: "sentence_blank",
+        sentence: "I eat an ____.",
+        sentenceTranslation: "나는 사과를 먹어요.",
+        choices: words,
+      },
+    ]);
+  });
+
+  it("type 이 없으면(이전 서버·이전 세션) 뜻 고르기", () => {
+    const parsed = review([{ word_id: "w1", word: "apple", choices: ["사과", "배"] }]);
+    expect(parsed?.status === "ok" && parsed.session.questions[0]?.type).toBe("meaning_choice");
+  });
+
+  it("모르는 유형·유형별 필수 필드가 없으면 null", () => {
+    expect(review([{ word_id: "w1", type: "spelling", word: "apple", choices: words }])).toBeNull();
+    expect(review([{ word_id: "w1", type: "word_choice", word: "apple", choices: words }])).toBeNull();
+    expect(review([{ word_id: "w1", type: "meaning_choice", meaning: "사과", choices: words }])).toBeNull();
+    expect(
+      review([{ word_id: "w1", type: "sentence_blank", sentence: "I eat an apple.", sentence_ko: "x", choices: words }]),
+    ).toBeNull();
+    expect(review([{ word_id: "w1", type: "sentence_blank", sentence: "I eat an ____.", choices: words }])).toBeNull();
+  });
+
+  it("새 단어 세트의 즉시 정오: 단어 고르기·빈칸은 카드의 단어와 같은 보기", () => {
+    const w = { ...word(1), word: "apple" };
+    expect(knownAnswerIndex({ wordId: "w1", type: "word_choice", meaning: "뜻1", choices: ["pear", "apple"] }, [w])).toBe(1);
+    expect(
+      knownAnswerIndex(
+        { wordId: "w1", type: "sentence_blank", sentence: "an ____", sentenceTranslation: "x", choices: ["apple", "pear"] },
+        [w],
+      ),
+    ).toBe(0);
+    expect(knownAnswerIndex({ wordId: "w1", type: "word_choice", meaning: "뜻1", choices: ["pear", "plum"] }, [w])).toBeNull();
+  });
+
+  it("빈칸 예문 나누기", () => {
+    expect(splitBlank("I eat an ____.")).toEqual(["I eat an ", null, "."]);
+    expect(splitBlank("____ pie is good.")).toEqual([null, " pie is good."]);
+    expect(splitBlank("Get ____ and ____!")).toEqual(["Get ", null, " and ", null, "!"]);
   });
 });

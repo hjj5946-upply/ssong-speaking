@@ -23,8 +23,25 @@ export type StudyWord = {
   level: Level;
 };
 
-/** 서버가 만든 뜻 고르기 문제. 정답 번호는 없다 */
-export type QuizQuestion = { wordId: string; word: string; choices: string[] };
+/** 퀴즈 유형 (서버가 단어마다 고른다: ssong_pick_quiz_type) */
+export const QUIZ_TYPES = ["meaning_choice", "word_choice", "sentence_blank"] as const;
+export type QuizType = (typeof QUIZ_TYPES)[number];
+
+/** 예문 빈칸 자리 표시 (서버 ssong_blank_example 과 같은 문자열) */
+export const BLANK_MARK = "____";
+
+type QuestionBase = { wordId: string; choices: string[] };
+
+/**
+ * 서버가 만든 4지선다 문제. 정답 번호는 없다.
+ * - meaning_choice: 영어 단어를 보고 뜻(한국어) 고르기
+ * - word_choice: 뜻을 보고 영어 단어 고르기
+ * - sentence_blank: 빈칸 예문(+번역)을 보고 영어 단어 고르기
+ */
+export type QuizQuestion =
+  | (QuestionBase & { type: "meaning_choice"; word: string })
+  | (QuestionBase & { type: "word_choice"; meaning: string })
+  | (QuestionBase & { type: "sentence_blank"; sentence: string; sentenceTranslation: string });
 
 export type StartedSession = {
   sessionId: string;
@@ -66,12 +83,26 @@ function parseWord(raw: unknown): StudyWord | null {
   return { id, word, meaning, example, exampleTranslation: exampleKo, level };
 }
 
+// type 이 없으면(퀴즈 유형 추가 이전 서버·이전 세션) 뜻 고르기로 읽는다. 모르는 type 이면 null
 function parseQuestion(raw: unknown): QuizQuestion | null {
   if (!isRecord(raw)) return null;
-  const { word_id: wordId, word, choices } = raw;
-  if (!nonEmpty(wordId) || !nonEmpty(word) || !Array.isArray(choices) || choices.length === 0) return null;
+  const { word_id: wordId, choices } = raw;
+  const type = raw.type ?? "meaning_choice";
+  if (!nonEmpty(wordId) || !Array.isArray(choices) || choices.length === 0) return null;
   if (!choices.every(nonEmpty) || new Set(choices).size !== choices.length) return null;
-  return { wordId, word, choices: choices as string[] };
+  const base = { wordId, choices: choices as string[] };
+  if (type === "meaning_choice") {
+    return nonEmpty(raw.word) ? { ...base, type, word: raw.word } : null;
+  }
+  if (type === "word_choice") {
+    return nonEmpty(raw.meaning) ? { ...base, type, meaning: raw.meaning } : null;
+  }
+  if (type === "sentence_blank") {
+    const { sentence, sentence_ko: sentenceKo } = raw;
+    if (!nonEmpty(sentence) || !sentence.includes(BLANK_MARK) || !nonEmpty(sentenceKo)) return null;
+    return { ...base, type, sentence, sentenceTranslation: sentenceKo };
+  }
+  return null;
 }
 
 function allParsed<T>(items: (T | null)[]): items is T[] {
@@ -122,13 +153,14 @@ export function parseStartSession(raw: unknown): StartSessionResult | null {
 
 /**
  * 새 단어 세션에서 바로 보여 줄 정오 표시용 정답 번호.
- * 카드에서 이미 뜻을 보여 준 단어라 화면이 즉시 피드백할 수 있다(표시용, 기록은 서버 판정).
+ * 카드에서 이미 단어·뜻을 보여 준 단어라 화면이 즉시 피드백할 수 있다(표시용, 기록은 서버 판정).
+ * 뜻 고르기는 카드의 뜻, 단어 고르기·예문 빈칸은 카드의 단어와 같은 보기.
  * 복습 세션(카드 없음)이거나 찾지 못하면 null → 제출 후 서버 결과로 보여 준다.
  */
 export function knownAnswerIndex(question: QuizQuestion, words: readonly StudyWord[]): number | null {
   const word = words.find((w) => w.id === question.wordId);
   if (!word) return null;
-  const index = question.choices.indexOf(word.meaning);
+  const index = question.choices.indexOf(question.type === "meaning_choice" ? word.meaning : word.word);
   return index >= 0 ? index : null;
 }
 

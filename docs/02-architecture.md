@@ -53,7 +53,7 @@ src/
                          storage(localStorage 저장소 훅), useGuestGate(가드), routes, migrate(로그인 후 이관), useTts
     settings/            api.ts — ssong_user_settings 조회, ssong_save_settings RPC 호출
     app/                 AppShell(가드·설정 컨텍스트·하단 탭), Home(오늘의 학습·복습·현황·잔디·설정), pages(학습 탭·복습 탭·내 정보·설정), sound(효과음·XP 획득음)
-    learn/               StudySession(새 단어·복습 세션 시작과 상태별 화면), SessionRunner(카드 → 퀴즈 → 제출 → 서버 판정 결과·다음 복습 예정, 두 종류 공용), StudySettingTag, api(시작·제출 RPC)
+    learn/               StudySession(새 단어·복습 세션 시작과 상태별 화면), SessionRunner(카드 → 퀴즈(유형별 문제: 뜻 고르기·단어 고르기·예문 빈칸) → 제출 → 서버 판정 결과·다음 복습 예정, 두 종류 공용), StudySettingTag, api(시작·제출 RPC)
     dashboard/           api(ssong_get_dashboard 호출·useDashboard), DashboardCards(연속 출석·XP, 복습 카드, 학습 현황, 12주 잔디)
     ranking/             api(랭킹·친구 코드·친구 추가 RPC), RankingTab(순위표, 코드 복사, 코드 입력)
     speech-lab/          SpeechLab.tsx (음성 실험 화면, 진단에 인앱 여부·AudioContext 상태 포함)
@@ -155,6 +155,18 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
 - 새 단어 세트는 카드에서 뜻을 이미 보여 주므로 화면이 고르는 즉시 정오를 표시한다(표시용, 기록은 서버 판정). 복습 세트는 정답을 모르므로 [다음]까지 선택을 바꿀 수 있고 정오는 결과 화면에서 보여 준다.
 - "학습한 단어 수"(오늘·잔디)는 그날 학습·복습한 **서로 다른 단어 수**다. 누적·레벨별·복습 대기는 현재 설정 언어 기준.
 
+## 퀴즈 유형 (M2-B, 작성됨·미적용: `20261208000000_ssong_quiz_types.sql`)
+```
+시작(새 단어·복습): 단어마다 ssong_pick_quiz_type(종류, 상자, 빈칸 가능 여부, 난수) → ssong_build_question(단어, 유형) → 세션.quiz
+  문제: {word_id, type, choices, answer, sentence(빈칸만)} — answer 는 서버에만
+  응답 questions: meaning_choice {word, choices} / word_choice {meaning, choices} / sentence_blank {sentence, sentence_ko, choices}
+제출: 판정은 그대로(고른 번호 = 저장된 정답 번호). ssong_study_logs.quiz_type 에 실제 유형 저장
+```
+- 비율(상수는 `ssong_pick_quiz_type` 한 곳): 새 단어 40/30/30(뜻/단어/빈칸), 복습 상자 0~1은 70/15/15, 상자 2 이상은 같은 비율. 빈칸을 만들 수 없는 단어는 빈칸을 빼고 남은 비율로 고른다.
+- 빈칸: 예문에 단어가 철자 그대로(대소문자 무시, 단어 단위) 있을 때만 `____`로 가린다. 활용형은 추정하지 않는다(시드 390개 중 372개 가능).
+- 단어 보기의 오답: 같은 언어의 다른 단어 중 레벨이 가까운 순, 정답과 같은 단어(대소문자 무시)·같은 뜻 단어 제외.
+- 이전 세션(문제에 type 없음)은 서버·화면 모두 meaning_choice 로 처리한다. 화면은 type 없는 응답도 읽으므로 화면을 먼저 배포해도 된다.
+
 ## XP·연속 출석·친구 랭킹 흐름 (M3-A, 적용됨 2026-12-02)
 ```
 제출:   rpc ssong_submit_answers → (M2와 같이 판정·기록) + ssong_xp_for(정답 수) → ssong_xp_events(correct, set_bonus)
@@ -242,6 +254,16 @@ interface SpeechProvider {
 | `ssong_session_result`·`ssong_submit_answers`·`ssong_get_dashboard` (교체) | XP 필드 추가(기존 필드 유지) | 기존과 같음 |
 | `ssong_get_friend_code()`, `ssong_add_friend(text)`, `ssong_get_weekly_ranking()` | 친구 코드·친구 추가·주간 랭킹 | authenticated만 |
 - 적용 시 제출된 세션마다 학습 기록의 정답 수로 XP 를 채운다(INSERT 만, 멱등).
+
+### 작성됨·미적용 (M2-B, `supabase/migrations/20261208000000_ssong_quiz_types.sql`)
+| 객체 | 내용 | 접근 |
+|---|---|---|
+| `ssong_study_logs` 제약 교체 | `quiz_type` 허용 값: 'meaning_choice', 'word_choice', 'sentence_blank' | 기존과 같음 |
+| `ssong_pick_quiz_type(kind, box, blank_ok, r)` | 유형 선택(교체 단위, 비율 상수) | 내부 전용 |
+| `ssong_blank_example(example, word)` | 빈칸 예문 또는 null | 내부 전용 |
+| `ssong_build_question(word_id, type)` | 유형별 문제 하나(보기·정답·빈칸 예문) | 내부 전용 |
+| `ssong_build_typed_quiz(user_id, word_ids, kind)` | 세트 문제(유형 선택 + 순서 섞기). 기존 `ssong_build_quiz`는 호출처 없음(삭제 안 함) | 내부 전용 |
+| `ssong_session_payload`·`ssong_start_session`·`ssong_start_review`·`ssong_submit_answers` (교체) | 문제에 type·유형별 필드, 기록에 실제 유형. 판정·XP·SRS 규칙은 그대로 | 기존과 같음 |
 
 ### 이후 (개념 초안 — 진행하며 확정, 모두 `ssong_` 접두어)
 - `ssong_profiles` 확장: 현재 레벨, 환경설정(테마, 효과음)

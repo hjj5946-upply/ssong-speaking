@@ -8,7 +8,7 @@ import { playFeedback, playXpGain, unlockAudio } from "@/features/app/sound";
 import { StepLayout } from "@/features/guest/StepLayout";
 import { useTts } from "@/features/guest/useTts";
 import { DAILY_NEW_WORDS } from "@/lib/learn/config";
-import { filledFromDailyNotice } from "@/lib/learn/display";
+import { filledFromDailyNotice, QUIZ_TITLE, splitBlank } from "@/lib/learn/display";
 import type { EarnedXp } from "@/lib/gamification/gamification";
 import { summarizeSchedule } from "@/lib/learn/schedule";
 import {
@@ -168,6 +168,8 @@ export function SessionRunner({ session, onAgain }: { session: StartedSession; o
     const isLast = phase.index === questions.length - 1;
     // 새 단어(정답을 아는 경우)는 한 번 고르면 고정, 복습은 [다음]을 누르기 전까지 바꿀 수 있다
     const locked = known !== null && picked !== null;
+    // 단어 고르기·예문 빈칸은 보기가 영어 단어 (발음 듣기 버튼은 두지 않는다: 인앱 브라우저에서 안 되는 경우가 있음)
+    const choicesInEnglish = question.type !== "meaning_choice";
 
     const pick = (choice: number) => {
       if (locked) return;
@@ -189,7 +191,7 @@ export function SessionRunner({ session, onAgain }: { session: StartedSession; o
       <StepLayout
         progress={progress(cards + phase.index + (picked === null ? 0 : 1))}
         backHref={!isNew && phase.index === 0 ? text.exit : undefined}
-        title="뜻을 골라 보세요"
+        title={QUIZ_TITLE[question.type]}
         description={`${phase.index + 1} / ${questions.length}`}
         footer={
           picked !== null ? (
@@ -205,10 +207,8 @@ export function SessionRunner({ session, onAgain }: { session: StartedSession; o
             하던 복습 세트를 처음부터 다시 보여 드려요.
           </p>
         ) : null}
-        <p className="quiz-word" lang="en">
-          {question.word}
-        </p>
-        <div className="choice-list" key={question.wordId}>
+        <QuizPrompt question={question} />
+        <div className="choice-list choice-list-lg" key={question.wordId}>
           {question.choices.map((choice, index) => {
             let mark: "correct" | "wrong" | "selected" | null = null;
             if (known !== null && picked !== null) {
@@ -219,12 +219,17 @@ export function SessionRunner({ session, onAgain }: { session: StartedSession; o
               <button
                 key={choice}
                 type="button"
-                className={`choice${mark ? ` choice-${mark}` : ""}`}
+                className={`choice${choicesInEnglish ? " choice-en" : ""}${mark ? ` choice-${mark}` : ""}`}
                 disabled={locked}
                 aria-pressed={picked === index}
                 onClick={() => pick(index)}
               >
-                <span>{choice}</span>
+                <span lang={choicesInEnglish ? "en" : undefined}>{choice}</span>
+                {mark === "selected" ? (
+                  <span className="choice-picked" aria-hidden="true">
+                    선택
+                  </span>
+                ) : null}
                 {mark === "correct" ? (
                   <>
                     <CheckIcon />
@@ -290,6 +295,41 @@ export function SessionRunner({ session, onAgain }: { session: StartedSession; o
       title={text.done}
       onAgain={onAgain}
     />
+  );
+}
+
+// 유형별 문제 내용. 보기 목록·진행·피드백은 SessionRunner 의 공통 구조를 쓴다.
+function QuizPrompt({ question }: { question: QuizQuestion }) {
+  if (question.type === "meaning_choice") {
+    return (
+      <p className="quiz-word" lang="en">
+        {question.word}
+      </p>
+    );
+  }
+  if (question.type === "word_choice") {
+    return (
+      <div className="quiz-prompt">
+        <p className="quiz-prompt-label">이 뜻의 영어 단어는?</p>
+        <p className="quiz-meaning">{question.meaning}</p>
+      </div>
+    );
+  }
+  return (
+    <div className="quiz-prompt card">
+      <p className="quiz-sentence" lang="en">
+        {splitBlank(question.sentence).map((part, index) =>
+          part === null ? (
+            <span key={index} className="quiz-blank">
+              <span className="sr-only">빈칸</span>
+            </span>
+          ) : (
+            <span key={index}>{part}</span>
+          ),
+        )}
+      </p>
+      <p className="quiz-sentence-ko">{question.sentenceTranslation}</p>
+    </div>
   );
 }
 
