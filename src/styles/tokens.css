@@ -56,6 +56,13 @@
 
   /* 확인 팝업 뒤를 덮는 막. 새 hex 없이 본문 글자색을 반투명하게 섞는다(잔디와 같은 방식). */
   --color-scrim: color-mix(in srgb, var(--color-text) 55%, transparent);
+
+  /* 아바타 색 4종. 새 hex 없이 기존 토큰을 쓰거나 섞는다.
+     듀오링고 연두색 계열은 쓰지 않는다(초록 토큰 --color-correct 는 쓰지 않았다). */
+  --color-avatar-lemon: var(--color-brand); /* 노랑 */
+  --color-avatar-violet: var(--color-accent); /* 보라 */
+  --color-avatar-tangerine: var(--color-streak-icon); /* 주황 */
+  --color-avatar-rose: color-mix(in srgb, var(--color-wrong) 60%, var(--color-accent)); /* 분홍 */
 }
 
 :root {

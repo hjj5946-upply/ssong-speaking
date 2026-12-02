@@ -57,8 +57,26 @@ describe("랭킹 해석", () => {
     const r = parseRanking(raw);
     expect(r?.status).toBe("ok");
     if (r?.status !== "ok") return;
-    expect(r.ranking.entries[1]).toEqual({ rank: 2, nickname: "나", xp: 90, streak: 0, isMe: true });
+    expect(r.ranking.entries[1]).toEqual({
+      rank: 2,
+      nickname: "나",
+      xp: 90,
+      streak: 0,
+      isMe: true,
+      avatarKey: "a01", // avatar_key 가 없으면 기본 아바타
+    });
     expect(parseRanking({ status: "not_registered" })).toEqual({ status: "not_registered" });
+  });
+
+  it("avatar_key: 있으면 그 값, 없거나 모르는 값이면 기본 아바타", () => {
+    const withAvatar = parseRanking({
+      ...raw,
+      entries: [
+        { ...raw.entries[0], avatar_key: "a07" },
+        { ...raw.entries[1], avatar_key: "a99" },
+      ],
+    });
+    expect(withAvatar?.status === "ok" && withAvatar.ranking.entries.map((e) => e.avatarKey)).toEqual(["a07", "a01"]);
   });
 
   it("friend_limit: 있으면 값, 없으면 null (M5 적용 전 서버), 이상한 값이면 응답 전체가 null", () => {

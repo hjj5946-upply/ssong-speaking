@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Avatar } from "@/components/Avatar";
 import { InAppBanner } from "@/features/inapp/InAppNotice";
 import { DashboardError, EffortCard, GrassCard, ProgressCard, ReviewCard } from "@/features/dashboard/DashboardCards";
 import { useDashboard } from "@/features/dashboard/api";
@@ -93,9 +94,12 @@ export function Home() {
   return (
     <main className="container">
       <InAppBanner />
-      <header className="stack">
-        <h1>{profile.nickname}님, 반가워요</h1>
-        <p className="muted">오늘도 조금씩 해 볼까요?</p>
+      <header className="home-greeting">
+        <Avatar avatarKey={profile.avatarKey} size="md" />
+        <span className="stack-tight">
+          <h1>{profile.nickname}님, 반가워요</h1>
+          <p className="muted">오늘도 조금씩 해 볼까요?</p>
+        </span>
       </header>
       <DashboardError state={state} />
       {dashboard?.effort ? <EffortCard effort={dashboard.effort} /> : null}

@@ -138,9 +138,19 @@ M0 관문(Gate): 테스트 결과로 아래 중 하나를 결정한다.
 - [x] 콘텐츠 3차: Lv5 여행 단어 18개·문장 10개 추가 (단어 618개, 문장 250개). 시드 `20261214000000_ssong_words_seed_4.sql`, `20261215000000_ssong_sentences_seed_2.sql`
 - [x] 콘텐츠 검증 스크립트 `npm run validate:content` (`src/lib/content/validate.ts`, `npm test` 에도 포함)
 - [ ] 목업 응답 기반 화면 확인(390px, 라이트·다크)
-- [ ] 마이그레이션 적용 → 읽기 확인 (화면 먼저 배포 → 적용 순서, R-22 와 같은 이유)
-- [ ] 화면 배포 확인
+- [x] 화면 배포 확인 (2026-12-02 23:15 KST, 커밋 `#261202_12`, GitHub Actions build·deploy 모두 성공)
+- [x] 마이그레이션 적용 → 읽기 확인 (2026-12-02 23:20 KST, 화면 먼저 배포 후 로컬 `db push` 로 `20261212000000`~`20261215000000` 4개 적용. 읽기 확인: 단어 618·트랙 연결 1076, 문장 250·트랙 연결 444, Lv5 여행 단어 25·문장 14, `ssong_words`·`ssong_word_tracks` 정책 0개·RLS 켜짐·anon/authenticated 권한 없음(실제 역할로 조회 시도 → 42501), `ssong_friend_limit`(30) 내부 전용·`ssong_remove_friend` authenticated 전용, 친구 행 0·XP 12행 610XP 불변, 토이 객체 23개 md5 불변, 이력 16건)
 - [ ] 실기기 확인(삭제 확인 팝업의 터치 영역·Esc·막 누르기, 상한 안내)
+
+### M5-B. 내 정보: 닉네임 변경 + 아바타
+- [x] 마이그레이션 SQL 작성 (`20261216000000_ssong_profile_identity.sql`: `ssong_profiles` 에 `nickname_changed_at`·`avatar_key` 추가, 닉네임 규칙 함수 3개(단일 출처)·아바타 목록 함수 신규, `ssong_change_nickname`(7일 1회)·`ssong_set_avatar` 신규, `ssong_register`·`ssong_weekly_ranking` 교체) — PGlite DB 테스트(`supabase/tests/profile.db.test.ts`, 24개)
+- [x] 아바타 12종 SVG (`src/components/Avatar.tsx`, 색 4 x 모양 3). 색은 디자인 토큰 혼합만, 크기 3단계, 아바타마다 `aria-label` — 렌더 테스트(`Avatar.test.tsx`)
+- [x] 라이트·다크 대비 확인: CSS 값을 읽어 두 테마 x 4색 전부에서 선:바탕·윤곽선:배경 >= 3:1 (`src/styles/tokens.contrast.test.ts`)
+- [x] 화면: 내 정보 상단 아바타+닉네임, 닉네임 변경(규칙 안내·쿨다운 날짜 안내·버튼 비활성), 아바타 12칸 격자(체크 표시·64px 칸), 홈 인사 영역·랭킹 줄(내 줄 포함) 아바타
+- [ ] 목업 응답 기반 화면 확인(390px, 라이트·다크)
+- [x] 마이그레이션 적용 → 읽기 확인 (2026-12-03, **마이그레이션 먼저 → 화면 배포** 순서. 새 화면이 `avatar_key`·`nickname_changed_at` 열을 읽으므로 역순은 안 된다. 로컬 `db push` 로 `20261216000000` 적용. 읽기 확인: 열 2개 추가(`avatar_key` not null default 'a01', `nickname_changed_at` null 허용), CHECK 제약이 `ssong_avatar_keys()` 참조, 기존 프로필 2명 모두 `avatar_key='a01'`·`nickname_changed_at` null, 닉네임 불변, 신규 함수 6개 중 `ssong_change_nickname`·`ssong_set_avatar` 만 authenticated·규칙 함수 4개는 실행 권한 없음, 교체 함수 권한 동일, `authenticated` 의 `ssong_profiles` UPDATE 권한 없음, 함수 40개·authenticated 15개·anon 0개, 친구 0·XP 12행 610XP·단어 618·문장 250 불변, 토이 객체 23개 md5 불변, 이력 17건)
+- [ ] 화면 배포 확인
+- [ ] 실기기 확인(아바타 격자 터치 영역, 닉네임 입력기, 쿨다운 안내)
 
 ## 이후 후보
 1:1 단어 대결, 리그 승강제, 하트, 상점, 듣기·쓰기, 일본어 열기, 도메인·Cloudflare 이전, 네이티브 앱.

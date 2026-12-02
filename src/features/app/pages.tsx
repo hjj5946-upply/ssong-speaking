@@ -18,6 +18,7 @@ import {
   type Level,
   type PurposeId,
 } from "@/lib/onboarding/options";
+import { AvatarCard, NicknameCard, ProfileHead } from "@/features/profile/ProfileCards";
 import { settingsReturnPath, type SaveSettingsResult } from "@/lib/settings/settings";
 import { SpeakingCard } from "@/features/speaking/SpeakingCard";
 import { SettingsSummaryCard, TodayCard } from "./Home";
@@ -58,9 +59,8 @@ export function ReviewTab() {
   );
 }
 
-// 내 정보: 닉네임, 학습 설정, 효과음, 테마, 로그아웃
+// 내 정보: 아바타·닉네임, 닉네임 변경, 아바타 바꾸기, 학습 설정, 효과음, 테마, 로그아웃
 export function MePage() {
-  const { profile } = useApp();
   const { signOut } = useAuth();
   const soundOn = useSoundEnabled();
   const soundUnavailable = useSoundUnavailable();
@@ -68,11 +68,11 @@ export function MePage() {
     <main className="container">
       <header className="stack">
         <h1>내 정보</h1>
-        <p className="me-nickname">
-          <span className="muted">닉네임</span> <strong>{profile.nickname}</strong>
-        </p>
+        <ProfileHead />
       </header>
 
+      <NicknameCard />
+      <AvatarCard />
       <SettingsSummaryCard />
 
       <section className="card" aria-labelledby="prefs-title">

@@ -24,7 +24,7 @@
 | PWA | 수동 구현(manifest + 최소 service worker) | 라이브러리는 정적 export와 충돌 가능성이 있어 보류 |
 | 호스팅 | GitHub Pages → (도메인 구입 후) Cloudflare Pages | |
 
-## 현재 폴더 구조 (M5-A 기준, 2026-12-02)
+## 현재 폴더 구조 (M5-B 기준, 2026-12-02)
 ```
 src/
   app/
@@ -45,7 +45,7 @@ src/
     manifest.ts, icon.png, apple-icon.png
     sitemap.ts, robots.ts  검색 엔진용 sitemap.xml / robots.txt (정적 생성)
     fonts.ts             next/font/local 로 메이플스토리 OTF(src/fonts/) 로드 → --font-maplestory
-  components/            Icons, ThemeToggle, RegisterServiceWorker, BrandSymbol(심볼 로고 이미지), ConfirmDialog(확인 팝업)
+  components/            Icons, ThemeToggle, RegisterServiceWorker, BrandSymbol(심볼 로고 이미지), ConfirmDialog(확인 팝업), Avatar(아바타 12종 SVG + 렌더 테스트)
   features/
     auth/                AuthProvider(세션·프로필 Context), useAuthGate/useRequireAuth(화면 분기),
                          Landing, AuthCallback, Onboarding, components(카카오 버튼, 로딩, 오류)
@@ -56,7 +56,8 @@ src/
     learn/               StudySession(새 단어·복습 세션 시작과 상태별 화면), SessionRunner(카드 → 퀴즈(유형별 문제: 뜻 고르기·단어 고르기·예문 빈칸) → 제출 → 서버 판정 결과·다음 복습 예정, 두 종류 공용), StudySettingTag, api(시작·제출 RPC)
     speaking/            SpeakingCard(학습 탭 카드), SpeakingSession(시작·상태별 화면 → 문장별 듣기·말하기·표시용 추정 점수 → 제출 → 서버 채점 결과·XP·상한 안내, 자기 평가 모드), api(시작·제출 RPC)
     dashboard/           api(ssong_get_dashboard 호출·useDashboard), DashboardCards(연속 출석·XP, 복습 카드, 학습 현황, 12주 잔디)
-    ranking/             api(랭킹·친구 코드·친구 추가·친구 삭제 RPC), RankingTab(순위표 = 친구 목록, 줄마다 [삭제]+확인 팝업, 코드 복사, 코드 입력·상한 안내)
+    ranking/             api(랭킹·친구 코드·친구 추가·친구 삭제 RPC), RankingTab(순위표 = 친구 목록, 줄마다 아바타·[삭제]+확인 팝업, 코드 복사, 코드 입력·상한 안내)
+    profile/             api(닉네임 변경·아바타 저장 RPC), ProfileCards(내 정보 상단 아바타+닉네임, 닉네임 변경 흐름, 아바타 12칸 격자)
     speech-lab/          SpeechLab.tsx (음성 실험 화면, 진단에 인앱 여부·AudioContext 상태 포함)
     inapp/               InAppNotice(카카오톡 인앱일 때만: 랜딩·홈 위 안내 띠, 로그인 버튼 옆 한 줄 안내, useIsKakaoInApp)
     legal/               LegalDoc(약관·방침 공통 틀), constants(서비스명·시행일·문의 창구)
@@ -73,6 +74,7 @@ src/
     dashboard/           dashboard.ts(대시보드 응답 해석, 잔디 4단계·12주 배치) + 테스트
     gamification/        gamification.ts(XP·연속 출석·랭킹·친구 코드·친구 추가·삭제 응답 해석, 안내 문구, 인원 상한 안내, 코드 입력 정리) + 테스트
     content/validate.ts  콘텐츠 집필 규칙 검사(글자 종류·길이·트랙·전역 유일성·레벨별 개수) + 테스트, 실제 파일 검사 테스트
+    profile/profile.ts   아바타 12종 목록·색·모양, 닉네임 변경·아바타 응답 해석, 쿨다운 표시 계산, 안내 문구 + 테스트
     random.ts            난수 주입(Rng), 섞기, 시드 난수(테스트용)
     basePath.ts          하위 경로 환경변수
     inapp.ts             카카오톡 인앱 판정(user agent), 외부 열기 주소(같은 origin·basePath 아래만 허용), 듣기 불가 문구 + 테스트
@@ -80,7 +82,7 @@ src/
     similarity/          문장 일치율(순수 함수, 말하기 실험 화면용) + 단위 테스트
     speaking/            score.ts(채점 미리보기: 정규화·LCS 점수, 서버 ssong_speaking_score 와 같은 규칙), scoreVectors.json(서버·화면 공용 테스트 벡터), session.ts(시작·제출 응답 해석, 제출 데이터, 음성 인식 오류 안내, 상한 문구), sentenceSeed.ts + 테스트
     speech/              SpeechProvider 인터페이스, 브라우저 구현(TTS 3초 무응답 → no-response 실패), 진단, 리포트 텍스트 + 테스트
-  styles/                tokens.css(디자인 토큰, 카카오 버튼 전용 --kakao-*, 팝업 막 --color-scrim), globals.css
+  styles/                tokens.css(디자인 토큰, 카카오 버튼 전용 --kakao-*, 팝업 막 --color-scrim, 아바타 색 --color-avatar-*), globals.css, tokens.contrast.test.ts(아바타 대비 확인)
 content/                 정적 학습 콘텐츠(빌드 때 번들, 서버 요청 없음). tsconfig 별칭 @content/*
   placement/en.json      레벨 테스트 문항 풀 (+ index.ts 등록)
   taste/{lang}/{purpose}/{level}.json  맛보기 세트 (+ index.ts 등록, 누락은 테스트가 잡음)
@@ -181,6 +183,9 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
 랭킹:   rpc ssong_get_weekly_ranking → {week_start, friend_count, entries[{rank, nickname, xp, streak, is_me}]}
 친구:   rpc ssong_get_friend_code(없으면 생성) / rpc ssong_add_friend(code) → ok·invalid_code·self·already_friends·friend_limit·too_many_attempts·…
         rpc ssong_remove_friend(nickname) → ok·not_found (M5-A, 양쪽 행 함께 삭제)
+프로필: rpc ssong_change_nickname(nickname) → ok(+next_change_at)·cooldown(+next_change_at)·invalid_nickname·nickname_taken·same_nickname (M5-B, 7일 1회)
+        rpc ssong_set_avatar(key) → ok·invalid_avatar (M5-B, 허용 목록 a01~a12)
+        읽기는 기존대로 ssong_profiles 본인 행 조회(RLS): nickname, avatar_key, nickname_changed_at
 ```
 - XP 값은 `ssong_xp_for` 하나(정답당 10, 세트 보너스 20). 0XP 행은 만들지 않는다. `(session_id, kind)` 유니크.
 - 연속 출석(`ssong_streak`): 출석일 = 세트 보너스 기록이 있는 한국 날짜. 기준일 = 오늘 출석했으면 오늘, 아니면 어제. 기준일부터 거꾸로 빠짐없이 이어진 날 수.
@@ -302,7 +307,7 @@ interface SpeechProvider {
 | `ssong_start_speaking()`, `ssong_submit_speaking(uuid, jsonb)` | 말하기 시작·제출 | authenticated만 |
 | `ssong_streak`·`ssong_get_dashboard` (교체) | 출석에 말하기 제출 포함, 잔디에 문장 수 포함(인자·응답 모양 동일) | 기존과 같음 |
 
-### 적용 대기 (M5-A, `supabase/migrations/20261212000000_ssong_friends_manage.sql`, `20261213000000_ssong_words_lockdown.sql`, 시드 `20261214000000_ssong_words_seed_4.sql`·`20261215000000_ssong_sentences_seed_2.sql`)
+### 적용됨 (M5-A, 2026-12-02, `supabase/migrations/20261212000000_ssong_friends_manage.sql`, `20261213000000_ssong_words_lockdown.sql`, 시드 `20261214000000_ssong_words_seed_4.sql`·`20261215000000_ssong_sentences_seed_2.sql`)
 | 객체 | 내용 | 접근 |
 |---|---|---|
 | `ssong_friend_limit()` | 친구 인원 상한 30 (교체 단위, 값은 이 함수 한 곳) | 내부 전용 |
@@ -310,6 +315,19 @@ interface SpeechProvider {
 | `ssong_add_friend(text)` (교체) | 코드 확인 → self → already_friends 다음에 인원 상한 검사. 요청자·상대 중 한쪽이라도 30명이면 friend_limit(+limit, whose). 올바른 코드이므로 실패 횟수에는 넣지 않는다 | 기존과 같음 |
 | `ssong_weekly_ranking` (교체) | 응답에 `friend_limit` 추가(집계·정렬은 그대로) | 내부 전용 |
 | `ssong_words`·`ssong_word_tracks` 권한 회수 | 조회 정책(`using (true)`)과 anon/authenticated SELECT 권한을 함께 회수. RLS 는 켜 둔 채 정책 0개 → 단어를 읽는 길은 SECURITY DEFINER 함수뿐 (R-25) | 접근 불가 |
+
+### 적용됨 (M5-B, 2026-12-03, `supabase/migrations/20261216000000_ssong_profile_identity.sql`)
+| 객체 | 내용 | 접근 |
+|---|---|---|
+| `ssong_profiles` 열 2개 추가 | `nickname_changed_at`(timestamptz, null 허용 — null = 아직 안 바꿈 → 첫 변경 즉시 가능), `avatar_key`(text not null default 'a01', CHECK = `ssong_avatar_keys()`) | 기존과 같음(RLS 본인 행 SELECT, 쓰기는 RPC) |
+| `ssong_nickname_normalize`, `ssong_nickname_valid`, `ssong_nickname_cooldown` | 닉네임 규칙(공백 제거 / 2~12자·한글·영문·숫자·밑줄 / 7일)의 **단일 출처**. 가입과 변경이 같은 함수를 쓴다 | 내부 전용 |
+| `ssong_avatar_keys()` | 아바타 허용 목록 a01~a12 (교체 단위). 열 CHECK 제약도 이 함수를 쓴다 | 내부 전용 |
+| `ssong_change_nickname(text)` | 닉네임 변경. 검사 순서 = 로그인 → 가입 → 형식 → same_nickname → cooldown → nickname_taken → 저장. 본인 행 잠금으로 동시 변경 차단. 대소문자만 바꾸는 것은 변경으로 본다 | authenticated만 |
+| `ssong_set_avatar(text)` | 허용 목록 안의 key 만 본인 행에 저장 | authenticated만 |
+| `ssong_register(text)` (교체) | 닉네임 규칙을 새 규칙 함수로 위임(정규식 복제 제거). 결과 코드·동작은 그대로 | 기존과 같음 |
+| `ssong_weekly_ranking` (교체) | entries 각 항목에 `avatar_key` 추가. 집계·정렬·기존 필드·노출 범위는 그대로 | 내부 전용 |
+- 기존 데이터 변경은 `avatar_key` 기본값 채우기뿐이다(마이그레이션에 UPDATE / DELETE 문이 없다).
+- 휴면 함수 `ssong_redeem_invite`(초대제 복귀용)는 손대지 않았다 → 닉네임 정규식 사본이 그 함수에 남아 있다(R-28).
 - 친구 행 DELETE 는 마이그레이션이 아니라 `ssong_remove_friend` 함수 안에서만 일어난다(마이그레이션 자체는 데이터를 넣거나 지우지 않는다).
 - 동시 추가로 상한을 넘지 않게 두 사람의 `ssong_profiles` 행을 `user_id` 순서로 잠근다(잠금 순서가 같아 교착 없음).
 - 시드: 단어 618개(트랙 연결 1076), 문장 250개(트랙 연결 444). 기존 방식(content_key upsert, 트랙은 추가만).

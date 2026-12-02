@@ -28,8 +28,19 @@
 | `--color-wrong` | `#E5484D` | `#FF6B6B` | 오답 (X 아이콘과 함께) |
 | `--color-grass-0` ~ `--color-grass-3` | 기존 토큰 혼합 | 기존 토큰 혼합 | 학습 잔디 4단계(0 / 1~10 / 11~20 / 21+). 0 = `--color-track`, 1 = 브랜드 50% + track, 2 = `--color-brand`, 3 = 브랜드 40% + `--color-streak-icon`(주황). 새 hex 없이 `color-mix`로 만든다 |
 | `--color-scrim` | 기존 토큰 혼합 | 기존 토큰 혼합 | 확인 팝업 뒤를 덮는 막. `--color-text` 55% + 투명. 새 hex 없이 `color-mix`로 만든다 |
+| `--color-avatar-lemon` / `-violet` / `-tangerine` / `-rose` | 기존 토큰 (혼합) | 기존 토큰 (혼합) | 아바타 색 4종. 노랑 = `--color-brand`, 보라 = `--color-accent`, 주황 = `--color-streak-icon`, 분홍 = `--color-wrong` 60% + `--color-accent`. 새 hex 없이 만든다 |
 
 - 학습 잔디는 색만으로 의미를 전달하지 않는다: 칸마다 날짜·학습 수 `aria-label`, 누른 칸의 날짜·학습 수 표시, 범례(숫자 구간)를 함께 둔다. `color-mix`는 iOS Safari 16.2+, Chrome 111+에서 동작한다.
+
+### 프로필 아바타 (M5-B)
+직접 그린 SVG 12종(`src/components/Avatar.tsx`) = 색 4 × 모양 3(동그라미 / 네모 / 물방울). 사진 업로드·외부 이미지는 쓰지 않는다.
+
+- 색은 SVG 안에 hex 를 쓰지 않고 CSS 변수로만 넣는다: 바탕 `--avatar-bg` = 색 55% + `--color-surface`, 윤곽선·눈·입 `--avatar-fg` = 색 20% + `--color-text`. `--color-surface`·`--color-text`가 테마마다 뒤집히므로 라이트는 **밝은 면 + 어두운 선**, 다크는 **어두운 면 + 밝은 선**이 된다.
+- 대비 기준: 두 테마 × 4색 전부에서 **선:바탕 ≥ 3:1**, **윤곽선:카드·화면 배경 ≥ 3:1**. 실루엣은 채움색이 아니라 윤곽선이 만든다(노랑처럼 밝은 색은 흰 카드와 채움색만으로는 1.3:1 밖에 안 된다). 비율은 `src/styles/tokens.contrast.test.ts` 가 CSS 값을 읽어 확인하므로 토큰이나 비율을 바꾸면 테스트가 잡는다.
+- 초록(`--color-correct`) 계열은 아바타에 쓰지 않는다(듀오링고 연두색 회피, CLAUDE.md 3.6).
+- 기존 캐릭터(`public/images/character_image.png`)와 닮게 만들지 않는다. 얼굴은 점 두 개(눈)와 짧은 호(입)뿐이고, 특정 캐릭터를 떠올리게 하는 요소는 넣지 않는다.
+- 크기 3단계: `sm` 28px(랭킹 줄), `md` 48px(홈 인사), `lg` 72px(내 정보). 모두 `role="img"` + `aria-label`("노랑 동그라미 아바타")을 가진다.
+- 고르는 격자는 색만으로 상태를 전달하지 않는다: 선택된 칸은 테두리·배경과 함께 **체크 아이콘**을 보여 주고 `aria-checked`를 쓴다. 칸 최소 높이 64px(한 손 조작).
 
 ### 예외: 카카오 로그인 버튼 전용 토큰
 카카오 로그인 디자인 가이드를 따르기 위해 이 버튼에만 쓰는 토큰을 따로 둔다. 테마와 무관하게 고정이며, 다른 곳에 쓰지 않는다.

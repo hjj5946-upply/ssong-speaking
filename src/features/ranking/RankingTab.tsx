@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useState } from "react";
+import { Avatar } from "@/components/Avatar";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { BoltIcon, FlameIcon, TrophyIcon } from "@/components/Icons";
 import { useApp } from "@/features/app/AppShell";
@@ -126,6 +127,7 @@ function RankingCard({ ranking, onChanged }: { ranking: WeeklyRanking; onChanged
               {entry.rank}위
             </span>
             <span className="ranking-name">
+              <Avatar avatarKey={entry.avatarKey} size="sm" title={`${entry.nickname} 아바타`} />
               <span className="ranking-nickname">{entry.nickname}</span>
               {entry.isMe ? <span className="chip chip-info">나</span> : null}
             </span>

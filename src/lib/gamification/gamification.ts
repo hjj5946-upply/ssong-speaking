@@ -1,6 +1,7 @@
 // M3 게임화: XP·연속 출석·주간 친구 랭킹 응답 해석과 표시 문구 (순수 함수).
 // XP 계산, 연속 출석, 랭킹 집계는 모두 서버(SQL)가 한다. 여기서는 응답 모양 확인과 문구만 만든다.
 import { dayNumberOf, koreanDateLabel } from "@/lib/learn/day";
+import { avatarKeyOf, type AvatarKey } from "@/lib/profile/profile";
 
 type Raw = Record<string, unknown>;
 
@@ -50,7 +51,15 @@ export function streakMessage(effort: Pick<Effort, "streak" | "attendedToday">):
 
 // ---- 랭킹 ----
 
-export type RankingEntry = { rank: number; nickname: string; xp: number; streak: number; isMe: boolean };
+export type RankingEntry = {
+  rank: number;
+  nickname: string;
+  xp: number;
+  streak: number;
+  isMe: boolean;
+  /** 아바타. M5-B 적용 전 서버는 안 주므로 기본 아바타로 읽는다 */
+  avatarKey: AvatarKey;
+};
 
 export type WeeklyRanking = {
   /** 이번 주 월요일 (KST) "YYYY-MM-DD" */
@@ -68,7 +77,7 @@ function parseEntry(raw: unknown): RankingEntry | null {
   const { rank, nickname, xp, streak, is_me: isMe } = raw;
   if (!isCount(rank) || rank < 1 || typeof nickname !== "string" || nickname.length === 0) return null;
   if (!isCount(xp) || !isCount(streak) || typeof isMe !== "boolean") return null;
-  return { rank, nickname, xp, streak, isMe };
+  return { rank, nickname, xp, streak, isMe, avatarKey: avatarKeyOf(raw.avatar_key) };
 }
 
 export function parseRanking(raw: unknown): RankingResult | null {

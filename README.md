@@ -19,6 +19,7 @@
 | DB 마이그레이션(`ssong_profiles`, `ssong_invite_codes`, `ssong_redeem_invite`, RLS) | `supabase/migrations/` |
 | Next.js(App Router) + TypeScript strict, 정적 export, 하위 경로(basePath) 지원 | `next.config.ts` |
 | 디자인 토큰(라이트/다크 색 변수)과 테마 전환(라이트·다크·시스템, 기본 라이트, 깜빡임 방지) | `src/styles/tokens.css`, `src/lib/theme.ts`, `src/components/ThemeToggle.tsx` |
+| 프로필: 닉네임 변경(7일 1회, 서버 강제)과 아바타 12종(직접 그린 SVG, 색 4 × 모양 3). 홈·랭킹·내 정보에 표시 | `src/components/Avatar.tsx`, `src/features/profile/`, `src/lib/profile/` |
 | PWA 기본: manifest, 앱 아이콘(심볼 로고에서 생성, `npm run icons`), 최소 service worker(오프라인 캐싱 없음) | `src/app/manifest.ts`, `public/sw.js`, `public/icons/`, `scripts/gen-icons.mjs` |
 | 음성 실험 페이지 `/lab/speech`: 듣기(TTS), 말하기 인식(STT), 일치율, 진단 정보, 결과 복사 (실기기 진단용. 화면 링크 없이 주소로만 접근) | `src/features/speech-lab/`, `src/lib/speech/` |
 | 이용약관 `/legal/terms`, 개인정보 처리방침 `/legal/privacy` (랜딩 최하단에서 연결) | `src/app/legal/`, `src/features/legal/` |

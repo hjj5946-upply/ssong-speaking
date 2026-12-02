@@ -3,9 +3,16 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { BASE_PATH } from "@/lib/basePath";
+import { avatarKeyOf, type AvatarKey } from "@/lib/profile/profile";
 import { getSupabase, isSupabaseConfigured } from "@/lib/supabase/client";
 
-export type Profile = { nickname: string };
+export type Profile = {
+  nickname: string;
+  /** 아바타 (모르는 값이면 기본 아바타) */
+  avatarKey: AvatarKey;
+  /** 마지막 닉네임 변경 시각 (ISO). null = 아직 바꾼 적 없음 → 첫 변경 즉시 가능 */
+  nicknameChangedAt: string | null;
+};
 
 // 프로필(가입 완료 여부) 상태. userId 로 어느 사용자의 결과인지 구분한다.
 type ProfileResult =
@@ -43,12 +50,21 @@ async function fetchProfile(userId: string): Promise<ProfileResult> {
   // RLS 로 본인 행만 보인다
   const { data, error } = await supabase
     .from("ssong_profiles")
-    .select("nickname")
+    .select("nickname, avatar_key, nickname_changed_at")
     .eq("user_id", userId)
     .maybeSingle();
   if (error) return { userId, status: "error" };
   if (!data) return { userId, status: "none" };
-  return { userId, status: "ready", profile: { nickname: String(data.nickname) } };
+  // avatar_key / nickname_changed_at 은 M5-B 적용 전 서버에는 없다 → 기본값으로 읽는다
+  return {
+    userId,
+    status: "ready",
+    profile: {
+      nickname: String(data.nickname),
+      avatarKey: avatarKeyOf(data.avatar_key),
+      nicknameChangedAt: typeof data.nickname_changed_at === "string" ? data.nickname_changed_at : null,
+    },
+  };
 }
 
 export function callbackUrl(): string {
