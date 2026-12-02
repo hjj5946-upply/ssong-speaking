@@ -1261,3 +1261,8 @@ input.input[aria-invalid="true"] {
     color: var(--color-on-accent-bg);
   }
 }
+
+/* 현재 학습 설정 표시 (오늘의 학습 카드, 세션 화면) */
+.study-setting {
+  margin: 0;
+}

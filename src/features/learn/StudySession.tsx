@@ -10,6 +10,7 @@ import { playFeedback } from "@/features/app/sound";
 import { StepLayout } from "@/features/guest/StepLayout";
 import { useTts } from "@/features/guest/useTts";
 import { DAILY_NEW_WORDS } from "@/lib/learn/config";
+import { filledFromDailyNotice } from "@/lib/learn/display";
 import {
   buildAnswerPayload,
   buildStudyQuiz,
@@ -22,6 +23,8 @@ import {
 } from "@/lib/learn/session";
 import { levelLabel, purposeLabel } from "@/lib/onboarding/options";
 import { defaultRng } from "@/lib/random";
+import { settingsHref } from "@/lib/settings/settings";
+import { StudySettingTag } from "./StudySettingTag";
 import { startSession, submitAnswers } from "./api";
 
 const TTS_LANG = "en-US";
@@ -78,7 +81,7 @@ export function StudySession() {
         <p className="muted">
           {levelLabel(result.level)} 단어를 아직 넣지 않았어요. 다른 수준이나 목적으로 바꾸면 바로 시작할 수 있어요.
         </p>
-        <Link href={SETTINGS_ROUTE} className="btn btn-brand btn-block btn-lg">
+        <Link href={settingsHref(SETTINGS_ROUTE, "learn")} className="btn btn-brand btn-block btn-lg">
           수준·목적 바꾸기
         </Link>
         <Link href="/home/" className="btn btn-block btn-lg">
@@ -96,7 +99,7 @@ export function StudySession() {
           {purposeLabel(result.purpose)} · {levelLabel(result.level)}의 새 단어를 다 봤어요. 수준이나 목적을 바꾸면
           다른 단어로 이어서 배울 수 있어요.
         </p>
-        <Link href={SETTINGS_ROUTE} className="btn btn-brand btn-block btn-lg">
+        <Link href={settingsHref(SETTINGS_ROUTE, "learn")} className="btn btn-brand btn-block btn-lg">
           수준·목적 바꾸기
         </Link>
         <Link href="/home/" className="btn btn-block btn-lg">
@@ -181,9 +184,10 @@ function SessionRunner({ session, onAgain }: { session: StartedSession; onAgain:
           </div>
         }
       >
+        <StudySettingTag level={session.level} purpose={session.purpose} />
         {phase.index === 0 && session.filledFromDaily ? (
           <p className="notice notice-info" role="status">
-            {purposeLabel(session.purpose)} 전용 콘텐츠는 준비 중이라 일상 회화 단어로 시작했어요.
+            {filledFromDailyNotice(session.purpose)}
           </p>
         ) : null}
         {phase.index === 0 && session.resumed ? (
@@ -265,6 +269,7 @@ function SessionRunner({ session, onAgain }: { session: StartedSession; onAgain:
           ) : null
         }
       >
+        <StudySettingTag level={session.level} purpose={session.purpose} />
         <p className="quiz-word" lang="en">
           {question.word}
         </p>
@@ -340,6 +345,7 @@ function SessionRunner({ session, onAgain }: { session: StartedSession; onAgain:
 
   return (
     <StepLayout progress={progress(steps)} title="오늘의 학습 완료!">
+      <StudySettingTag level={session.level} purpose={session.purpose} />
       <section className="card center" aria-live="polite">
         <p className="score">
           {summary.total}문제 중 <strong>{summary.correct}</strong>개 맞혔어요

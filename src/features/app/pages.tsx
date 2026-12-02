@@ -16,7 +16,7 @@ import {
   type Level,
   type PurposeId,
 } from "@/lib/onboarding/options";
-import type { SaveSettingsResult } from "@/lib/settings/settings";
+import { settingsReturnPath, type SaveSettingsResult } from "@/lib/settings/settings";
 import { SettingsSummaryCard, TodayCard } from "./Home";
 import { useApp } from "./AppShell";
 import { setSoundEnabled, useSoundEnabled } from "./sound";
@@ -26,7 +26,7 @@ export function LearnTab() {
   return (
     <main className="container">
       <h1>학습</h1>
-      <TodayCard />
+      <TodayCard from="learn" />
     </main>
   );
 }
@@ -121,7 +121,8 @@ export function SettingsPage() {
       return;
     }
     await reloadSettings();
-    router.push(firstTime ? "/home/" : "/me/");
+    // 학습 화면에서 왔으면(?from=learn) 학습 탭으로, 그 외는 기존대로. 허용 경로만 쓴다
+    router.push(settingsReturnPath(window.location.search, firstTime));
   };
 
   return (

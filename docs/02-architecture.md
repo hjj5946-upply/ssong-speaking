@@ -52,7 +52,7 @@ src/
                          storage(localStorage 저장소 훅), useGuestGate(가드), routes, migrate(로그인 후 이관), useTts
     settings/            api.ts — ssong_user_settings 조회, ssong_save_settings RPC 호출
     app/                 AppShell(가드·설정 컨텍스트·하단 탭), Home(오늘의 학습·설정 요약), pages(학습 탭·내 정보·설정·준비 중), sound(효과음)
-    learn/               StudySession(카드 → 퀴즈 → 제출 → 결과), api(start/submit RPC, 오늘 학습 수)
+    learn/               StudySession(카드 → 퀴즈 → 제출 → 결과), StudySettingTag(현재 설정 "Lv2 · 여행 회화" 표시, 오늘의 학습 카드·세션 공용), api(start/submit RPC, 오늘 학습 수)
     speech-lab/          SpeechLab.tsx (음성 실험 화면)
     legal/               LegalDoc(약관·방침 공통 틀), constants(서비스명·시행일·문의 창구)
   lib/
@@ -63,8 +63,8 @@ src/
     site.ts              사이트 제목·설명·키워드·배포 주소(NEXT_PUBLIC_SITE_URL)와 공유 카드(OG) 공통값
     placement/           레벨 테스트: staircase.ts(PlacementAlgorithm 인터페이스 + 계단식 구현), questions.ts(출제·보기·형식 검사) + 테스트
     taste/content.ts     맛보기 형식 검사, 폴백 규칙(resolveTasteKey), 퀴즈 생성 + 테스트
-    settings/settings.ts 서버 설정 행 파싱, 저장 결과 코드
-    learn/               config.ts(DAILY_NEW_WORDS·QUIZ_CHOICES), session.ts(응답 해석·퀴즈·집계·제출 데이터), wordSeed.ts(시드 검증·SQL 생성) + 테스트
+    settings/settings.ts 서버 설정 행 파싱, 저장 결과 코드, 저장 후 복귀 경로(?from=home|learn → /home/·/learn/, 허용 목록 고정)
+    learn/               config.ts(DAILY_NEW_WORDS·QUIZ_CHOICES), session.ts(응답 해석·퀴즈·집계·제출 데이터), display.ts(설정 표시·daily 채움 안내 문구), wordSeed.ts(시드 검증·SQL 생성) + 테스트
     random.ts            난수 주입(Rng), 섞기, 시드 난수(테스트용)
     basePath.ts          하위 경로 환경변수
     theme.ts             테마 저장·적용, 첫 렌더용 인라인 스크립트
