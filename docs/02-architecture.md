@@ -290,13 +290,13 @@ interface SpeechProvider {
 | `ssong_build_sessions` | 20261217000000 | 차단 |
 | `ssong_build_results` | 20261217000000 | 본인 행 SELECT |
 
-### 함수 (56개 = 클라이언트용 21 + 내부 전용 35, M7-A 적용 후 기준)
+### 함수 (56개 = 클라이언트용 21 + 내부 전용 35)
 | 구분 | 함수 |
 |---|---|
 | 클라이언트용(authenticated 만 실행, anon 불가) 21개 | 가입·설정: `ssong_register(text)`, `ssong_save_settings(text, text, int)`, `ssong_redeem_invite(text, text)`(휴면, 호출처 없음) · 단어 학습·복습: `ssong_start_session(int)`, `ssong_start_review(int)`, `ssong_submit_answers(uuid, jsonb)` · 홈: `ssong_get_dashboard()` · 말하기: `ssong_start_speaking()`, `ssong_submit_speaking(uuid, jsonb)` · 문장 만들기: `ssong_start_build()`, `ssong_answer_build(uuid, int, int[])`, `ssong_finish_build(uuid)` · 친구·랭킹: `ssong_get_friend_code()`, `ssong_add_friend(text)`, `ssong_remove_friend(text)`, `ssong_get_weekly_ranking()`, `ssong_get_global_ranking()` · 프로필: `ssong_change_nickname(text)`, `ssong_set_avatar(text)`, `ssong_get_ranking_public()`, `ssong_set_ranking_public(boolean)` |
 | 내부 전용(실행 권한 회수) 35개 | 규칙 값(교체 단위): `ssong_xp_for`, `ssong_speaking_rules`, `ssong_build_rules`, `ssong_friend_limit`, `ssong_avatar_keys`, `ssong_global_ranking_size` · 계산: `ssong_srs_next`, `ssong_week_start`, `ssong_streak`, `ssong_weekly_rank_rows`, `ssong_weekly_ranking`, `ssong_global_ranking`, `ssong_speaking_words`, `ssong_speaking_score`, `ssong_speaking_award`, `ssong_speaking_xp_today`, `ssong_build_xp_today`, `ssong_nickname_normalize`, `ssong_nickname_valid`, `ssong_nickname_cooldown` · 문제·조각 만들기: `ssong_build_quiz`(호출처 없음, 삭제 안 함), `ssong_build_typed_quiz`, `ssong_build_question`, `ssong_pick_quiz_type`, `ssong_blank_example`, `ssong_build_tokens`, `ssong_build_shuffle`, `ssong_ensure_friend_code` · 응답 만들기: `ssong_session_payload`, `ssong_session_result`, `ssong_speaking_payload`, `ssong_speaking_result`, `ssong_build_payload`, `ssong_build_answer_result`, `ssong_build_result` |
 
-### 마이그레이션 (19건, 18건 적용됨 + 1건 적용 대기)
+### 마이그레이션 (19건, 모두 적용됨)
 적용일은 이 문서·`docs/03-roadmap.md` 의 적용 기록 기준이다(DB 이력 표에는 적용 시각이 없다).
 
 | 번호 | 내용 | 단계 | 적용일 |
@@ -319,7 +319,7 @@ interface SpeechProvider {
 | 20261215000000 | 문장 시드 2차 (누적 250) | M5-A | 2026-12-02 |
 | 20261216000000 | 닉네임 변경·아바타, 닉네임 규칙 단일 출처 | M5-B | 2026-12-03 |
 | 20261217000000 | 문장 만들기(단어 순서 맞추기) | M6-A | 2026-12-03 |
-| 20261218000000 | 전체 랭킹 + 랭킹 공개 설정 (`ranking_public` 열, 주간 순위 공용 함수) | M7-A | 미적용 (총괄 승인 대기) |
+| 20261218000000 | 전체 랭킹 + 랭킹 공개 설정 (`ranking_public` 열, 주간 순위 공용 함수) | M7-A | 2026-12-03 |
 
 ### XP·상한·출석 요약
 | 활동 | XP (값의 출처) | 하루 상한 (KST) | 출석 |
@@ -439,7 +439,7 @@ interface SpeechProvider {
 | `ssong_start_build()`, `ssong_answer_build(uuid, int, int[])`, `ssong_finish_build(uuid)` | 시작·답변·마감 | authenticated만 |
 | `ssong_streak`·`ssong_get_dashboard` (교체) | 출석에 문장 만들기 세트 완료 포함, 잔디에 문장 만들기 문장 수 포함(인자·응답 모양 동일) | 기존과 같음 |
 
-### 작성됨, 적용 대기 (M7-A, `supabase/migrations/20261218000000_ssong_global_ranking.sql`)
+### 적용됨 (M7-A, 2026-12-03, `supabase/migrations/20261218000000_ssong_global_ranking.sql`)
 | 객체 | 내용 | 접근 |
 |---|---|---|
 | `ssong_profiles.ranking_public` 열 추가 | boolean not null default **true**. 전체 랭킹에 내 닉네임·아바타를 보일지. 기존 행은 모두 true 로 채워진다 | 기존과 같음(RLS 본인 행 SELECT, 쓰기는 RPC) |
@@ -450,6 +450,7 @@ interface SpeechProvider {
 | `ssong_get_ranking_public()`, `ssong_set_ranking_public(boolean)` | 내 공개 여부 읽기·쓰기(본인 행만). 값이 null 이면 invalid_value | authenticated만 |
 | `ssong_weekly_ranking` (교체) | 주간 합산·정렬을 `ssong_weekly_rank_rows` 에 위임. 응답 필드·값·정렬·`friend_count`·`friend_limit` 은 그대로(기존 DB 테스트로 증명) | 내부 전용 |
 - 기존 데이터 변경은 `ranking_public` 기본값 채우기뿐이다(마이그레이션에 UPDATE / DELETE 문이 없다). 공개 여부 변경은 RPC 안에서 본인 행에만 일어난다(D-060 과 같은 해석).
+- 적용 후 읽기 확인(2026-12-03): 기존 프로필 2명 모두 `ranking_public = true`, 닉네임·행 수 불변. `ssong_` 함수 50 → 56, authenticated 실행 18 → 21, anon 실행 0 유지. `ssong_weekly_ranking`·`ssong_get_weekly_ranking` 권한 불변. XP 12행·610XP, 친구 0, 단어 618, 문장 250 불변. 토이 객체 md5 불변. 두 사용자로 실제 호출해 응답에 `user_id` 가 없음을 확인.
 - 새 테이블은 없다. 앱 전체가 쓰는 프로필 조회에는 `ranking_public` 을 넣지 않는다(D-064) → 화면을 먼저 배포해도 앱이 깨지지 않는다.
 - 전체 랭킹 응답에도 `user_id` 는 넣지 않는다(DB 테스트가 응답 키·값 전체를 훑어 확인한다).
 
