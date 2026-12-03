@@ -365,6 +365,181 @@
         "daily",
         "business"
       ]
+    },
+    {
+      "key": "sen-en-4-41",
+      "sentence": "This small hotel can accommodate only a dozen guests at a time.",
+      "translation": "이 작은 호텔은 한 번에 손님 열두 명만 수용할 수 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-4-42",
+      "sentence": "Heavy traffic forced the driver to take a long detour.",
+      "translation": "교통이 심해서 운전사는 긴 우회로로 가야 했어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-4-43",
+      "sentence": "Several excellent restaurants stand in the vicinity of the terminal.",
+      "translation": "터미널 근처에 훌륭한 식당 몇 곳이 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-4-44",
+      "sentence": "Travelers frequently encounter minor delays during the rainy season.",
+      "translation": "여행자들은 비 오는 계절에 작은 지연을 자주 맞닥뜨려요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-4-45",
+      "sentence": "We decided to extend our stay because the weather improved.",
+      "translation": "날씨가 좋아져서 우리는 숙박을 연장하기로 했어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-4-46",
+      "sentence": "The city plans to restore the ancient bridge next year.",
+      "translation": "그 도시는 내년에 고대의 다리를 복원할 계획이에요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-4-47",
+      "sentence": "Our company allocates the annual budget by department every spring.",
+      "translation": "우리 회사는 봄마다 연간 예산을 부서별로 배분해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-48",
+      "sentence": "Safety training is mandatory for every new employee here.",
+      "translation": "여기에서 안전 교육은 모든 신입 직원에게 의무적이에요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-49",
+      "sentence": "The airline promised to compensate all delayed passengers.",
+      "translation": "항공사는 지연된 모든 승객을 보상하겠다고 약속했어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-50",
+      "sentence": "A capable manager knows when to delegate difficult work.",
+      "translation": "유능한 관리자는 어려운 일을 언제 위임할지 알아요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-51",
+      "sentence": "Our costs must not exceed the amount in the contract.",
+      "translation": "우리 비용은 계약서의 금액을 초과하면 안 돼요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-52",
+      "sentence": "Choose the most appropriate word for each blank in the passage.",
+      "translation": "지문의 각 빈칸에 가장 알맞은 단어를 고르세요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-53",
+      "sentence": "The writer conveys a simple message through a long story.",
+      "translation": "그 작가는 긴 이야기를 통해 단순한 메시지를 전달해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-54",
+      "sentence": "These two theories show distinct differences in their conclusions.",
+      "translation": "이 두 이론은 결론에서 뚜렷한 차이를 보여요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-55",
+      "sentence": "You must justify every choice with clear evidence.",
+      "translation": "당신은 모든 선택을 분명한 증거로 정당화해야 해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-56",
+      "sentence": "Please verify the figures carefully before you submit the report.",
+      "translation": "보고서를 제출하기 전에 수치를 꼼꼼히 검증해 주세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-57",
+      "sentence": "Regular walking is beneficial for both body and mind.",
+      "translation": "규칙적인 걷기는 몸과 마음 모두에 유익해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-58",
+      "sentence": "He learned to cope with sudden change at an early age.",
+      "translation": "그는 어린 나이에 갑작스러운 변화에 대처하는 법을 배웠어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-59",
+      "sentence": "The noise began to diminish well after midnight.",
+      "translation": "그 소음은 자정이 한참 지나서 줄어들기 시작했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-60",
+      "sentence": "Soft light can enhance the mood of a quiet room.",
+      "translation": "부드러운 조명이 조용한 방의 분위기를 높일 수 있어요.",
+      "tracks": [
+        "daily"
+      ]
     }
   ]
 }

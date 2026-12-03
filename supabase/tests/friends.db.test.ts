@@ -314,29 +314,59 @@ describe("R-25: 단어·트랙 테이블 직접 조회 차단", () => {
     for (const q of [
       "select public.ssong_session_payload(gen_random_uuid(), false)",
       "select public.ssong_session_result(gen_random_uuid(), 'ok')",
-      "select public.ssong_build_quiz('{}'::uuid[])",
       "select public.ssong_build_question(gen_random_uuid(), 'meaning_choice')",
       `select public.ssong_build_typed_quiz('${U.A}', '{}'::uuid[], 'new')`,
     ]) {
       await expect(as(U.A, q), q).rejects.toThrow(/permission denied/);
     }
   });
+
+  // 20261221000000: 호출처가 없던 ssong_build_quiz 삭제 (D-067)
+  it("ssong_build_quiz 는 삭제되어 남아 있지 않고, 대체 함수와 학습 흐름은 그대로다", async () => {
+    expect(
+      await count("select count(*) c from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname='ssong_build_quiz'"),
+    ).toBe(0);
+    // 같은 이름의 다른 시그니처도 남지 않았다
+    expect(await rows("select to_regprocedure('public.ssong_build_quiz(uuid[])') r")).toEqual([{ r: null }]);
+    // 대체 함수는 그대로 있고(내부 전용), 세션 시작·제출이 계속 동작한다
+    expect(await count("select count(*) c from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname='ssong_build_typed_quiz'")).toBe(1);
+    const started = await rpc(U.N, "select public.ssong_start_session(5) r");
+    expect(started.status).toBe("ok");
+    expect(started.questions).toHaveLength(5);
+    for (const q of started.questions) expect(typeof q.type).toBe("string");
+  });
 });
 
-describe("콘텐츠 3차 시드", () => {
-  it("단어 618개 (Lv5 여행 25개), 문장 250개 (Lv5 여행 14개)", async () => {
-    expect(await count("select count(*) c from public.ssong_words where lang='en'")).toBe(618);
-    expect(await count("select count(*) c from public.ssong_sentences where lang='en'")).toBe(250);
+// 기대 개수는 저장소의 콘텐츠 JSON 에서 계산한다 (콘텐츠를 더해도 숫자를 고치지 않게)
+const CONTENT_DIR = join(__dirname, "..", "..", "content");
+function contentItems(kind: "words" | "sentences") {
+  const dir = join(CONTENT_DIR, kind, "en");
+  return readdirSync(dir)
+    .filter((n) => n.endsWith(".json"))
+    .flatMap((n) => {
+      const file = JSON.parse(readFileSync(join(dir, n), "utf8"));
+      return (file[kind] as { tracks: string[] }[]).map((item) => ({ level: file.level as number, ...item }));
+    });
+}
+
+describe("콘텐츠 시드", () => {
+  it("단어·문장 개수와 Lv5 여행 트랙 개수가 콘텐츠 파일과 같다", async () => {
+    const words = contentItems("words");
+    const sentences = contentItems("sentences");
+    const lv5Travel = (items: { level: number; tracks: string[] }[]) =>
+      items.filter((i) => i.level === 5 && i.tracks.includes("travel")).length;
+    expect(await count("select count(*) c from public.ssong_words where lang='en'")).toBe(words.length);
+    expect(await count("select count(*) c from public.ssong_sentences where lang='en'")).toBe(sentences.length);
     expect(
       await count(
         "select count(*) c from public.ssong_words w join public.ssong_word_tracks t on t.word_id=w.id where w.lang='en' and w.level=5 and t.track='travel'",
       ),
-    ).toBe(25);
+    ).toBe(lv5Travel(words));
     expect(
       await count(
         "select count(*) c from public.ssong_sentences s join public.ssong_sentence_tracks t on t.sentence_id=s.id where s.lang='en' and s.level=5 and t.track='travel'",
       ),
-    ).toBe(14);
+    ).toBe(lv5Travel(sentences));
   });
 
   it("새 단어는 content_key 로 들어가고 예문에 단어가 그대로 있다", async () => {

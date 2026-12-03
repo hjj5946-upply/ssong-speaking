@@ -88,8 +88,8 @@ src/
 content/                 정적 학습 콘텐츠(빌드 때 번들, 서버 요청 없음). tsconfig 별칭 @content/*
   placement/en.json      레벨 테스트 문항 풀 (+ index.ts 등록)
   taste/{lang}/{purpose}/{level}.json  맛보기 세트 (+ index.ts 등록, 누락은 테스트가 잡음)
-  words/{lang}/{level}.json  로그인 학습용 단어(영어 618개) → npm run seed:words 로 SQL 생성
-  sentences/{lang}/{level}.json  말하기 연습·문장 만들기 공용 문장(key, sentence, translation, tracks[], 영어 250개) → npm run seed:sentences 로 SQL 생성
+  words/{lang}/{level}.json  로그인 학습용 단어(영어 918개) → npm run seed:words 로 SQL 생성
+  sentences/{lang}/{level}.json  말하기 연습·문장 만들기 공용 문장(key, sentence, translation, tracks[], 영어 370개) → npm run seed:sentences 로 SQL 생성
 scripts/gen-word-seed.mjs 단어 시드 SQL 생성(로컬 전용, DB 접속 없음. Node 타입 제거 실행으로 src/lib/learn/wordSeed.ts 사용)
 scripts/gen-sentence-seed.mjs 문장 시드 SQL 생성(같은 방식, src/lib/speaking/sentenceSeed.ts 사용)
 scripts/validate-content.mjs 콘텐츠 집필 규칙 검사(npm run validate:content, src/lib/content/validate.ts 사용)
@@ -153,7 +153,8 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
 
 ## 복습·서버 판정·대시보드 흐름 (M2-A, 적용됨 2026-12-02)
 ```
-새 단어: rpc ssong_start_session(10) → 서버: 단어 선정 + ssong_build_quiz(보기 4개·정답 위치) → 세션.quiz 에 저장
+새 단어: rpc ssong_start_session(10) → 서버: 단어 선정 + 문제 만들기(보기 4개·정답 위치) → 세션.quiz 에 저장
+         (M2 는 ssong_build_quiz, M2-B 부터는 ssong_build_typed_quiz. 옛 함수는 2026-12-04 삭제됨 — D-067)
          응답: words(카드) + questions[{word_id, word, choices}]  ← 정답 표시 없음
 복습:    rpc ssong_start_review(10)  → 서버: ssong_user_words 중 due_at ≤ 지금, 상자 낮은 순 → due 오래된 순, 최대 10개
          응답: words 없음(뜻 미노출) + questions / 대기 0이면 empty
@@ -174,7 +175,7 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
 제출: 판정은 그대로(고른 번호 = 저장된 정답 번호). ssong_study_logs.quiz_type 에 실제 유형 저장
 ```
 - 비율(상수는 `ssong_pick_quiz_type` 한 곳): 새 단어 40/30/30(뜻/단어/빈칸), 복습 상자 0~1은 70/15/15, 상자 2 이상은 같은 비율. 빈칸을 만들 수 없는 단어는 빈칸을 빼고 남은 비율로 고른다.
-- 빈칸: 예문에 단어가 철자 그대로(대소문자 무시, 단어 단위) 있을 때만 `____`로 가린다. 활용형은 추정하지 않는다. 실제 DB 기준 **단어 618개 중 579개**가 빈칸을 만들 수 있다(2026-12-03, `ssong_blank_example(example, word) is not null` 인 행 수 = 퀴즈 유형 선택이 쓰는 것과 같은 기준. 레벨별 Lv0 99/100, Lv1 98/100, Lv2 91/100, Lv3 88/100, Lv4 91/100, Lv5 112/118. 예문이 없는 단어는 0개). 적용 당시 600개 시점에는 561개였다.
+- 빈칸: 예문에 단어가 철자 그대로(대소문자 무시, 단어 단위) 있을 때만 `____`로 가린다. 활용형은 추정하지 않는다. 실제 DB 기준(2026-12-03 읽기 확인) **단어 618개 중 579개**가 빈칸을 만들 수 있었다(`ssong_blank_example(example, word) is not null` 인 행 수 = 퀴즈 유형 선택이 쓰는 것과 같은 기준. 레벨별 Lv0 99/100, Lv1 98/100, Lv2 91/100, Lv3 88/100, Lv4 91/100, Lv5 112/118). M8-A 콘텐츠(918개)를 **JSON 에 같은 규칙을 적용해 계산하면 918개 중 879개**(Lv0 149/150, Lv1 148/150, Lv2 141/150, Lv3 138/150, Lv4 141/150, Lv5 162/168)이고, 신규 300개는 예문에 원형을 그대로 넣어 전부 가능하다 — **시드 적용 후 DB 조회로 재확인 예정**. 적용 당시 600개 시점에는 561개였다.
 - 단어 보기의 오답: 같은 언어의 다른 단어 중 레벨이 가까운 순, 정답과 같은 단어(대소문자 무시)·같은 뜻 단어 제외.
 - 이전 세션(문제에 type 없음)은 서버·화면 모두 meaning_choice 로 처리한다. 화면은 type 없는 응답도 읽으므로 화면을 먼저 배포해도 된다.
 
@@ -290,13 +291,13 @@ interface SpeechProvider {
 | `ssong_build_sessions` | 20261217000000 | 차단 |
 | `ssong_build_results` | 20261217000000 | 본인 행 SELECT |
 
-### 함수 (56개 = 클라이언트용 21 + 내부 전용 35)
+### 함수 (55개 = 클라이언트용 21 + 내부 전용 34)
 | 구분 | 함수 |
 |---|---|
 | 클라이언트용(authenticated 만 실행, anon 불가) 21개 | 가입·설정: `ssong_register(text)`, `ssong_save_settings(text, text, int)`, `ssong_redeem_invite(text, text)`(휴면, 호출처 없음) · 단어 학습·복습: `ssong_start_session(int)`, `ssong_start_review(int)`, `ssong_submit_answers(uuid, jsonb)` · 홈: `ssong_get_dashboard()` · 말하기: `ssong_start_speaking()`, `ssong_submit_speaking(uuid, jsonb)` · 문장 만들기: `ssong_start_build()`, `ssong_answer_build(uuid, int, int[])`, `ssong_finish_build(uuid)` · 친구·랭킹: `ssong_get_friend_code()`, `ssong_add_friend(text)`, `ssong_remove_friend(text)`, `ssong_get_weekly_ranking()`, `ssong_get_global_ranking()` · 프로필: `ssong_change_nickname(text)`, `ssong_set_avatar(text)`, `ssong_get_ranking_public()`, `ssong_set_ranking_public(boolean)` |
-| 내부 전용(실행 권한 회수) 35개 | 규칙 값(교체 단위): `ssong_xp_for`, `ssong_speaking_rules`, `ssong_build_rules`, `ssong_friend_limit`, `ssong_avatar_keys`, `ssong_global_ranking_size` · 계산: `ssong_srs_next`, `ssong_week_start`, `ssong_streak`, `ssong_weekly_rank_rows`, `ssong_weekly_ranking`, `ssong_global_ranking`, `ssong_speaking_words`, `ssong_speaking_score`, `ssong_speaking_award`, `ssong_speaking_xp_today`, `ssong_build_xp_today`, `ssong_nickname_normalize`, `ssong_nickname_valid`, `ssong_nickname_cooldown` · 문제·조각 만들기: `ssong_build_quiz`(호출처 없음, 삭제 안 함), `ssong_build_typed_quiz`, `ssong_build_question`, `ssong_pick_quiz_type`, `ssong_blank_example`, `ssong_build_tokens`, `ssong_build_shuffle`, `ssong_ensure_friend_code` · 응답 만들기: `ssong_session_payload`, `ssong_session_result`, `ssong_speaking_payload`, `ssong_speaking_result`, `ssong_build_payload`, `ssong_build_answer_result`, `ssong_build_result` |
+| 내부 전용(실행 권한 회수) 34개 | 규칙 값(교체 단위): `ssong_xp_for`, `ssong_speaking_rules`, `ssong_build_rules`, `ssong_friend_limit`, `ssong_avatar_keys`, `ssong_global_ranking_size` · 계산: `ssong_srs_next`, `ssong_week_start`, `ssong_streak`, `ssong_weekly_rank_rows`, `ssong_weekly_ranking`, `ssong_global_ranking`, `ssong_speaking_words`, `ssong_speaking_score`, `ssong_speaking_award`, `ssong_speaking_xp_today`, `ssong_build_xp_today`, `ssong_nickname_normalize`, `ssong_nickname_valid`, `ssong_nickname_cooldown` · 문제·조각 만들기: `ssong_build_typed_quiz`, `ssong_build_question`, `ssong_pick_quiz_type`, `ssong_blank_example`, `ssong_build_tokens`, `ssong_build_shuffle`, `ssong_ensure_friend_code` · 응답 만들기: `ssong_session_payload`, `ssong_session_result`, `ssong_speaking_payload`, `ssong_speaking_result`, `ssong_build_payload`, `ssong_build_answer_result`, `ssong_build_result` |
 
-### 마이그레이션 (19건, 모두 적용됨)
+### 마이그레이션 (22건, 모두 적용됨)
 적용일은 이 문서·`docs/03-roadmap.md` 의 적용 기록 기준이다(DB 이력 표에는 적용 시각이 없다).
 
 | 번호 | 내용 | 단계 | 적용일 |
@@ -320,6 +321,9 @@ interface SpeechProvider {
 | 20261216000000 | 닉네임 변경·아바타, 닉네임 규칙 단일 출처 | M5-B | 2026-12-03 |
 | 20261217000000 | 문장 만들기(단어 순서 맞추기) | M6-A | 2026-12-03 |
 | 20261218000000 | 전체 랭킹 + 랭킹 공개 설정 (`ranking_public` 열, 주간 순위 공용 함수) | M7-A | 2026-12-03 |
+| 20261219000000 | 단어 시드 5차 (누적 918) | M8-A | 2026-12-04 |
+| 20261220000000 | 문장 시드 3차 (누적 370) | M8-A | 2026-12-04 |
+| 20261221000000 | 미사용 함수 `ssong_build_quiz(uuid[])` 삭제 | M8-A | 2026-12-04 |
 
 ### XP·상한·출석 요약
 | 활동 | XP (값의 출처) | 하루 상한 (KST) | 출석 |
@@ -358,7 +362,7 @@ interface SpeechProvider {
 | `ssong_study_sessions` 열 추가 | `kind`('new'/'review', 기본 'new'), `quiz` jsonb(보기·정답, 기존 세션은 null) | 기존과 같음(클라이언트 접근 불가) |
 | `ssong_study_logs` 열 추가 | `choice` smallint(고른 보기 번호, 기존 기록은 null) | 기존과 같음 |
 | `ssong_srs_next(box, is_correct, now)` | 간격 계산(교체 단위). 다음 상자·due_at | 내부 전용(EXECUTE 회수) |
-| `ssong_build_quiz(word_ids)` | 문제 만들기(오답 보기는 레벨 가까운 순·무작위, 같은 뜻 제외) | 내부 전용 |
+| `ssong_build_quiz(word_ids)` | 문제 만들기(오답 보기는 레벨 가까운 순·무작위, 같은 뜻 제외). M2-B 에서 대체되어 **2026-12-04 삭제됨**(20261221000000, D-067) | 내부 전용 |
 | `ssong_session_payload` (교체) | 응답에 `kind`, `questions` 추가, `distractors` 제거, 복습 세션은 `words` 빈 배열 | 내부 전용 |
 | `ssong_session_result(session_id, status)` | 제출 결과(문제별 판정·정답·상자·due) | 내부 전용 |
 | `ssong_start_session` (교체) | 이어하기를 kind='new'·quiz 있는 세션으로 한정, 새 세션에 quiz 저장 | authenticated만 |
@@ -387,7 +391,7 @@ interface SpeechProvider {
 | `ssong_pick_quiz_type(kind, box, blank_ok, r)` | 유형 선택(교체 단위, 비율 상수) | 내부 전용 |
 | `ssong_blank_example(example, word)` | 빈칸 예문 또는 null | 내부 전용 |
 | `ssong_build_question(word_id, type)` | 유형별 문제 하나(보기·정답·빈칸 예문) | 내부 전용 |
-| `ssong_build_typed_quiz(user_id, word_ids, kind)` | 세트 문제(유형 선택 + 순서 섞기). 기존 `ssong_build_quiz`는 호출처 없음(삭제 안 함) | 내부 전용 |
+| `ssong_build_typed_quiz(user_id, word_ids, kind)` | 세트 문제(유형 선택 + 순서 섞기). 기존 `ssong_build_quiz` 는 이 뒤로 호출처가 없어 삭제했다(D-067) | 내부 전용 |
 | `ssong_session_payload`·`ssong_start_session`·`ssong_start_review`·`ssong_submit_answers` (교체) | 문제에 type·유형별 필드, 기록에 실제 유형. 판정·XP·SRS 규칙은 그대로 | 기존과 같음 |
 
 ### 적용됨 (M4, 2026-12-02, `supabase/migrations/20261210000000_ssong_speaking.sql`, 시드 `20261211000000_ssong_sentences_seed.sql`)
@@ -453,6 +457,17 @@ interface SpeechProvider {
 - 적용 후 읽기 확인(2026-12-03): 기존 프로필 2명 모두 `ranking_public = true`, 닉네임·행 수 불변. `ssong_` 함수 50 → 56, authenticated 실행 18 → 21, anon 실행 0 유지. `ssong_weekly_ranking`·`ssong_get_weekly_ranking` 권한 불변. XP 12행·610XP, 친구 0, 단어 618, 문장 250 불변. 토이 객체 md5 불변. 두 사용자로 실제 호출해 응답에 `user_id` 가 없음을 확인.
 - 새 테이블은 없다. 앱 전체가 쓰는 프로필 조회에는 `ranking_public` 을 넣지 않는다(D-064) → 화면을 먼저 배포해도 앱이 깨지지 않는다.
 - 전체 랭킹 응답에도 `user_id` 는 넣지 않는다(DB 테스트가 응답 키·값 전체를 훑어 확인한다).
+
+### 적용됨 (M8-A 콘텐츠 2차 확대 + 미사용 함수 정리, 2026-12-04)
+| 파일 | 내용 | 접근 |
+|---|---|---|
+| `20261219000000_ssong_words_seed_5.sql` | 단어 918개(누적) upsert, 트랙 연결 1510개 insert-only. 기존 시드와 같은 방식(`content_key` 기준 upsert, 트랙은 추가만, 삭제 없음) | 기존과 같음 |
+| `20261220000000_ssong_sentences_seed_3.sql` | 문장 370개(누적) upsert, 트랙 연결 629개 insert-only. 방식 동일 | 기존과 같음 |
+| `20261221000000_ssong_drop_unused_quiz.sql` | `drop function public.ssong_build_quiz(uuid[]);` 한 줄. `IF EXISTS`·`CASCADE` 없음 | 삭제 후 존재하지 않음 |
+- 시드 두 파일은 `npm run seed:words` / `npm run seed:sentences` 로 콘텐츠 JSON 에서 생성한다(같은 입력이면 바이트 단위로 같은 결과).
+- 새 객체·새 열·새 함수는 없다. 기존 단어·문장의 id 와 학습 기록은 그대로 두고, 같은 `content_key` 는 내용만 갱신한다.
+- 삭제 대상 함수의 참조는 모두 정리했다: `supabase/tests/quizTypes.db.test.ts` 는 `ssong_build_typed_quiz` 로 만든 문제에서 `type`·`sentence` 키를 떼어 "이전 형식" 세션을 만들고, 권한·속성 점검 목록(friends·review·sentenceBuild)에서는 이 함수를 뺐다. 삭제 뒤 함수가 남아 있지 않음을 DB 테스트가 확인한다.
+- 적용 후 읽기 확인(2026-12-04): 단어 618 → **918**(트랙 연결 1076 → **1510**), 문장 250 → **370**(트랙 연결 444 → **629**), 빈칸 가능 단어 579 → **879**. `ssong_` 함수 56 → **55**(빠진 것은 `ssong_build_quiz(uuid[])` 하나뿐, 추가 0), authenticated 실행 21·anon 0 불변. 기존 618단어·250문장의 내용 md5 불변(`15e21ade…`, `49498a4d…`), 프로필 3·친구 0·XP 16행 850XP 불변. 토이 객체 md5 4범주(테이블 10·컬럼 40·정책 22·함수 3) 모두 불변. 이력 22건. 조회는 `begin transaction read only` 안에서 하고 쓰기 시도가 25006 으로 거부되는 것까지 확인.
 
 ### 이후 (개념 초안 — 진행하며 확정, 모두 `ssong_` 접두어)
 - `ssong_profiles` 확장: 현재 레벨, 환경설정(테마, 효과음)

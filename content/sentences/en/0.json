@@ -335,6 +335,168 @@
         "daily",
         "travel"
       ]
+    },
+    {
+      "key": "sen-en-0-41",
+      "sentence": "I have a new ball.",
+      "translation": "저는 새 공이 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-42",
+      "sentence": "The cake is on the plate.",
+      "translation": "케이크가 접시에 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-43",
+      "sentence": "My son likes milk.",
+      "translation": "제 아들은 우유를 좋아해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-44",
+      "sentence": "The duck is in the lake.",
+      "translation": "오리가 호수에 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-45",
+      "sentence": "Please give me a spoon.",
+      "translation": "숟가락을 주세요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-0-46",
+      "sentence": "The pig eats a potato.",
+      "translation": "돼지가 감자를 먹어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-47",
+      "sentence": "My daughter can swim.",
+      "translation": "제 딸은 수영할 수 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-48",
+      "sentence": "We dance and laugh.",
+      "translation": "우리는 춤추고 웃어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-49",
+      "sentence": "The floor is very cold.",
+      "translation": "바닥이 아주 차가워요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-50",
+      "sentence": "I want some tea.",
+      "translation": "저는 차를 좀 원해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-51",
+      "sentence": "The monkey is funny.",
+      "translation": "그 원숭이는 웃겨요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-52",
+      "sentence": "Put the toy in the box.",
+      "translation": "장난감을 상자에 넣으세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-53",
+      "sentence": "The grass is green and soft.",
+      "translation": "풀은 초록색이고 부드러워요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-54",
+      "sentence": "My coat is black.",
+      "translation": "제 외투는 검은색이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-55",
+      "sentence": "I need a towel.",
+      "translation": "저는 수건이 필요해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-0-56",
+      "sentence": "The lion is not here.",
+      "translation": "사자는 여기에 없어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-57",
+      "sentence": "Her ring is very pretty.",
+      "translation": "그녀의 반지는 아주 예뻐요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-58",
+      "sentence": "Birds sit on the roof.",
+      "translation": "새들이 지붕에 앉아 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-59",
+      "sentence": "I like cheese and bread.",
+      "translation": "저는 치즈와 빵을 좋아해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-60",
+      "sentence": "The horse is very fast.",
+      "translation": "그 말은 아주 빨라요.",
+      "tracks": [
+        "daily"
+      ]
     }
   ]
 }

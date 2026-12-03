@@ -368,6 +368,178 @@
         "daily",
         "business"
       ]
+    },
+    {
+      "key": "sen-en-3-41",
+      "sentence": "We explore the old market whenever we visit this city.",
+      "translation": "우리는 이 도시에 올 때마다 오래된 시장을 탐험해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-3-42",
+      "sentence": "Our guide explained the history of the ancient temple.",
+      "translation": "우리 안내인이 그 고대 사원의 역사를 설명했어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-3-43",
+      "sentence": "Please inform the manager about any change in our schedule.",
+      "translation": "우리 일정의 어떤 변경이든 관리자에게 알려 주세요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-3-44",
+      "sentence": "The team estimates the total cost before they begin.",
+      "translation": "그 팀은 시작하기 전에 전체 비용을 추정해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-3-45",
+      "sentence": "I focus on the main idea when I read a long passage.",
+      "translation": "저는 긴 지문을 읽을 때 핵심 생각에 집중해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-3-46",
+      "sentence": "Her solution saved the company a great deal of money.",
+      "translation": "그녀의 해결책이 회사의 많은 돈을 아껴 줬어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-3-47",
+      "sentence": "We crossed the border early in the morning.",
+      "translation": "우리는 아침 일찍 국경을 넘었어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-3-48",
+      "sentence": "Daily exercise is essential for a healthy life.",
+      "translation": "매일의 운동은 건강한 삶에 필수적이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-49",
+      "sentence": "The purpose of this survey is to improve our service.",
+      "translation": "이 설문 조사의 목적은 우리 서비스를 향상시키는 거예요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-3-50",
+      "sentence": "Can you define this word with a simple example?",
+      "translation": "이 단어를 간단한 예시로 정의할 수 있어요?",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-3-51",
+      "sentence": "The landscape changes completely during the rainy season.",
+      "translation": "그 풍경은 비 오는 계절에 완전히 바뀌어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-3-52",
+      "sentence": "I did not recognize my old neighborhood after ten years.",
+      "translation": "십 년 만에 저는 옛 동네를 알아보지 못했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-53",
+      "sentence": "Please adjust the mirror before you drive away.",
+      "translation": "떠나기 전에 거울을 조정해 주세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-54",
+      "sentence": "He apologized for the mistake and fixed it immediately.",
+      "translation": "그는 실수에 대해 사과하고 즉시 고쳤어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-55",
+      "sentence": "They organize a small festival for the whole village.",
+      "translation": "그들은 마을 전체를 위한 작은 축제를 조직해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-56",
+      "sentence": "This method works better than the previous one.",
+      "translation": "이 방법은 이전 것보다 더 잘 통해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-57",
+      "sentence": "A large crowd waited quietly outside the stadium.",
+      "translation": "많은 군중이 경기장 밖에서 조용히 기다렸어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-58",
+      "sentence": "We purchase our tickets online to avoid long lines.",
+      "translation": "우리는 긴 줄을 피하려고 표를 온라인으로 구매해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-3-59",
+      "sentence": "I appreciate your help with this difficult task.",
+      "translation": "이 어려운 업무를 도와주셔서 고마워요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-3-60",
+      "sentence": "The shop guarantees every repair for one year.",
+      "translation": "그 가게는 모든 수리를 일 년간 보장해요.",
+      "tracks": [
+        "daily"
+      ]
     }
   ]
 }

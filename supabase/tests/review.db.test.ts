@@ -391,7 +391,6 @@ describe("권한·RLS", () => {
     const sid = (await rows("select id from public.ssong_study_sessions limit 1"))[0].id;
     for (const q of [
       "select * from public.ssong_srs_next(0, true, now())",
-      "select public.ssong_build_quiz(array[]::uuid[])",
       "select public.ssong_session_result(gen_random_uuid(), 'ok')",
       "select public.ssong_session_payload(gen_random_uuid(), false)",
       "select * from public.ssong_study_sessions",
@@ -411,10 +410,11 @@ describe("권한·RLS", () => {
       "select relrowsecurity from pg_class where relname in ('ssong_user_words','ssong_study_sessions','ssong_study_logs')",
     );
     expect(rls.map((r) => r.relrowsecurity)).toEqual([true, true, true]);
+    // ssong_build_quiz 는 M2 에서 만들었지만 20261221000000 에서 삭제하므로 점검 목록에서 뺐다 (D-067)
     const defs = await rows(
-      "select proname, prosecdef, proconfig from pg_proc where proname in ('ssong_start_review','ssong_get_dashboard','ssong_submit_answers','ssong_start_session','ssong_build_quiz','ssong_session_result','ssong_session_payload')",
+      "select proname, prosecdef, proconfig from pg_proc where proname in ('ssong_start_review','ssong_get_dashboard','ssong_submit_answers','ssong_start_session','ssong_session_result','ssong_session_payload')",
     );
-    expect(defs).toHaveLength(7);
+    expect(defs).toHaveLength(6);
     for (const d of defs) expect([d.proname, d.prosecdef, d.proconfig]).toEqual([d.proname, true, ['search_path=""']]);
   });
 });

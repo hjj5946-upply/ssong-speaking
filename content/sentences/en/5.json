@@ -439,6 +439,182 @@
         "daily",
         "travel"
       ]
+    },
+    {
+      "key": "sen-en-5-51",
+      "sentence": "The old quarter becomes remarkably vibrant once the evening market opens.",
+      "translation": "저녁 시장이 열리면 그 구시가지는 놀랄 만큼 활기 넘쳐요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-5-52",
+      "sentence": "Taxi fares near the harbor seemed exorbitant to every foreign visitor.",
+      "translation": "항구 근처 택시 요금은 모든 외국 방문객에게 터무니없이 비싸 보였어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-5-53",
+      "sentence": "A wide vista of terraced fields opened beyond the narrow ridge.",
+      "translation": "좁은 능선 너머로 계단식 밭의 넓은 경관이 펼쳐졌어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-5-54",
+      "sentence": "Only a small remnant of the ancient city wall still survives.",
+      "translation": "고대 도시 성벽의 작은 흔적만 아직 살아 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-5-55",
+      "sentence": "The museum holds an eclectic collection gathered over three generations.",
+      "translation": "그 박물관은 세 세대에 걸쳐 모은 다방면의 소장품을 갖고 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-5-56",
+      "sentence": "Please expedite the shipment because the client waits for it abroad.",
+      "translation": "의뢰인이 해외에서 기다리고 있으니 선적을 신속히 처리해 주세요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-5-57",
+      "sentence": "A prudent manager always keeps part of the budget in reserve.",
+      "translation": "신중한 관리자는 늘 예산의 일부를 예비로 남겨 둬요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-5-58",
+      "sentence": "The board reached a unanimous decision after a long and careful debate.",
+      "translation": "이사회는 길고 신중한 토론 끝에 만장일치의 결정에 이르렀어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-5-59",
+      "sentence": "Strong demand in the region gave fresh impetus to the whole plan.",
+      "translation": "그 지역의 강한 수요가 계획 전체에 새 추진력을 줬어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-5-60",
+      "sentence": "Our products pass rigorous quality checks before they leave the factory.",
+      "translation": "우리 제품은 공장을 떠나기 전에 엄정한 품질 검사를 통과해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-5-61",
+      "sentence": "Good writers articulate complex ideas in plain and lucid language.",
+      "translation": "좋은 작가는 복잡한 생각을 평이하고 명료한 말로 또렷하게 표현해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-62",
+      "sentence": "The passage contains an obvious fallacy that careful readers notice quickly.",
+      "translation": "그 지문에는 꼼꼼한 독자가 빠르게 알아차리는 명백한 잘못된 논리가 있어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-63",
+      "sentence": "The poet relies on hyperbole to express an ordinary feeling.",
+      "translation": "그 시인은 평범한 감정을 표현하려고 과장된 표현에 의지해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-64",
+      "sentence": "List the salient points of the argument in your own words.",
+      "translation": "그 논거의 핵심이 되는 요점을 당신의 말로 나열하세요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-65",
+      "sentence": "The final paragraph offers a clear synthesis of both opinions.",
+      "translation": "마지막 문단은 두 의견의 분명한 종합을 제시해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-66",
+      "sentence": "There was a tacit understanding among the readers of the journal.",
+      "translation": "그 학술지 독자들 사이에 암묵적인 이해가 있었어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-67",
+      "sentence": "Her empathy makes difficult conversations much easier for everyone involved.",
+      "translation": "그녀의 공감은 관련된 모두에게 어려운 대화를 훨씬 쉽게 만들어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-68",
+      "sentence": "Early success made the whole team complacent about the remaining work.",
+      "translation": "이른 성공이 팀 전체를 남은 일에 안일하게 만들었어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-69",
+      "sentence": "He remained oblivious to the noise of the crowded street outside.",
+      "translation": "그는 밖의 붐비는 거리 소음을 알아채지 못했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-70",
+      "sentence": "Be wary of offers that seem far too cheap to be genuine.",
+      "translation": "진짜라고 보기에 너무 값싼 제안은 조심하세요.",
+      "tracks": [
+        "daily"
+      ]
     }
   ]
 }

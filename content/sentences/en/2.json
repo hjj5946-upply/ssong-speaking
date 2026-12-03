@@ -354,6 +354,181 @@
       "tracks": [
         "daily"
       ]
+    },
+    {
+      "key": "sen-en-2-41",
+      "sentence": "The museum is free on the first day of each month.",
+      "translation": "그 박물관은 매달 첫날에 무료예요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-42",
+      "sentence": "Could you bring the menu again, please?",
+      "translation": "메뉴를 다시 가져다주시겠어요?",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-43",
+      "sentence": "I had a headache during the whole meeting.",
+      "translation": "저는 회의 내내 두통이 있었어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-44",
+      "sentence": "The pharmacy near the hotel opens early.",
+      "translation": "호텔 근처 약국은 일찍 열어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-45",
+      "sentence": "Our team will discuss the new project tomorrow.",
+      "translation": "우리 팀은 내일 새 프로젝트를 논의할 거예요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-2-46",
+      "sentence": "My boss asked me to print the report.",
+      "translation": "제 상사가 저에게 보고서를 인쇄하라고 했어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-2-47",
+      "sentence": "Please repeat the question more slowly.",
+      "translation": "질문을 더 천천히 반복해 주세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-48",
+      "sentence": "I review new words before every exam.",
+      "translation": "저는 시험 전마다 새 단어를 복습해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-2-49",
+      "sentence": "The waiter recommended fresh fish and warm soup.",
+      "translation": "종업원이 신선한 생선과 따뜻한 수프를 추천했어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-50",
+      "sentence": "We take the subway when the traffic is heavy.",
+      "translation": "교통이 심할 때 우리는 지하철을 타요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-51",
+      "sentence": "Her grade improved after two months of practice.",
+      "translation": "그녀의 성적은 두 달의 연습 후에 올랐어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-2-52",
+      "sentence": "This dictionary explains the meaning very clearly.",
+      "translation": "이 사전은 의미를 아주 분명하게 설명해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-2-53",
+      "sentence": "The festival brings many tourists to our neighborhood.",
+      "translation": "그 축제는 우리 동네에 많은 관광객을 데려와요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-2-54",
+      "sentence": "I need a long rest after this busy season.",
+      "translation": "이 바쁜 계절이 끝나면 긴 휴식이 필요해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-55",
+      "sentence": "He attends a language class twice a week.",
+      "translation": "그는 일주일에 두 번 어학 수업에 참석해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-56",
+      "sentence": "The company moved its office to the city center.",
+      "translation": "그 회사는 사무실을 도시 중심으로 옮겼어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-2-57",
+      "sentence": "Could you explain the reason for the delay?",
+      "translation": "지연의 이유를 설명해 주시겠어요?",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-2-58",
+      "sentence": "My interview starts in the early afternoon.",
+      "translation": "제 면접은 이른 오후에 시작해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-2-59",
+      "sentence": "The dentist told me to avoid sweet snacks.",
+      "translation": "치과 의사가 저에게 단 간식을 피하라고 했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-60",
+      "sentence": "We bought medicine and water at the station.",
+      "translation": "우리는 역에서 약과 물을 샀어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
     }
   ]
 }

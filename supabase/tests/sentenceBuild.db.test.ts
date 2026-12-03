@@ -10,7 +10,14 @@ import { beforeAll, describe, expect, it } from "vitest";
 const MIG_DIR = join(__dirname, "..", "migrations");
 const BUILD = "20261217000000_ssong_sentence_build.sql";
 
-// A: 기본 흐름(daily Lv0), B: 다른 사용자, T: 트랙 부족(business Lv5, 세트 크기보다 적음), P: 미시도 우선(daily Lv1), V: vocab,
+// 기대값은 콘텐츠 파일에서 계산한다 (콘텐츠를 더해도 숫자를 손으로 고치지 않게)
+const CONTENT_DIR = join(__dirname, "..", "..", "content", "sentences", "en");
+const CONTENT = readdirSync(CONTENT_DIR)
+  .filter((f) => f.endsWith(".json"))
+  .sort()
+  .map((f) => JSON.parse(readFileSync(join(CONTENT_DIR, f), "utf8")) as { level: number; sentences: { tracks: string[] }[] });
+
+// A: 기본 흐름(daily Lv0), B: 다른 사용자, T: 트랙 문장 있음(business Lv5), F: 트랙 문장 0개(business Lv1), P: 미시도 우선(daily Lv1), V: vocab,
 // C/D/E: 상한 경계, Y: 어제 XP, S: 말하기 상한 도달, R: 랭킹·대시보드, U: 미응답 마감, X: 이어하기·만료,
 // J: 콘텐츠 없음(ja), N: 설정 없음, W: 기존 단어·말하기 기록
 const U = {
@@ -30,6 +37,7 @@ const U = {
   J: "20202020-0000-4000-8000-000000000014",
   N: "21212121-0000-4000-8000-000000000015",
   W: "22222222-0000-4000-8000-000000000016",
+  F: "23232323-0000-4000-8000-000000000017",
 } as const;
 
 const SETTINGS: Partial<Record<keyof typeof U, [string, string, number]>> = {
@@ -48,6 +56,7 @@ const SETTINGS: Partial<Record<keyof typeof U, [string, string, number]>> = {
   X: ["en", "daily", 4],
   J: ["ja", "daily", 0],
   W: ["en", "daily", 0],
+  F: ["en", "business", 1],
 };
 
 const db = new PGlite();
@@ -296,26 +305,57 @@ describe("시작 ssong_start_build", () => {
     }
   });
 
-  it("트랙 문장이 모자라면 같은 레벨 daily 로 채운다 (business Lv5, 10개 미만)", async () => {
+  // 트랙 문장 수는 콘텐츠를 더하면 늘어나므로 실제 개수로 기대값을 정한다 (말하기 테스트와 같은 방식)
+  it("트랙 문장 수에 따라 같은 레벨 daily 로 채운다 (business Lv5)", async () => {
     const r = await start(U.T);
     expect(r.status).toBe("ok");
     expect(r.items).toHaveLength(10);
-    expect(r.filled_from_daily).toBe(true);
     const business = await rows(
       "select s.id from public.ssong_sentences s join public.ssong_sentence_tracks t on t.sentence_id = s.id where s.level = 5 and t.track = 'business'",
     );
     const n = business.length;
     expect(n).toBeGreaterThan(0);
-    expect(n).toBeLessThan(10);
+    const fromTrack = Math.min(n, 10);
+    expect(r.filled_from_daily).toBe(n < 10);
     const ids = (await storedItems(r.session_id)).map((s) => s.sentence_id);
-    // 트랙 문장이 먼저, 모두 포함
-    expect(new Set(ids.slice(0, n))).toEqual(new Set(business.map((t) => t.id)));
+    const businessIds = new Set(business.map((t) => t.id));
+    // 트랙 문장이 먼저. 모자라면 트랙 문장 전부가 들어간다
+    expect(ids.slice(0, fromTrack).every((id) => businessIds.has(id))).toBe(true);
+    if (n < 10) expect(new Set(ids.slice(0, n))).toEqual(businessIds);
     expect(
       await count(
         "select count(*) c from public.ssong_sentences s where s.id = any($1::uuid[]) and s.level = 5 and exists (select 1 from public.ssong_sentence_tracks t where t.sentence_id = s.id and t.track = 'daily')",
-        [ids.slice(n)],
+        [ids.slice(fromTrack)],
       ),
-    ).toBe(10 - n);
+    ).toBe(10 - fromTrack);
+  });
+
+
+  // 트랙에 문장이 아예 없는 조합(business Lv1)에서는 한 세트 전부를 같은 레벨 daily 로 채운다
+  it("트랙 문장이 없으면 전부 같은 레벨 daily 로 채운다 (business Lv1 = 0개)", async () => {
+    const level = 1;
+    const file = CONTENT.find((f) => f.level === level)!;
+    const inTrack = file.sentences.filter((s) => s.tracks.includes("business")).length;
+    expect(inTrack).toBe(0); // 콘텐츠가 바뀌어 트랙 문장이 생기면 이 테스트를 다시 세워야 한다
+    expect(file.sentences.filter((s) => s.tracks.includes("daily")).length).toBeGreaterThanOrEqual(10);
+    expect(
+      await count(
+        "select count(*) c from public.ssong_sentences s join public.ssong_sentence_tracks t on t.sentence_id = s.id where s.level = $1 and t.track = 'business'",
+        [level],
+      ),
+    ).toBe(inTrack);
+
+    const r = await start(U.F);
+    expect(r.status).toBe("ok");
+    expect(r.items).toHaveLength(10);
+    expect(r.filled_from_daily).toBe(true);
+    const ids = (await storedItems(r.session_id)).map((s) => s.sentence_id);
+    expect(
+      await count(
+        "select count(*) c from public.ssong_sentences s where s.id = any($1::uuid[]) and s.level = $2 and exists (select 1 from public.ssong_sentence_tracks t where t.sentence_id = s.id and t.track = 'daily')",
+        [ids, level],
+      ),
+    ).toBe(10);
   });
 
   it("아직 답하지 않은 문장을 먼저 (daily Lv1 40개 → 4세트가 서로 겹치지 않음)", async () => {
@@ -839,7 +879,6 @@ describe("기존 데이터·제약", () => {
       "public.ssong_build_answer_result(uuid, int, text)",
       "public.ssong_build_result(uuid, text)",
       "public.ssong_streak(uuid, timestamptz)",
-      "public.ssong_build_quiz(uuid[])",
     ]) {
       expect(await priv(fn, "authenticated"), fn).toBe(false);
       expect(await priv(fn, "anon"), fn).toBe(false);
@@ -853,6 +892,8 @@ describe("기존 데이터·제약", () => {
       expect(await priv(fn, "authenticated"), fn).toBe(true);
       expect(await priv(fn, "anon"), fn).toBe(false);
     }
+    // 20261221000000 에서 삭제한 ssong_build_quiz 는 더 이상 없다 (D-067)
+    expect(await one("select to_regprocedure('public.ssong_build_quiz(uuid[])') r")).toEqual({ r: null });
     const tablePriv = async (t: string, role: string, p: string) =>
       (await one("select has_table_privilege($1, $2, $3) p", [role, t, p])).p as boolean;
     for (const p of ["select", "insert", "update", "delete"]) {

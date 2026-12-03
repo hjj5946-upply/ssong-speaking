@@ -1283,6 +1283,542 @@
         "daily",
         "travel"
       ]
+    },
+    {
+      "key": "en-5-vibrant",
+      "word": "vibrant",
+      "meaning": "활기 넘치는",
+      "example": "The old quarter feels vibrant after sunset.",
+      "exampleTranslation": "그 구시가지는 해가 진 뒤 활기 넘쳐요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-palatable",
+      "word": "palatable",
+      "meaning": "입에 맞는",
+      "example": "The local stew was surprisingly palatable.",
+      "exampleTranslation": "현지 스튜는 뜻밖에 입에 맞았어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-exorbitant",
+      "word": "exorbitant",
+      "meaning": "터무니없이 비싼",
+      "example": "Taxi fares near the airport seemed exorbitant.",
+      "exampleTranslation": "공항 근처 택시 요금은 터무니없이 비싸 보였어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-expatriate",
+      "word": "expatriate",
+      "meaning": "해외 거주자",
+      "example": "Every expatriate here speaks two languages.",
+      "exampleTranslation": "여기 모든 해외 거주자는 두 언어를 말해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-pilgrimage",
+      "word": "pilgrimage",
+      "meaning": "순례 여행",
+      "example": "Thousands make this pilgrimage each spring.",
+      "exampleTranslation": "수천 명이 봄마다 이 순례 여행을 해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-vista",
+      "word": "vista",
+      "meaning": "멀리 보이는 경관",
+      "example": "A wide vista opened beyond the ridge.",
+      "exampleTranslation": "능선 너머로 넓은 경관이 펼쳐졌어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-remnant",
+      "word": "remnant",
+      "meaning": "남은 흔적",
+      "example": "Only a remnant of the ancient wall survives.",
+      "exampleTranslation": "고대 성벽의 남은 흔적만 살아 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-eclectic",
+      "word": "eclectic",
+      "meaning": "다방면에서 모은",
+      "example": "The museum holds an eclectic collection.",
+      "exampleTranslation": "그 박물관은 다방면에서 모은 소장품을 갖고 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-traverse",
+      "word": "traverse",
+      "meaning": "가로질러 가다",
+      "example": "We traverse the valley on foot each morning.",
+      "exampleTranslation": "우리는 매일 아침 걸어서 계곡을 가로질러 가요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-quintessential",
+      "word": "quintessential",
+      "meaning": "전형적인",
+      "example": "This village is the quintessential coastal town.",
+      "exampleTranslation": "이곳은 전형적인 해안 마을이에요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-5-expedite",
+      "word": "expedite",
+      "meaning": "신속히 처리하다",
+      "example": "Please expedite the shipment for this client.",
+      "exampleTranslation": "이 의뢰인을 위해 선적을 신속히 처리해 주세요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-prudent",
+      "word": "prudent",
+      "meaning": "신중한",
+      "example": "A prudent manager keeps some budget aside.",
+      "exampleTranslation": "신중한 관리자는 예산을 조금 남겨 둬요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-stringent",
+      "word": "stringent",
+      "meaning": "엄중한",
+      "example": "The factory follows stringent safety rules.",
+      "exampleTranslation": "그 공장은 엄중한 안전 규정을 따라요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-tentative",
+      "word": "tentative",
+      "meaning": "잠정적인",
+      "example": "We set a tentative date for the launch.",
+      "exampleTranslation": "우리는 출시의 잠정적인 날짜를 정했어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-unanimous",
+      "word": "unanimous",
+      "meaning": "만장일치의",
+      "example": "The board reached a unanimous decision.",
+      "exampleTranslation": "이사회는 만장일치의 결정에 이르렀어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-consensus",
+      "word": "consensus",
+      "meaning": "합의",
+      "example": "The team found consensus after a long debate.",
+      "exampleTranslation": "그 팀은 긴 토론 끝에 합의를 찾았어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-impetus",
+      "word": "impetus",
+      "meaning": "추진력",
+      "example": "Strong demand gave fresh impetus to the plan.",
+      "exampleTranslation": "강한 수요가 그 계획에 새 추진력을 줬어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-curtail",
+      "word": "curtail",
+      "meaning": "단축시키다",
+      "example": "The firm had to curtail overtime hours.",
+      "exampleTranslation": "그 회사는 초과 근무 시간을 단축시켜야 했어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-relinquish",
+      "word": "relinquish",
+      "meaning": "내놓다",
+      "example": "He agreed to relinquish his old title.",
+      "exampleTranslation": "그는 자신의 옛 직함을 내놓기로 동의했어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-negligent",
+      "word": "negligent",
+      "meaning": "태만한",
+      "example": "The report called the supplier negligent.",
+      "exampleTranslation": "보고서는 그 공급업체를 태만하다고 했어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-rigorous",
+      "word": "rigorous",
+      "meaning": "엄정한",
+      "example": "Our product passes rigorous quality checks.",
+      "exampleTranslation": "우리 제품은 엄정한 품질 검사를 통과해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-robust",
+      "word": "robust",
+      "meaning": "튼튼한",
+      "example": "The system remains robust under heavy use.",
+      "exampleTranslation": "그 체계는 사용량이 많아도 튼튼하게 버텨요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-proficient",
+      "word": "proficient",
+      "meaning": "능숙한",
+      "example": "She is proficient in three languages.",
+      "exampleTranslation": "그녀는 세 언어에 능숙해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-5-articulate",
+      "word": "articulate",
+      "meaning": "또렷하게 표현하다",
+      "example": "Good writers articulate complex ideas plainly.",
+      "exampleTranslation": "좋은 작가는 복잡한 생각을 또렷하게 표현해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-cogent",
+      "word": "cogent",
+      "meaning": "설득력 있는",
+      "example": "The essay offers a cogent argument.",
+      "exampleTranslation": "그 글은 설득력 있는 논거를 제시해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-fallacy",
+      "word": "fallacy",
+      "meaning": "잘못된 논리",
+      "example": "The passage contains an obvious fallacy.",
+      "exampleTranslation": "그 지문에는 명백한 잘못된 논리가 있어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-hyperbole",
+      "word": "hyperbole",
+      "meaning": "과장된 표현",
+      "example": "The poet relies on hyperbole throughout.",
+      "exampleTranslation": "그 시인은 전반에 과장된 표현에 의지해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-euphemism",
+      "word": "euphemism",
+      "meaning": "완곡한 표현",
+      "example": "The writer chose a gentle euphemism.",
+      "exampleTranslation": "그 작가는 부드러운 완곡한 표현을 골랐어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-rhetoric",
+      "word": "rhetoric",
+      "meaning": "수사법",
+      "example": "Classical rhetoric still shapes modern speeches.",
+      "exampleTranslation": "고전 수사법은 여전히 현대 연설을 형성해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-synthesis",
+      "word": "synthesis",
+      "meaning": "종합",
+      "example": "The final paragraph offers a clear synthesis.",
+      "exampleTranslation": "마지막 문단이 분명한 종합을 제시해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-tacit",
+      "word": "tacit",
+      "meaning": "암묵적인",
+      "example": "There was a tacit agreement among readers.",
+      "exampleTranslation": "독자들 사이에 암묵적인 동의가 있었어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-salient",
+      "word": "salient",
+      "meaning": "핵심이 되는",
+      "example": "List the salient points of the passage.",
+      "exampleTranslation": "지문의 핵심이 되는 요점을 나열하세요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-exhaustive",
+      "word": "exhaustive",
+      "meaning": "빠짐없이 철저한",
+      "example": "The appendix gives an exhaustive list.",
+      "exampleTranslation": "부록이 빠짐없이 철저한 목록을 제공해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-elicit",
+      "word": "elicit",
+      "meaning": "끌어내다",
+      "example": "The question aims to elicit a short answer.",
+      "exampleTranslation": "그 질문은 짧은 답을 끌어내려고 해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-ponder",
+      "word": "ponder",
+      "meaning": "깊이 생각하다",
+      "example": "Readers should ponder the final question.",
+      "exampleTranslation": "독자는 마지막 질문을 깊이 생각해야 해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-lucid",
+      "word": "lucid",
+      "meaning": "명료한",
+      "example": "His explanation was unusually lucid.",
+      "exampleTranslation": "그의 설명은 유난히 명료했어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-5-adamant",
+      "word": "adamant",
+      "meaning": "단호한",
+      "example": "She was adamant about leaving early.",
+      "exampleTranslation": "그녀는 일찍 떠나는 것에 단호했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-aesthetic",
+      "word": "aesthetic",
+      "meaning": "미적인",
+      "example": "The house has a simple aesthetic appeal.",
+      "exampleTranslation": "그 집은 단순한 미적인 매력이 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-altruistic",
+      "word": "altruistic",
+      "meaning": "이타적인",
+      "example": "His altruistic habits surprise everyone.",
+      "exampleTranslation": "그의 이타적인 습관은 모두를 놀라게 해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-apprehensive",
+      "word": "apprehensive",
+      "meaning": "염려하는",
+      "example": "I felt apprehensive before the long flight.",
+      "exampleTranslation": "긴 항공편 전에 저는 염려했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-benign",
+      "word": "benign",
+      "meaning": "온화한",
+      "example": "The old teacher had a benign manner.",
+      "exampleTranslation": "그 나이 든 선생님은 온화한 태도를 지녔어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-complacent",
+      "word": "complacent",
+      "meaning": "안일한",
+      "example": "Early success made the team complacent.",
+      "exampleTranslation": "이른 성공이 그 팀을 안일하게 만들었어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-conscientious",
+      "word": "conscientious",
+      "meaning": "양심적인",
+      "example": "He is a conscientious and careful worker.",
+      "exampleTranslation": "그는 양심적이고 꼼꼼한 일꾼이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-empathy",
+      "word": "empathy",
+      "meaning": "공감",
+      "example": "Her empathy makes difficult talks easier.",
+      "exampleTranslation": "그녀의 공감은 어려운 대화를 쉽게 만들어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-futile",
+      "word": "futile",
+      "meaning": "헛된",
+      "example": "Arguing about the weather is futile.",
+      "exampleTranslation": "날씨에 대해 다투는 것은 헛돼요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-hasty",
+      "word": "hasty",
+      "meaning": "성급한",
+      "example": "A hasty answer often causes trouble.",
+      "exampleTranslation": "성급한 답은 흔히 곤란을 일으켜요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-lenient",
+      "word": "lenient",
+      "meaning": "관대한",
+      "example": "Our coach was lenient about small mistakes.",
+      "exampleTranslation": "우리 코치는 작은 실수에 관대했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-oblivious",
+      "word": "oblivious",
+      "meaning": "알아채지 못하는",
+      "example": "He was oblivious to the noise outside.",
+      "exampleTranslation": "그는 밖의 소음을 알아채지 못했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-poignant",
+      "word": "poignant",
+      "meaning": "가슴을 저미는",
+      "example": "The letter held a poignant memory.",
+      "exampleTranslation": "그 편지에는 가슴을 저미는 추억이 담겨 있었어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-5-wary",
+      "word": "wary",
+      "meaning": "조심하는",
+      "example": "Be wary of very cheap offers.",
+      "exampleTranslation": "아주 값싼 제안은 조심하세요.",
+      "tracks": [
+        "daily"
+      ]
     }
   ]
 }

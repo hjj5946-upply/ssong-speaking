@@ -1085,6 +1085,533 @@
         "business",
         "exam"
       ]
+    },
+    {
+      "key": "en-2-recipe",
+      "word": "recipe",
+      "meaning": "조리법",
+      "example": "She follows the recipe carefully.",
+      "exampleTranslation": "그녀는 조리법을 꼼꼼히 따라요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-furniture",
+      "word": "furniture",
+      "meaning": "가구",
+      "example": "The new furniture arrives tomorrow.",
+      "exampleTranslation": "새 가구가 내일 도착해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-neighborhood",
+      "word": "neighborhood",
+      "meaning": "동네",
+      "example": "Our neighborhood has many small shops.",
+      "exampleTranslation": "우리 동네에는 작은 가게가 많아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-holiday",
+      "word": "holiday",
+      "meaning": "휴일",
+      "example": "The office is closed on the holiday.",
+      "exampleTranslation": "사무실은 휴일에 문을 닫아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-vacation",
+      "word": "vacation",
+      "meaning": "휴가",
+      "example": "I plan a short vacation by the sea.",
+      "exampleTranslation": "저는 바다에서 보낼 짧은 휴가를 계획해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-festival",
+      "word": "festival",
+      "meaning": "축제",
+      "example": "The summer festival starts this week.",
+      "exampleTranslation": "여름 축제가 이번 주에 시작해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-museum",
+      "word": "museum",
+      "meaning": "박물관",
+      "example": "The museum opens early on weekends.",
+      "exampleTranslation": "그 박물관은 주말에 일찍 열어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-theater",
+      "word": "theater",
+      "meaning": "극장",
+      "example": "We meet in front of the theater.",
+      "exampleTranslation": "우리는 극장 앞에서 만나요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-stadium",
+      "word": "stadium",
+      "meaning": "경기장",
+      "example": "The stadium was full of people.",
+      "exampleTranslation": "경기장이 사람들로 가득했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-bakery",
+      "word": "bakery",
+      "meaning": "제과점",
+      "example": "The bakery near my house smells wonderful.",
+      "exampleTranslation": "제 집 근처 제과점은 향이 아주 좋아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-pharmacy",
+      "word": "pharmacy",
+      "meaning": "약국",
+      "example": "The pharmacy is open until late.",
+      "exampleTranslation": "그 약국은 늦게까지 열어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-dentist",
+      "word": "dentist",
+      "meaning": "치과 의사",
+      "example": "I have an appointment with the dentist.",
+      "exampleTranslation": "저는 치과 의사와 약속이 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-nurse",
+      "word": "nurse",
+      "meaning": "간호사",
+      "example": "The nurse was very kind to me.",
+      "exampleTranslation": "그 간호사는 저에게 아주 친절했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-waiter",
+      "word": "waiter",
+      "meaning": "종업원",
+      "example": "The waiter brought us fresh bread.",
+      "exampleTranslation": "종업원이 우리에게 갓 구운 빵을 가져왔어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-menu",
+      "word": "menu",
+      "meaning": "메뉴",
+      "example": "Could you show me the menu?",
+      "exampleTranslation": "메뉴를 보여 주시겠어요?",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-dessert",
+      "word": "dessert",
+      "meaning": "후식",
+      "example": "We ordered fruit for dessert.",
+      "exampleTranslation": "우리는 후식으로 과일을 주문했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-snack",
+      "word": "snack",
+      "meaning": "간식",
+      "example": "The children want a small snack.",
+      "exampleTranslation": "아이들이 간단한 간식을 원해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-season",
+      "word": "season",
+      "meaning": "계절",
+      "example": "Autumn is my favorite season.",
+      "exampleTranslation": "가을은 제가 가장 좋아하는 계절이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-exercise",
+      "word": "exercise",
+      "meaning": "운동",
+      "example": "Daily exercise keeps me healthy.",
+      "exampleTranslation": "매일 하는 운동이 저를 건강하게 해 줘요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-medicine",
+      "word": "medicine",
+      "meaning": "약",
+      "example": "Take this medicine after dinner.",
+      "exampleTranslation": "저녁 식사 후에 이 약을 드세요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-2-headache",
+      "word": "headache",
+      "meaning": "두통",
+      "example": "I had a bad headache all morning.",
+      "exampleTranslation": "저는 아침 내내 심한 두통이 있었어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-fever",
+      "word": "fever",
+      "meaning": "발열",
+      "example": "The child has a high fever.",
+      "exampleTranslation": "그 아이는 발열이 심해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-rest",
+      "word": "rest",
+      "meaning": "휴식",
+      "example": "You need a long rest today.",
+      "exampleTranslation": "당신은 오늘 긴 휴식이 필요해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-reason",
+      "word": "reason",
+      "meaning": "이유",
+      "example": "Please tell me the real reason.",
+      "exampleTranslation": "진짜 이유를 말해 주세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-problem",
+      "word": "problem",
+      "meaning": "문제",
+      "example": "We solved the problem together.",
+      "exampleTranslation": "우리는 그 문제를 함께 해결했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-question",
+      "word": "question",
+      "meaning": "질문",
+      "example": "Her question was very clear.",
+      "exampleTranslation": "그녀의 질문은 아주 분명했어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-example",
+      "word": "example",
+      "meaning": "예시",
+      "example": "This example helps me understand.",
+      "exampleTranslation": "이 예시가 제 이해를 도와줘요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-homework",
+      "word": "homework",
+      "meaning": "숙제",
+      "example": "I finish my homework before dinner.",
+      "exampleTranslation": "저는 저녁 식사 전에 숙제를 끝내요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-exam",
+      "word": "exam",
+      "meaning": "시험",
+      "example": "The exam starts at noon.",
+      "exampleTranslation": "그 시험은 정오에 시작해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-grade",
+      "word": "grade",
+      "meaning": "성적",
+      "example": "My grade improved this month.",
+      "exampleTranslation": "제 성적이 이번 달에 올랐어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-dictionary",
+      "word": "dictionary",
+      "meaning": "사전",
+      "example": "I look up new words in a dictionary.",
+      "exampleTranslation": "저는 사전에서 새 단어를 찾아봐요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-notebook",
+      "word": "notebook",
+      "meaning": "공책",
+      "example": "My notebook is full of notes.",
+      "exampleTranslation": "제 공책은 필기로 가득해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-sentence",
+      "word": "sentence",
+      "meaning": "문장",
+      "example": "Please read the sentence aloud.",
+      "exampleTranslation": "그 문장을 소리 내어 읽어 주세요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-grammar",
+      "word": "grammar",
+      "meaning": "문법",
+      "example": "Good grammar makes writing clear.",
+      "exampleTranslation": "좋은 문법은 글을 분명하게 만들어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-meaning",
+      "word": "meaning",
+      "meaning": "의미",
+      "example": "I do not know the meaning of this word.",
+      "exampleTranslation": "저는 이 단어의 의미를 몰라요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-pronounce",
+      "word": "pronounce",
+      "meaning": "발음하다",
+      "example": "Can you pronounce this name slowly?",
+      "exampleTranslation": "이 이름을 천천히 발음해 주시겠어요?",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-translate",
+      "word": "translate",
+      "meaning": "번역하다",
+      "example": "She can translate the letter for us.",
+      "exampleTranslation": "그녀가 우리를 위해 그 편지를 번역할 수 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-repeat",
+      "word": "repeat",
+      "meaning": "반복하다",
+      "example": "Could you repeat the last part?",
+      "exampleTranslation": "마지막 부분을 반복해 주시겠어요?",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-2-review",
+      "word": "review",
+      "meaning": "복습하다",
+      "example": "I review my notes every evening.",
+      "exampleTranslation": "저는 매일 저녁 필기를 복습해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-2-company",
+      "word": "company",
+      "meaning": "회사",
+      "example": "Our company moved to a new building.",
+      "exampleTranslation": "우리 회사는 새 건물로 옮겼어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-boss",
+      "word": "boss",
+      "meaning": "상사",
+      "example": "My boss asked for the report today.",
+      "exampleTranslation": "제 상사가 오늘 보고서를 요청했어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-team",
+      "word": "team",
+      "meaning": "팀",
+      "example": "Our team finished the work early.",
+      "exampleTranslation": "우리 팀은 일을 일찍 끝냈어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-interview",
+      "word": "interview",
+      "meaning": "면접",
+      "example": "The interview went very well.",
+      "exampleTranslation": "면접이 아주 잘 되었어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-project",
+      "word": "project",
+      "meaning": "프로젝트",
+      "example": "The new project begins next month.",
+      "exampleTranslation": "새 프로젝트가 다음 달에 시작해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-task",
+      "word": "task",
+      "meaning": "업무",
+      "example": "This task takes about an hour.",
+      "exampleTranslation": "이 업무는 한 시간쯤 걸려요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-print",
+      "word": "print",
+      "meaning": "인쇄하다",
+      "example": "Please print two copies of the file.",
+      "exampleTranslation": "그 파일을 두 부 인쇄해 주세요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-introduce",
+      "word": "introduce",
+      "meaning": "소개하다",
+      "example": "Let me introduce my new colleague.",
+      "exampleTranslation": "제 새 동료를 소개할게요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-attend",
+      "word": "attend",
+      "meaning": "참석하다",
+      "example": "I will attend the meeting tomorrow.",
+      "exampleTranslation": "저는 내일 회의에 참석할 거예요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-discuss",
+      "word": "discuss",
+      "meaning": "논의하다",
+      "example": "We discuss the price in the afternoon.",
+      "exampleTranslation": "우리는 오후에 가격을 논의해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-2-subway",
+      "word": "subway",
+      "meaning": "지하철",
+      "example": "The subway is faster than the bus.",
+      "exampleTranslation": "지하철이 버스보다 빨라요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
     }
   ]
 }

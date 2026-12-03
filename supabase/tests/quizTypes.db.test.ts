@@ -73,18 +73,23 @@ beforeAll(async () => {
     ]);
   }
 
-  // E: 퀴즈 유형 이전 형식(type 없는) 문제로 만든 미제출 새 단어 세션
+  await db.exec(sql(QT));
+
+  // E: 퀴즈 유형 이전 형식(type 없는) 문제로 만든 미제출 새 단어 세션.
+  // 옛 ssong_build_quiz 는 삭제되므로(20261221000000) 새 함수로 만든 뒤 type·sentence 키를 떼어 옛 형식을 흉내 낸다.
   const ids = (await rows("select id from public.ssong_words where lang='en' and level=0 order by content_key limit 5")).map(
     (r) => r.id,
   );
   ePending = (
     await one(
-      "insert into public.ssong_study_sessions (user_id, kind, word_ids, quiz, lang, level, purpose) values ($1,'new',$2, public.ssong_build_quiz($2),'en',0,'daily') returning id",
+      `insert into public.ssong_study_sessions (user_id, kind, word_ids, quiz, lang, level, purpose)
+       values ($1,'new',$2,
+         (select jsonb_agg((q - 'type') - 'sentence' order by i)
+            from jsonb_array_elements(public.ssong_build_typed_quiz($1, $2, 'new')) with ordinality as t(q, i)),
+         'en',0,'daily') returning id`,
       [U.E, ids],
     )
   ).id;
-
-  await db.exec(sql(QT));
 }, 60_000);
 
 describe("유형 선택 ssong_pick_quiz_type", () => {

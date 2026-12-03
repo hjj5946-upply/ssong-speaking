@@ -1022,6 +1022,509 @@
         "daily",
         "travel"
       ]
+    },
+    {
+      "key": "en-0-tea",
+      "word": "tea",
+      "meaning": "차",
+      "example": "I drink tea in the morning.",
+      "exampleTranslation": "저는 아침에 차를 마셔요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-cake",
+      "word": "cake",
+      "meaning": "케이크",
+      "example": "The cake is very sweet.",
+      "exampleTranslation": "그 케이크는 아주 달아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-juice",
+      "word": "juice",
+      "meaning": "주스",
+      "example": "She likes orange juice.",
+      "exampleTranslation": "그녀는 오렌지 주스를 좋아해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-salt",
+      "word": "salt",
+      "meaning": "소금",
+      "example": "Please pass me the salt.",
+      "exampleTranslation": "소금을 건네주세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-sugar",
+      "word": "sugar",
+      "meaning": "설탕",
+      "example": "I put sugar in my tea.",
+      "exampleTranslation": "저는 차에 설탕을 넣어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-cheese",
+      "word": "cheese",
+      "meaning": "치즈",
+      "example": "This bread has cheese on it.",
+      "exampleTranslation": "이 빵에는 치즈가 올라가 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-meat",
+      "word": "meat",
+      "meaning": "고기",
+      "example": "He does not eat meat.",
+      "exampleTranslation": "그는 고기를 먹지 않아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-potato",
+      "word": "potato",
+      "meaning": "감자",
+      "example": "I cook a potato for lunch.",
+      "exampleTranslation": "저는 점심으로 감자를 요리해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-carrot",
+      "word": "carrot",
+      "meaning": "당근",
+      "example": "The rabbit eats a carrot.",
+      "exampleTranslation": "토끼가 당근을 먹어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-onion",
+      "word": "onion",
+      "meaning": "양파",
+      "example": "Please cut the onion.",
+      "exampleTranslation": "양파를 썰어 주세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-banana",
+      "word": "banana",
+      "meaning": "바나나",
+      "example": "I eat a banana every day.",
+      "exampleTranslation": "저는 매일 바나나를 하나 먹어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-grape",
+      "word": "grape",
+      "meaning": "포도",
+      "example": "This grape is very small.",
+      "exampleTranslation": "이 포도는 아주 작아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-lemon",
+      "word": "lemon",
+      "meaning": "레몬",
+      "example": "The lemon is yellow.",
+      "exampleTranslation": "레몬은 노란색이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-candy",
+      "word": "candy",
+      "meaning": "사탕",
+      "example": "The girl wants candy.",
+      "exampleTranslation": "그 소녀는 사탕을 원해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-duck",
+      "word": "duck",
+      "meaning": "오리",
+      "example": "A duck is in the water.",
+      "exampleTranslation": "오리가 물에 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-pig",
+      "word": "pig",
+      "meaning": "돼지",
+      "example": "The pig is big.",
+      "exampleTranslation": "그 돼지는 커요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-cow",
+      "word": "cow",
+      "meaning": "소",
+      "example": "The cow eats grass.",
+      "exampleTranslation": "소가 풀을 먹어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-horse",
+      "word": "horse",
+      "meaning": "말",
+      "example": "The horse runs fast.",
+      "exampleTranslation": "그 말은 빠르게 달려요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-sheep",
+      "word": "sheep",
+      "meaning": "양",
+      "example": "The sheep is white.",
+      "exampleTranslation": "그 양은 흰색이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-rabbit",
+      "word": "rabbit",
+      "meaning": "토끼",
+      "example": "My rabbit is very small.",
+      "exampleTranslation": "제 토끼는 아주 작아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-bear",
+      "word": "bear",
+      "meaning": "곰",
+      "example": "The bear sleeps all winter.",
+      "exampleTranslation": "곰은 겨울 내내 자요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-lion",
+      "word": "lion",
+      "meaning": "사자",
+      "example": "The lion has a big head.",
+      "exampleTranslation": "사자는 머리가 커요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-monkey",
+      "word": "monkey",
+      "meaning": "원숭이",
+      "example": "A monkey sits in the tree.",
+      "exampleTranslation": "원숭이가 나무에 앉아 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-spoon",
+      "word": "spoon",
+      "meaning": "숟가락",
+      "example": "I eat soup with a spoon.",
+      "exampleTranslation": "저는 숟가락으로 수프를 먹어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-fork",
+      "word": "fork",
+      "meaning": "포크",
+      "example": "Put the fork on the table.",
+      "exampleTranslation": "포크를 탁자에 놓으세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-knife",
+      "word": "knife",
+      "meaning": "칼",
+      "example": "This knife is very sharp.",
+      "exampleTranslation": "이 칼은 아주 날카로워요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-plate",
+      "word": "plate",
+      "meaning": "접시",
+      "example": "The plate is on the table.",
+      "exampleTranslation": "접시가 탁자 위에 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-bowl",
+      "word": "bowl",
+      "meaning": "그릇",
+      "example": "I want a bowl of rice.",
+      "exampleTranslation": "저는 밥 한 그릇을 원해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-towel",
+      "word": "towel",
+      "meaning": "수건",
+      "example": "I need a clean towel.",
+      "exampleTranslation": "저는 깨끗한 수건이 필요해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-soap",
+      "word": "soap",
+      "meaning": "비누",
+      "example": "Wash your hands with soap.",
+      "exampleTranslation": "비누로 손을 씻으세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-box",
+      "word": "box",
+      "meaning": "상자",
+      "example": "The box is very heavy.",
+      "exampleTranslation": "그 상자는 아주 무거워요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-ball",
+      "word": "ball",
+      "meaning": "공",
+      "example": "The boy plays with a ball.",
+      "exampleTranslation": "그 소년은 공을 가지고 놀아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-toy",
+      "word": "toy",
+      "meaning": "장난감",
+      "example": "This toy is for my baby.",
+      "exampleTranslation": "이 장난감은 제 아기 거예요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-doll",
+      "word": "doll",
+      "meaning": "인형",
+      "example": "She has a small doll.",
+      "exampleTranslation": "그녀는 작은 인형을 가지고 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-sock",
+      "word": "sock",
+      "meaning": "양말",
+      "example": "I cannot find my sock.",
+      "exampleTranslation": "제 양말을 찾을 수 없어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-coat",
+      "word": "coat",
+      "meaning": "외투",
+      "example": "Wear your coat today.",
+      "exampleTranslation": "오늘은 외투를 입으세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-skirt",
+      "word": "skirt",
+      "meaning": "치마",
+      "example": "Her skirt is blue.",
+      "exampleTranslation": "그녀의 치마는 파란색이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-ring",
+      "word": "ring",
+      "meaning": "반지",
+      "example": "This ring is very old.",
+      "exampleTranslation": "이 반지는 아주 오래되었어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-lamp",
+      "word": "lamp",
+      "meaning": "램프",
+      "example": "I read a book near the lamp.",
+      "exampleTranslation": "저는 램프 옆에서 책을 읽어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-floor",
+      "word": "floor",
+      "meaning": "바닥",
+      "example": "The cat sleeps on the floor.",
+      "exampleTranslation": "고양이가 바닥에서 자요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-wall",
+      "word": "wall",
+      "meaning": "벽",
+      "example": "There is a clock on the wall.",
+      "exampleTranslation": "벽에 시계가 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-grass",
+      "word": "grass",
+      "meaning": "풀",
+      "example": "The grass is green.",
+      "exampleTranslation": "풀은 초록색이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-stone",
+      "word": "stone",
+      "meaning": "돌",
+      "example": "A small stone is in my shoe.",
+      "exampleTranslation": "작은 돌이 제 신발에 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-sand",
+      "word": "sand",
+      "meaning": "모래",
+      "example": "The sand is hot today.",
+      "exampleTranslation": "오늘 모래가 뜨거워요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-son",
+      "word": "son",
+      "meaning": "아들",
+      "example": "My son goes to school.",
+      "exampleTranslation": "제 아들은 학교에 가요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-daughter",
+      "word": "daughter",
+      "meaning": "딸",
+      "example": "Her daughter reads many books.",
+      "exampleTranslation": "그녀의 딸은 책을 많이 읽어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-jump",
+      "word": "jump",
+      "meaning": "뛰어오르다",
+      "example": "The children jump and play.",
+      "exampleTranslation": "아이들이 뛰어오르며 놀아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-swim",
+      "word": "swim",
+      "meaning": "수영하다",
+      "example": "I swim in the sea.",
+      "exampleTranslation": "저는 바다에서 수영해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-0-dance",
+      "word": "dance",
+      "meaning": "춤추다",
+      "example": "They dance to the music.",
+      "exampleTranslation": "그들은 음악에 맞춰 춤을 춰요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-0-laugh",
+      "word": "laugh",
+      "meaning": "웃다",
+      "example": "The babies laugh together.",
+      "exampleTranslation": "아기들이 함께 웃어요.",
+      "tracks": [
+        "daily"
+      ]
     }
   ]
 }

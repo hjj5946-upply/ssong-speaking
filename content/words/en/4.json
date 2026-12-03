@@ -1108,6 +1108,540 @@
         "daily",
         "exam"
       ]
+    },
+    {
+      "key": "en-4-accommodate",
+      "word": "accommodate",
+      "meaning": "수용하다",
+      "example": "This small hotel can accommodate twenty guests.",
+      "exampleTranslation": "이 작은 호텔은 손님 스무 명을 수용할 수 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-4-transit",
+      "word": "transit",
+      "meaning": "환승",
+      "example": "Our transit in the capital lasted three hours.",
+      "exampleTranslation": "수도에서의 환승은 세 시간 걸렸어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-4-terminal",
+      "word": "terminal",
+      "meaning": "터미널",
+      "example": "The bus leaves from the north terminal.",
+      "exampleTranslation": "버스는 북쪽 터미널에서 떠나요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-4-detour",
+      "word": "detour",
+      "meaning": "우회로",
+      "example": "Heavy traffic forced us onto a long detour.",
+      "exampleTranslation": "심한 교통 때문에 우리는 긴 우회로로 가야 했어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-4-vicinity",
+      "word": "vicinity",
+      "meaning": "근처",
+      "example": "Several good restaurants stand in the vicinity.",
+      "exampleTranslation": "좋은 식당 몇 곳이 근처에 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-4-encounter",
+      "word": "encounter",
+      "meaning": "맞닥뜨리다",
+      "example": "Travelers often encounter small delays here.",
+      "exampleTranslation": "여행자들은 여기에서 작은 지연을 자주 맞닥뜨려요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-4-extend",
+      "word": "extend",
+      "meaning": "연장하다",
+      "example": "We decided to extend our stay by two nights.",
+      "exampleTranslation": "우리는 숙박을 이틀 더 연장하기로 했어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-4-restore",
+      "word": "restore",
+      "meaning": "복원하다",
+      "example": "The city plans to restore the ancient gate.",
+      "exampleTranslation": "그 도시는 고대의 문을 복원할 계획이에요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-4-diverse",
+      "word": "diverse",
+      "meaning": "다양한",
+      "example": "This island has a diverse local culture.",
+      "exampleTranslation": "이 섬은 다양한 현지 문화를 가지고 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-4-prominent",
+      "word": "prominent",
+      "meaning": "두드러진",
+      "example": "The tower is the most prominent landmark here.",
+      "exampleTranslation": "그 탑은 여기에서 가장 두드러진 건축물이에요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-4-allocate",
+      "word": "allocate",
+      "meaning": "배분하다",
+      "example": "We allocate the budget by department.",
+      "exampleTranslation": "우리는 예산을 부서별로 배분해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-4-compensate",
+      "word": "compensate",
+      "meaning": "보상하다",
+      "example": "The airline will compensate every delayed passenger.",
+      "exampleTranslation": "항공사가 지연된 모든 승객을 보상할 거예요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-4-delegate",
+      "word": "delegate",
+      "meaning": "위임하다",
+      "example": "A good manager knows how to delegate work.",
+      "exampleTranslation": "좋은 관리자는 일을 위임하는 법을 알아요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-4-deficit",
+      "word": "deficit",
+      "meaning": "적자",
+      "example": "The company reported a small deficit.",
+      "exampleTranslation": "그 회사는 작은 적자를 보고했어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-4-establish",
+      "word": "establish",
+      "meaning": "설립하다",
+      "example": "They want to establish a new branch abroad.",
+      "exampleTranslation": "그들은 해외에 새 지점을 설립하고 싶어 해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-4-exceed",
+      "word": "exceed",
+      "meaning": "초과하다",
+      "example": "Our costs must not exceed the budget.",
+      "exampleTranslation": "우리 비용은 예산을 초과하면 안 돼요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-4-expand",
+      "word": "expand",
+      "meaning": "확장하다",
+      "example": "The firm wants to expand into new markets.",
+      "exampleTranslation": "그 회사는 새 시장으로 확장하고 싶어 해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-4-generate",
+      "word": "generate",
+      "meaning": "생성하다",
+      "example": "This service will generate steady income.",
+      "exampleTranslation": "이 서비스는 꾸준한 수입을 만들어 낼 거예요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-4-initiate",
+      "word": "initiate",
+      "meaning": "착수하다",
+      "example": "The team will initiate the review tomorrow.",
+      "exampleTranslation": "그 팀은 내일 검토에 착수할 거예요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-4-mandatory",
+      "word": "mandatory",
+      "meaning": "의무적인",
+      "example": "Safety training is mandatory for every employee.",
+      "exampleTranslation": "안전 교육은 모든 직원에게 의무적이에요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-4-optimize",
+      "word": "optimize",
+      "meaning": "최적화하다",
+      "example": "We optimize the schedule every quarter.",
+      "exampleTranslation": "우리는 분기마다 일정을 최적화해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-4-outcome",
+      "word": "outcome",
+      "meaning": "성과",
+      "example": "The outcome of the meeting was positive.",
+      "exampleTranslation": "회의의 성과는 긍정적이었어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-4-retain",
+      "word": "retain",
+      "meaning": "계속 유지하다",
+      "example": "The firm hopes to retain its best workers.",
+      "exampleTranslation": "그 회사는 최고의 직원들을 보유하고 싶어 해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-4-adequate",
+      "word": "adequate",
+      "meaning": "적절한",
+      "example": "The light here is adequate for reading.",
+      "exampleTranslation": "여기 조명은 독서에 적절해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-4-appropriate",
+      "word": "appropriate",
+      "meaning": "알맞은",
+      "example": "Choose the most appropriate word for the blank.",
+      "exampleTranslation": "빈칸에 가장 알맞은 단어를 고르세요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-4-aspect",
+      "word": "aspect",
+      "meaning": "측면",
+      "example": "This aspect of the problem needs attention.",
+      "exampleTranslation": "문제의 이 측면은 주의가 필요해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-4-comprehend",
+      "word": "comprehend",
+      "meaning": "이해하다",
+      "example": "Young readers cannot comprehend such a long passage.",
+      "exampleTranslation": "어린 독자는 그렇게 긴 지문을 이해할 수 없어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-4-convey",
+      "word": "convey",
+      "meaning": "전달하다",
+      "example": "The writer tries to convey a simple message.",
+      "exampleTranslation": "그 작가는 단순한 메시지를 전달하려고 해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-4-crucial",
+      "word": "crucial",
+      "meaning": "결정적인",
+      "example": "The last sentence is crucial to the answer.",
+      "exampleTranslation": "마지막 문장이 답에 결정적이에요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-4-distinct",
+      "word": "distinct",
+      "meaning": "뚜렷한",
+      "example": "These two theories have distinct differences.",
+      "exampleTranslation": "이 두 이론은 뚜렷한 차이가 있어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-4-evident",
+      "word": "evident",
+      "meaning": "분명한",
+      "example": "Her careful preparation was evident.",
+      "exampleTranslation": "그녀의 꼼꼼한 준비가 분명했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-4-explicit",
+      "word": "explicit",
+      "meaning": "명시적인",
+      "example": "The question asks for an explicit reason.",
+      "exampleTranslation": "그 질문은 명시적인 이유를 요구해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-4-justify",
+      "word": "justify",
+      "meaning": "정당화하다",
+      "example": "You must justify every choice in the essay.",
+      "exampleTranslation": "당신은 글에서 모든 선택을 정당화해야 해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-4-perceive",
+      "word": "perceive",
+      "meaning": "인식하다",
+      "example": "Readers perceive the tone from small details.",
+      "exampleTranslation": "독자는 작은 세부에서 어조를 인식해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-4-subtle",
+      "word": "subtle",
+      "meaning": "미묘한",
+      "example": "The author uses subtle humor throughout.",
+      "exampleTranslation": "그 작가는 전반에 미묘한 유머를 써요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-4-verify",
+      "word": "verify",
+      "meaning": "검증하다",
+      "example": "Please verify the data before you submit.",
+      "exampleTranslation": "제출하기 전에 자료를 검증해 주세요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-4-abundant",
+      "word": "abundant",
+      "meaning": "풍부한",
+      "example": "Fresh fruit is abundant in this season.",
+      "exampleTranslation": "이 계절에는 신선한 과일이 풍부해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-4-beneficial",
+      "word": "beneficial",
+      "meaning": "유익한",
+      "example": "Regular walking is beneficial for your heart.",
+      "exampleTranslation": "규칙적인 걷기는 심장에 유익해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-4-capable",
+      "word": "capable",
+      "meaning": "유능한",
+      "example": "She is a capable and calm leader.",
+      "exampleTranslation": "그녀는 유능하고 차분한 지도자예요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-4-circumstance",
+      "word": "circumstance",
+      "meaning": "상황",
+      "example": "We changed the plan because of one circumstance.",
+      "exampleTranslation": "우리는 한 가지 상황 때문에 계획을 바꿨어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-4-compromise",
+      "word": "compromise",
+      "meaning": "타협하다",
+      "example": "Both families agreed to compromise.",
+      "exampleTranslation": "두 가족이 타협하기로 동의했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-4-cope",
+      "word": "cope",
+      "meaning": "대처하다",
+      "example": "He learned to cope with sudden change.",
+      "exampleTranslation": "그는 갑작스러운 변화에 대처하는 법을 배웠어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-4-diminish",
+      "word": "diminish",
+      "meaning": "줄어들다",
+      "example": "The noise began to diminish after midnight.",
+      "exampleTranslation": "그 소음은 자정 이후에 줄어들기 시작했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-4-eliminate",
+      "word": "eliminate",
+      "meaning": "제거하다",
+      "example": "We should eliminate every useless step.",
+      "exampleTranslation": "우리는 쓸모없는 단계를 모두 제거해야 해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-4-enhance",
+      "word": "enhance",
+      "meaning": "높이다",
+      "example": "Soft light can enhance the mood of a room.",
+      "exampleTranslation": "부드러운 조명이 방의 분위기를 높일 수 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-4-integrate",
+      "word": "integrate",
+      "meaning": "통합시키다",
+      "example": "The city will integrate the two bus systems.",
+      "exampleTranslation": "그 도시는 두 버스 체계를 통합시킬 거예요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-4-modify",
+      "word": "modify",
+      "meaning": "수정하다",
+      "example": "Please modify the last paragraph slightly.",
+      "exampleTranslation": "마지막 문단을 조금만 수정해 주세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-4-mutual",
+      "word": "mutual",
+      "meaning": "상호의",
+      "example": "Their friendship grew from mutual respect.",
+      "exampleTranslation": "그들의 우정은 서로에 대한 존중에서 자랐어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-4-stable",
+      "word": "stable",
+      "meaning": "안정적인",
+      "example": "His health is stable again.",
+      "exampleTranslation": "그의 건강은 다시 안정적이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-4-widespread",
+      "word": "widespread",
+      "meaning": "널리 퍼진",
+      "example": "The habit is widespread among young people.",
+      "exampleTranslation": "그 습관은 젊은 사람들 사이에 널리 퍼져 있어요.",
+      "tracks": [
+        "daily"
+      ]
     }
   ]
 }

@@ -339,6 +339,171 @@
       "tracks": [
         "daily"
       ]
+    },
+    {
+      "key": "sen-en-1-41",
+      "sentence": "The bridge is over the river.",
+      "translation": "다리가 강 위에 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-42",
+      "sentence": "I put my wallet in my pocket.",
+      "translation": "저는 지갑을 주머니에 넣어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-43",
+      "sentence": "She sends a letter every month.",
+      "translation": "그녀는 매달 편지를 보내요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-44",
+      "sentence": "We climb the hill before breakfast.",
+      "translation": "우리는 아침 식사 전에 언덕을 올라요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-45",
+      "sentence": "The village has one small shop.",
+      "translation": "그 마을에는 작은 가게가 하나 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-46",
+      "sentence": "My office is near the bus stop.",
+      "translation": "제 사무실은 버스 정류장 근처에 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-47",
+      "sentence": "Please carry this basket for me.",
+      "translation": "저를 위해 이 바구니를 들어 주세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-48",
+      "sentence": "The newspaper is on the chair.",
+      "translation": "신문이 의자에 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-49",
+      "sentence": "I always travel with a camera.",
+      "translation": "저는 항상 사진기를 가지고 여행해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-50",
+      "sentence": "He drives slowly in the dark.",
+      "translation": "그는 어두울 때 천천히 운전해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-51",
+      "sentence": "This magazine has beautiful pictures.",
+      "translation": "이 잡지에는 아름다운 사진이 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-52",
+      "sentence": "Can you finish the story today?",
+      "translation": "오늘 그 이야기를 끝낼 수 있어요?",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-53",
+      "sentence": "The water in the lake is warm.",
+      "translation": "호수의 물은 따뜻해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-54",
+      "sentence": "I am thirsty after the game.",
+      "translation": "경기 후에 저는 목말라요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-55",
+      "sentence": "She smiles at every visitor.",
+      "translation": "그녀는 모든 방문객에게 미소 지어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-56",
+      "sentence": "The baby cries in the morning.",
+      "translation": "아기가 아침에 울어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-57",
+      "sentence": "We visit my grandmother every weekend.",
+      "translation": "우리는 주말마다 제 할머니를 방문해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-58",
+      "sentence": "Please open the window now.",
+      "translation": "지금 창문을 열어 주세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-1-59",
+      "sentence": "The island is quiet in winter.",
+      "translation": "그 섬은 겨울에 조용해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-1-60",
+      "sentence": "My jacket is in the car.",
+      "translation": "제 재킷은 자동차에 있어요.",
+      "tracks": [
+        "daily"
+      ]
     }
   ]
 }

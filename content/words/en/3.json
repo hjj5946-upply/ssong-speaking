@@ -1118,6 +1118,532 @@
         "daily",
         "exam"
       ]
+    },
+    {
+      "key": "en-3-apologize",
+      "word": "apologize",
+      "meaning": "사과하다",
+      "example": "He wanted to apologize for the delay.",
+      "exampleTranslation": "그는 지연에 대해 사과하고 싶어 했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-appreciate",
+      "word": "appreciate",
+      "meaning": "고마워하다",
+      "example": "We appreciate your quick reply.",
+      "exampleTranslation": "빠른 답장에 고마워하고 있어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-adjust",
+      "word": "adjust",
+      "meaning": "조정하다",
+      "example": "Please adjust the seat before you drive.",
+      "exampleTranslation": "운전하기 전에 좌석을 조정하세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-attempt",
+      "word": "attempt",
+      "meaning": "시도하다",
+      "example": "She will attempt the harder question first.",
+      "exampleTranslation": "그녀는 더 어려운 질문을 먼저 시도할 거예요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-believe",
+      "word": "believe",
+      "meaning": "믿다",
+      "example": "I believe his story completely.",
+      "exampleTranslation": "저는 그의 이야기를 완전히 믿어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-celebrate",
+      "word": "celebrate",
+      "meaning": "축하하다",
+      "example": "We celebrate the end of the project.",
+      "exampleTranslation": "우리는 프로젝트의 마무리를 축하해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-combine",
+      "word": "combine",
+      "meaning": "결합하다",
+      "example": "The cook likes to combine simple flavors.",
+      "exampleTranslation": "그 요리사는 단순한 맛을 결합하는 것을 좋아해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-communicate",
+      "word": "communicate",
+      "meaning": "소통하다",
+      "example": "Good leaders communicate clearly with everyone.",
+      "exampleTranslation": "좋은 지도자는 모두와 분명하게 소통해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-continue",
+      "word": "continue",
+      "meaning": "계속하다",
+      "example": "Please continue the lesson without me.",
+      "exampleTranslation": "저 없이 수업을 계속해 주세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-create",
+      "word": "create",
+      "meaning": "창조하다",
+      "example": "Artists create something new every day.",
+      "exampleTranslation": "예술가들은 매일 새로운 것을 창조해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-debate",
+      "word": "debate",
+      "meaning": "토론하다",
+      "example": "The students debate the topic politely.",
+      "exampleTranslation": "학생들이 그 주제를 예의 바르게 토론해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-define",
+      "word": "define",
+      "meaning": "정의하다",
+      "example": "Can you define this term simply?",
+      "exampleTranslation": "이 용어를 간단히 정의할 수 있어요?",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-develop",
+      "word": "develop",
+      "meaning": "발전시키다",
+      "example": "They develop new ideas every month.",
+      "exampleTranslation": "그들은 매달 새로운 생각을 발전시켜요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-discover",
+      "word": "discover",
+      "meaning": "발견하다",
+      "example": "We discover small shops on every trip.",
+      "exampleTranslation": "우리는 여행마다 작은 가게를 발견해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-doubt",
+      "word": "doubt",
+      "meaning": "의심하다",
+      "example": "I doubt the price will fall soon.",
+      "exampleTranslation": "저는 가격이 곧 내릴지 의심해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-earn",
+      "word": "earn",
+      "meaning": "벌다",
+      "example": "She wants to earn enough for a trip.",
+      "exampleTranslation": "그녀는 여행 경비를 벌고 싶어 해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-effective",
+      "word": "effective",
+      "meaning": "효과적인",
+      "example": "This method is very effective.",
+      "exampleTranslation": "이 방법은 아주 효과적이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-encourage",
+      "word": "encourage",
+      "meaning": "격려하다",
+      "example": "Teachers encourage shy students gently.",
+      "exampleTranslation": "선생님들은 수줍은 학생들을 부드럽게 격려해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-essential",
+      "word": "essential",
+      "meaning": "필수적인",
+      "example": "Sleep is essential for good health.",
+      "exampleTranslation": "잠은 좋은 건강에 필수적이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-estimate",
+      "word": "estimate",
+      "meaning": "추정하다",
+      "example": "We estimate the cost before we begin.",
+      "exampleTranslation": "우리는 시작하기 전에 비용을 추정해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-examine",
+      "word": "examine",
+      "meaning": "살펴보다",
+      "example": "The doctor will examine your foot.",
+      "exampleTranslation": "의사가 당신의 발을 살펴볼 거예요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-expect",
+      "word": "expect",
+      "meaning": "기대하다",
+      "example": "I expect good weather this weekend.",
+      "exampleTranslation": "저는 이번 주말에 좋은 날씨를 기대해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-explore",
+      "word": "explore",
+      "meaning": "탐험하다",
+      "example": "We explore the old city on foot.",
+      "exampleTranslation": "우리는 걸어서 구시가지를 탐험해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-familiar",
+      "word": "familiar",
+      "meaning": "익숙한",
+      "example": "This street feels familiar to me.",
+      "exampleTranslation": "이 거리는 저에게 익숙하게 느껴져요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-focus",
+      "word": "focus",
+      "meaning": "집중하다",
+      "example": "Please focus on the main idea.",
+      "exampleTranslation": "핵심 생각에 집중해 주세요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-generous",
+      "word": "generous",
+      "meaning": "너그러운",
+      "example": "Our neighbor is generous with her time.",
+      "exampleTranslation": "우리 이웃은 시간을 내 주는 데 너그러워요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-guarantee",
+      "word": "guarantee",
+      "meaning": "보장하다",
+      "example": "The shop will guarantee this repair.",
+      "exampleTranslation": "그 가게는 이 수리를 보장할 거예요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-identify",
+      "word": "identify",
+      "meaning": "식별하다",
+      "example": "Please identify the correct answer quickly.",
+      "exampleTranslation": "정확한 답을 빠르게 식별하세요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-imagine",
+      "word": "imagine",
+      "meaning": "상상하다",
+      "example": "Try to imagine a quiet beach.",
+      "exampleTranslation": "조용한 해변을 상상해 보세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-immediate",
+      "word": "immediate",
+      "meaning": "즉각적인",
+      "example": "The manager asked for an immediate answer.",
+      "exampleTranslation": "관리자가 즉각적인 답을 요청했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-indicate",
+      "word": "indicate",
+      "meaning": "나타내다",
+      "example": "These numbers indicate a clear trend.",
+      "exampleTranslation": "이 수치는 분명한 동향을 나타내요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-inform",
+      "word": "inform",
+      "meaning": "알리다",
+      "example": "Please inform me about any change.",
+      "exampleTranslation": "어떤 변경이든 저에게 알려 주세요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-maintain",
+      "word": "maintain",
+      "meaning": "유지하다",
+      "example": "It is hard to maintain an old house.",
+      "exampleTranslation": "오래된 집을 유지하기는 어려워요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-measure",
+      "word": "measure",
+      "meaning": "측정하다",
+      "example": "We measure the room before buying furniture.",
+      "exampleTranslation": "우리는 가구를 사기 전에 방을 측정해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-method",
+      "word": "method",
+      "meaning": "방법",
+      "example": "Her study method works very well.",
+      "exampleTranslation": "그녀의 공부 방법은 아주 잘 통해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-organize",
+      "word": "organize",
+      "meaning": "조직하다",
+      "example": "They organize a small festival every year.",
+      "exampleTranslation": "그들은 매년 작은 축제를 조직해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-prevent",
+      "word": "prevent",
+      "meaning": "예방하다",
+      "example": "Warm clothes prevent a bad cold.",
+      "exampleTranslation": "따뜻한 옷이 심한 감기를 예방해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-previous",
+      "word": "previous",
+      "meaning": "이전의",
+      "example": "My previous phone was much slower.",
+      "exampleTranslation": "제 이전의 전화기는 훨씬 느렸어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-process",
+      "word": "process",
+      "meaning": "과정",
+      "example": "The whole process takes two weeks.",
+      "exampleTranslation": "전체 과정은 두 주가 걸려요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-purchase",
+      "word": "purchase",
+      "meaning": "구매하다",
+      "example": "I purchase my ticket online.",
+      "exampleTranslation": "저는 표를 온라인으로 구매해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-purpose",
+      "word": "purpose",
+      "meaning": "목적",
+      "example": "The purpose of this meeting is clear.",
+      "exampleTranslation": "이 회의의 목적은 분명해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-realize",
+      "word": "realize",
+      "meaning": "깨닫다",
+      "example": "I realize my mistake now.",
+      "exampleTranslation": "저는 이제 제 실수를 깨달아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "en-3-recognize",
+      "word": "recognize",
+      "meaning": "알아보다",
+      "example": "I did not recognize the old station.",
+      "exampleTranslation": "저는 그 오래된 역을 알아보지 못했어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-similar",
+      "word": "similar",
+      "meaning": "비슷한",
+      "example": "These two words have similar meanings.",
+      "exampleTranslation": "이 두 단어는 비슷한 의미를 가져요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "en-3-solution",
+      "word": "solution",
+      "meaning": "해결책",
+      "example": "Her solution saved us much time.",
+      "exampleTranslation": "그녀의 해결책이 우리의 시간을 많이 아껴 줬어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "en-3-landscape",
+      "word": "landscape",
+      "meaning": "풍경",
+      "example": "The landscape here changes with the season.",
+      "exampleTranslation": "여기 풍경은 계절에 따라 바뀌어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-border",
+      "word": "border",
+      "meaning": "국경",
+      "example": "We crossed the border by bus.",
+      "exampleTranslation": "우리는 버스로 국경을 넘었어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-route",
+      "word": "route",
+      "meaning": "경로",
+      "example": "This route is shorter than the main road.",
+      "exampleTranslation": "이 경로는 주요 도로보다 짧아요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-guide",
+      "word": "guide",
+      "meaning": "안내원",
+      "example": "Our guide spoke slowly and clearly.",
+      "exampleTranslation": "우리 안내인은 천천히 분명하게 말했어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "en-3-crowd",
+      "word": "crowd",
+      "meaning": "군중",
+      "example": "A large crowd waited at the gate.",
+      "exampleTranslation": "많은 군중이 문에서 기다렸어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
     }
   ]
 }

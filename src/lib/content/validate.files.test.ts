@@ -32,10 +32,11 @@ describe("콘텐츠 파일 (영어)", () => {
     for (const f of sentences) expect(f.data.sentences.length).toBeGreaterThanOrEqual(MIN_SENTENCES_PER_LEVEL);
   });
 
-  it("Lv5 여행 트랙 단어 25개, 문장 14개", () => {
+  // 개수는 콘텐츠를 더할 때마다 늘어나므로 최소치로 본다 (M5-A 3차 투입 시점 값이 하한)
+  it("Lv5 여행 트랙 단어·문장이 충분히 있다", () => {
     const lv5 = words[5]!.data.words as { tracks: string[] }[];
-    expect(lv5.filter((w) => w.tracks.includes("travel"))).toHaveLength(25);
+    expect(lv5.filter((w) => w.tracks.includes("travel")).length).toBeGreaterThanOrEqual(25);
     const lv5Sentences = sentences[5]!.data.sentences as { tracks: string[] }[];
-    expect(lv5Sentences.filter((s) => s.tracks.includes("travel"))).toHaveLength(14);
+    expect(lv5Sentences.filter((s) => s.tracks.includes("travel")).length).toBeGreaterThanOrEqual(14);
   });
 });

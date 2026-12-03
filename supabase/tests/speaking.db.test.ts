@@ -22,7 +22,7 @@ const EXPECTED_SENTENCES = CONTENT.reduce((n, f) => n + f.sentences.length, 0);
 const EXPECTED_TRACKS = CONTENT.reduce((n, f) => n + f.sentences.reduce((m, s) => m + s.tracks.length, 0), 0);
 const EXPECTED_PER_LEVEL = CONTENT.map((f) => f.sentences.length);
 
-// A: 기본 흐름(daily Lv0), B: 다른 사용자, T: 트랙 부족(business Lv5), P: 미시도 우선(daily Lv1), V: vocab,
+// A: 기본 흐름(daily Lv0), B: 다른 사용자, T: 트랙 문장 있음(business Lv5), F: 트랙 문장 0개(business Lv1), P: 미시도 우선(daily Lv1), V: vocab,
 // C: 상한, Y: 어제 XP, J: 콘텐츠 없음(ja), N: 설정 없음, R: 랭킹·대시보드·출석, W: 기존 단어 학습 기록
 const U = {
   A: "aaaaaaaa-0000-4000-8000-000000000001",
@@ -36,6 +36,7 @@ const U = {
   N: "17171717-0000-4000-8000-000000000009",
   R: "18181818-0000-4000-8000-000000000010",
   W: "19191919-0000-4000-8000-000000000011",
+  F: "1a1a1a1a-0000-4000-8000-000000000012",
 } as const;
 
 const SETTINGS: Partial<Record<keyof typeof U, [string, string, number]>> = {
@@ -49,6 +50,7 @@ const SETTINGS: Partial<Record<keyof typeof U, [string, string, number]>> = {
   J: ["ja", "daily", 0],
   R: ["en", "business", 2],
   W: ["en", "daily", 0],
+  F: ["en", "business", 1],
 };
 
 const db = new PGlite();
@@ -228,24 +230,60 @@ describe("말하기 시작 ssong_start_speaking", () => {
     expect(again.sentences).toEqual(r.sentences);
   });
 
-  it("트랙 문장이 모자라면 같은 레벨 daily 로 채운다 (business Lv5 = 8개)", async () => {
+  // 트랙 문장 수는 콘텐츠를 더하면 늘어나므로 실제 개수로 기대값을 정한다
+  // (트랙이 한 세트(10개)를 못 채우면 같은 레벨 daily 로 채우고 filled_from_daily 가 참)
+  it("트랙 문장 수에 따라 같은 레벨 daily 로 채운다 (business Lv5)", async () => {
     const r = await start(U.T);
     expect(r.status).toBe("ok");
     expect(r.sentences).toHaveLength(10);
-    expect(r.filled_from_daily).toBe(true);
     const business = await rows(
       "select s.id from public.ssong_sentences s join public.ssong_sentence_tracks t on t.sentence_id = s.id where s.level = 5 and t.track = 'business'",
     );
-    expect(business).toHaveLength(8);
+    const n = business.length;
+    expect(n).toBeGreaterThan(0);
+    const fromTrack = Math.min(n, 10);
+    expect(r.filled_from_daily).toBe(n < 10);
     const ids = r.sentences.map((s: any) => s.id);
-    // 트랙 문장이 먼저, 모두 포함
-    expect(new Set(ids.slice(0, 8))).toEqual(new Set(business.map((t) => t.id)));
+    const businessIds = new Set(business.map((t) => t.id));
+    // 트랙 문장이 먼저. 모자라면 트랙 문장 전부가 들어간다
+    expect(ids.slice(0, fromTrack).every((id: string) => businessIds.has(id))).toBe(true);
+    if (n < 10) expect(new Set(ids.slice(0, n))).toEqual(businessIds);
     expect(
       await count(
         "select count(*) c from public.ssong_sentences s where s.id = any($1::uuid[]) and s.level = 5 and exists (select 1 from public.ssong_sentence_tracks t where t.sentence_id = s.id and t.track = 'daily')",
-        [ids.slice(8)],
+        [ids.slice(fromTrack)],
       ),
-    ).toBe(2);
+    ).toBe(10 - fromTrack);
+  });
+
+
+  // 트랙에 문장이 아예 없는 조합(business Lv1)에서는 한 세트 전부를 같은 레벨 daily 로 채운다
+  it("트랙 문장이 없으면 전부 같은 레벨 daily 로 채운다 (business Lv1 = 0개)", async () => {
+    const level = 1;
+    const file = CONTENT.find((f) => f.level === level)!;
+    const inTrack = file.sentences.filter((s) => s.tracks.includes("business")).length;
+    const inDaily = file.sentences.filter((s) => s.tracks.includes("daily")).length;
+    expect(inTrack).toBe(0); // 콘텐츠가 바뀌어 트랙 문장이 생기면 이 테스트를 다시 세워야 한다
+    expect(inDaily).toBeGreaterThanOrEqual(10);
+    expect(
+      await count(
+        "select count(*) c from public.ssong_sentences s join public.ssong_sentence_tracks t on t.sentence_id = s.id where s.level = $1 and t.track = 'business'",
+        [level],
+      ),
+    ).toBe(inTrack);
+
+    const r = await start(U.F);
+    expect(r.status).toBe("ok");
+    expect(r.sentences).toHaveLength(10);
+    expect(r.filled_from_daily).toBe(true);
+    const ids = r.sentences.map((s: any) => s.id);
+    // 전부 같은 레벨의 daily 문장이다
+    expect(
+      await count(
+        "select count(*) c from public.ssong_sentences s where s.id = any($1::uuid[]) and s.level = $2 and exists (select 1 from public.ssong_sentence_tracks t where t.sentence_id = s.id and t.track = 'daily')",
+        [ids, level],
+      ),
+    ).toBe(10);
   });
 
   it("아직 시도하지 않은 문장을 먼저 (daily Lv1 40개 → 4세트가 서로 겹치지 않음)", async () => {
