@@ -26,6 +26,7 @@
 | SEO·공유 카드: 제목·설명·키워드, 카카오톡 등 OG/트위터 카드, 페이지별 canonical | `src/lib/site.ts`, `src/app/layout.tsx` |
 | 공유 카드 이미지 `public/og.png` (1200×630, `npm run og:image` 로 재생성) | `scripts/gen-og-image.mjs` |
 | `sitemap.xml`, `robots.txt` (공개 페이지만 색인, 로그인 영역 제외) | `src/app/sitemap.ts`, `src/app/robots.ts` |
+| 문장 만들기 `/learn/build/`: 한국어 뜻을 보고 섞인 단어 조각을 순서대로 눌러 문장 완성(서버 판정·XP, 소리 없이 진행) | `src/features/build/`, `src/lib/build/` |
 | 문장 일치율 계산(순수 함수)과 단위 테스트 | `src/lib/similarity/` |
 | GitHub Pages 자동 배포 워크플로 | `.github/workflows/deploy.yml` |
 

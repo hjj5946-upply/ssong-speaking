@@ -21,11 +21,12 @@ import {
 import { AvatarCard, NicknameCard, ProfileHead } from "@/features/profile/ProfileCards";
 import { settingsReturnPath, type SaveSettingsResult } from "@/lib/settings/settings";
 import { SpeakingCard } from "@/features/speaking/SpeakingCard";
+import { BuildCard } from "@/features/build/BuildCard";
 import { SettingsSummaryCard, TodayCard } from "./Home";
 import { useApp } from "./AppShell";
 import { setSoundEnabled, useSoundEnabled, useSoundUnavailable } from "./sound";
 
-// 학습 탭: 카드 2개 — 단어 학습(오늘 학습 수는 서버 집계) / 말하기 연습
+// 학습 탭: 카드 3개 — 단어 학습(오늘 학습 수는 서버 집계) / 말하기 연습 / 문장 만들기
 export function LearnTab() {
   const { user } = useApp();
   const state = useDashboard(user.id);
@@ -35,6 +36,7 @@ export function LearnTab() {
       <DashboardError state={state} />
       <TodayCard title="단어 학습" from="learn" today={state.status === "ready" ? state.dashboard.todayWords : null} />
       <SpeakingCard />
+      <BuildCard />
     </main>
   );
 }

@@ -121,3 +121,13 @@ export function UserIcon(props: SVGProps<SVGSVGElement>) {
     </Svg>
   );
 }
+
+// 문장 만들기: 블록 두 개를 잇는 모양
+export function BlocksIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Svg {...props}>
+      <rect x="3" y="8" width="8" height="8" rx="2" />
+      <rect x="13" y="8" width="8" height="8" rx="2" />
+    </Svg>
+  );
+}

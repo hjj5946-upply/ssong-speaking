@@ -35,7 +35,7 @@ src/
     onboarding/          /onboarding/ 닉네임 가입(자유 가입)
     (app)/               로그인·가입을 마친 사용자 영역(라우트 그룹, URL 에는 안 붙음). layout = AppShell
       home/              /home/ 연속 출석·XP + 오늘의 학습 카드 + 오늘의 복습 + 학습 현황(누적·레벨별) + 12주 잔디 + 내 학습 설정
-      learn/             /learn/ 학습 탭(카드 2개: 단어 학습 / 말하기 연습), learn/session/ 오늘의 학습 세션(탭 숨김), learn/speaking/ 말하기 연습 세션(탭 숨김)
+      learn/             /learn/ 학습 탭(카드 3개: 단어 학습 / 말하기 연습 / 문장 만들기), learn/session/ 오늘의 학습 세션(탭 숨김), learn/speaking/ 말하기 연습 세션(탭 숨김), learn/build/ 문장 만들기 세션(탭 숨김)
       review/            /review/ 복습 탭(대기 수·[복습 시작]), review/session/ 복습 세션(탭 숨김)
       ranking/           /ranking/ 이번 주 친구 랭킹 + 내 친구 코드 + 친구 추가
       me/                /me/ 내 정보(닉네임, 설정 요약, 효과음, 테마, 로그아웃), me/settings/ 학습 설정(첫 설정 겸용)
@@ -54,6 +54,7 @@ src/
     settings/            api.ts — ssong_user_settings 조회, ssong_save_settings RPC 호출
     app/                 AppShell(가드·설정 컨텍스트·하단 탭), Home(오늘의 학습·복습·현황·잔디·설정), pages(학습 탭·복습 탭·내 정보·설정), sound(효과음·XP 획득음)
     learn/               StudySession(새 단어·복습 세션 시작과 상태별 화면), SessionRunner(카드 → 퀴즈(유형별 문제: 뜻 고르기·단어 고르기·예문 빈칸) → 제출 → 서버 판정 결과·다음 복습 예정, 두 종류 공용), StudySettingTag, api(시작·제출 RPC)
+    build/               BuildCard(학습 탭 카드), BuildSession(시작·상태별 화면 → 문항별 조각 조립 → 서버 판정·정답 표시 → 마감 → 결과·XP·상한 안내), api(시작·답변·마감 RPC)
     speaking/            SpeakingCard(학습 탭 카드), SpeakingSession(시작·상태별 화면 → 문장별 듣기·말하기·표시용 추정 점수 → 제출 → 서버 채점 결과·XP·상한 안내, 자기 평가 모드), api(시작·제출 RPC)
     dashboard/           api(ssong_get_dashboard 호출·useDashboard), DashboardCards(연속 출석·XP, 복습 카드, 학습 현황, 12주 잔디)
     ranking/             api(랭킹·친구 코드·친구 추가·친구 삭제 RPC), RankingTab(순위표 = 친구 목록, 줄마다 아바타·[삭제]+확인 팝업, 코드 복사, 코드 입력·상한 안내)
@@ -79,6 +80,7 @@ src/
     basePath.ts          하위 경로 환경변수
     inapp.ts             카카오톡 인앱 판정(user agent), 외부 열기 주소(같은 origin·basePath 아래만 허용), 듣기 불가 문구 + 테스트
     theme.ts             테마 저장·적용, 첫 렌더용 인라인 스크립트
+    build/               session.ts(문장 만들기 시작·답변·마감 응답 해석, 조각 놓기·빼기·확인 활성화, 상한 문구) + 테스트
     similarity/          문장 일치율(순수 함수, 말하기 실험 화면용) + 단위 테스트
     speaking/            score.ts(채점 미리보기: 정규화·LCS 점수, 서버 ssong_speaking_score 와 같은 규칙), scoreVectors.json(서버·화면 공용 테스트 벡터), session.ts(시작·제출 응답 해석, 제출 데이터, 음성 인식 오류 안내, 상한 문구), sentenceSeed.ts + 테스트
     speech/              SpeechProvider 인터페이스, 브라우저 구현(TTS 3초 무응답 → no-response 실패), 진단, 리포트 텍스트 + 테스트
@@ -210,6 +212,24 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
 - 랭킹·오늘 XP·주간 XP: 모든 XP 기록을 더하므로 말하기 XP 가 그대로 포함된다. 잔디(`ssong_get_dashboard` 교체) = 단어 수 + 말하기 문장 수. 응답 필드 모양은 그대로.
 - 문장은 SRS(복습)에 넣지 않는다.
 
+## 문장 만들기 흐름 (M6-A, 적용됨 2026-12-03: `20261217000000_ssong_sentence_build.sql`)
+```
+시작: rpc ssong_start_build() → 말하기와 같은 선정 규칙(목적 트랙 → 모자라면 daily, 문장 만들기 미응답 문장 우선, 12시간 이어하기)
+      문장을 공백으로 나눠 조각(구두점은 붙은 채), 서버가 섞음(서로 다른 조각 2개 이상이면 원래 순서와 다르게)
+      → {session_id, resumed, items[{ord, translation, pieces[{id, text}], answered (+답한 문항만 correct, sentence)}], daily_cap, today_build_xp}
+      정답 문장·정답 순서는 답하기 전에는 응답에 없다(세션 테이블은 RPC 전용)
+답변: rpc ssong_answer_build(session_id, ord, 조각 id 배열) → 순열 검증(아니면 invalid_order, 저장 없음)
+      → 판정: 말하기 정규화(ssong_speaking_words) 단어열 비교 → ssong_build_results 저장 → {correct, sentence, translation}
+      문항당 한 번만(재전송·재답변은 already_answered + 첫 결과), 12시간 지난 세트는 expired, 마감된 세트는 finished
+마감: rpc ssong_finish_build(session_id) → 미응답 문항 오답 기록 → XP(ssong_build_rules: 정답 10, 세트 완료 보너스 20)
+      → 하루 상한 300(KST, 문장 만들기만, ssong_speaking_award 로 보너스 먼저) → ssong_xp_events(kind 'build'·'build_bonus', build_session_id)
+      재마감은 already_finished + 저장된 결과(멱등)
+```
+- 세트 완료 = 모든 문항에 답하고 마감. 보너스·출석 조건(단어 세트: 모든 문항에 답해야 제출되고, 제출하면 정답 수와 무관하게 보너스 20).
+- 출석(`ssong_streak` 교체): 단어 세트 보너스 또는 말하기 제출 또는 문장 만들기 세트 완료(상한으로 XP 0 이어도 출석).
+- 잔디(`ssong_get_dashboard` 교체) = 단어 수 + 말하기 문장 수 + 문장 만들기로 답한 문장 수. 응답 필드 모양은 그대로.
+- 소리를 쓰지 않으므로 카카오톡 인앱에서도 끝까지 된다. 정답 문장 듣기(TTS)만 쓸 수 없으면 비활성.
+
 ## 정적 export 제약 (GitHub Pages)
 사용하지 않는 것: API Routes/Route Handlers, SSR, middleware, 서버 액션, `next/image` 서버 최적화(`images.unoptimized: true` 사용).
 하위 경로 배포: 프로젝트 사이트 주소가 `https://<아이디>.github.io/<저장소명>/`이므로 `NEXT_PUBLIC_BASE_PATH`로 `basePath`/`assetPrefix`를 제어한다. manifest의 `start_url`/`scope`, service worker 경로, 아이콘 경로도 basePath를 따라야 한다.
@@ -331,6 +351,17 @@ interface SpeechProvider {
 - 친구 행 DELETE 는 마이그레이션이 아니라 `ssong_remove_friend` 함수 안에서만 일어난다(마이그레이션 자체는 데이터를 넣거나 지우지 않는다).
 - 동시 추가로 상한을 넘지 않게 두 사람의 `ssong_profiles` 행을 `user_id` 순서로 잠근다(잠금 순서가 같아 교착 없음).
 - 시드: 단어 618개(트랙 연결 1076), 문장 250개(트랙 연결 444). 기존 방식(content_key upsert, 트랙은 추가만).
+
+### 적용됨 (M6-A, 2026-12-03, `supabase/migrations/20261217000000_ssong_sentence_build.sql`)
+| 객체 | 내용 | 접근 |
+|---|---|---|
+| `ssong_build_sessions` | `user_id`, `lang`, `level`, `purpose`, `track`, `filled_from_daily`, `items` jsonb(정답 문장·조각·섞은 순서), `status`(started/submitted), `completed`, `created_at`, `submitted_at` | RLS 켜고 정책 없음, 권한 전부 회수(RPC 전용) |
+| `ssong_build_results` | PK(session_id, ord), `sentence_id`, `user_id`, `answered`, `correct`, `answered_at`, `created_at`. 사용자가 고른 순서는 저장 안 함 | RLS: 본인 행 SELECT만. 쓰기는 RPC로만 |
+| `ssong_xp_events` 변경 | `build_session_id` 추가(FK), 세션 id 세 가지 중 정확히 하나, kind 에 'build'·'build_bonus' 추가, unique(build_session_id, kind) | 기존과 같음 |
+| `ssong_build_rules`, `ssong_build_tokens`, `ssong_build_shuffle` | 규칙 값, 조각 나누기, 섞기(교체 단위) | 내부 전용 |
+| `ssong_build_xp_today`, `ssong_build_payload`, `ssong_build_answer_result`, `ssong_build_result` | 오늘 문장 만들기 XP, 시작·답변·마감 응답 | 내부 전용 |
+| `ssong_start_build()`, `ssong_answer_build(uuid, int, int[])`, `ssong_finish_build(uuid)` | 시작·답변·마감 | authenticated만 |
+| `ssong_streak`·`ssong_get_dashboard` (교체) | 출석에 문장 만들기 세트 완료 포함, 잔디에 문장 만들기 문장 수 포함(인자·응답 모양 동일) | 기존과 같음 |
 
 ### 이후 (개념 초안 — 진행하며 확정, 모두 `ssong_` 접두어)
 - `ssong_profiles` 확장: 현재 레벨, 환경설정(테마, 효과음)

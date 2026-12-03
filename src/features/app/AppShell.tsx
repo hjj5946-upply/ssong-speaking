@@ -119,6 +119,7 @@ function SignedInShell({ user, profile, children }: { user: User; profile: Profi
   const inSession =
     pathname.startsWith("/learn/session/") ||
     pathname.startsWith("/learn/speaking/") ||
+    pathname.startsWith("/learn/build/") ||
     pathname.startsWith("/review/session/");
   const showTabs = !inSession && !needsSettings;
   return (

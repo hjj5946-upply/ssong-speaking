@@ -16,7 +16,7 @@ export type Dashboard = {
   levels: LevelProgress[];
   /** 잔디 첫 날(월요일) */
   grassStart: string;
-  /** 날짜별 학습한 단어 수 + 말하기로 연습한 문장 수 (서버 집계, 0인 날은 없음) */
+  /** 날짜별 학습한 단어 수 + 말하기로 연습한 문장 수 + 문장 만들기로 푼 문장 수 (서버 집계, 0인 날은 없음) */
   grass: Map<string, number>;
   /** XP·연속 출석 (M3). 서버가 보내지 않으면 null */
   effort: Effort | null;

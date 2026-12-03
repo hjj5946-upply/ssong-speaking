@@ -1868,4 +1868,65 @@ button.grass-cell {
 /* 랭킹 줄: 순위 | 아바타+닉네임 | 수치 | 삭제 */
 .ranking-name .avatar {
   margin-right: 2px;
+
+/* 문장 만들기: 뜻 → 내가 만든 문장(위) → 단어 조각(아래). 조각은 한 손 조작 기준 48px 이상, 자연스럽게 줄바꿈 */
+.build-translation {
+  font-size: 22px;
+  font-weight: var(--font-weight-bold);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.build-answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: var(--space-2);
+  min-height: calc(48px * 2 + var(--space-2) + var(--space-3) * 2);
+  padding: var(--space-3);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+/* 정오는 색 외에 아래 결과 글자·아이콘으로도 알린다 */
+.build-answer.is-correct {
+  border-style: solid;
+  border-color: var(--color-correct);
+}
+
+.build-answer.is-wrong {
+  border-style: solid;
+  border-color: var(--color-wrong);
+}
+
+.build-placeholder {
+  align-self: center;
+  margin: 0 auto;
+}
+
+.build-bank {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.piece {
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 var(--space-4);
+  border: 2px solid var(--color-border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 18px;
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.piece:disabled {
+  cursor: default;
 }
