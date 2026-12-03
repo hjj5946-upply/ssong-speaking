@@ -1,11 +1,12 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Avatar } from "@/components/Avatar";
 import { CheckIcon } from "@/components/Icons";
 import { useApp } from "@/features/app/AppShell";
 import { useAuth } from "@/features/auth/AuthProvider";
 import { normalizeNickname, validateNickname, type NicknameProblem } from "@/lib/auth/signup";
+import { RANKING_PUBLIC_NOTICE } from "@/lib/gamification/gamification";
 import {
   AVATAR_LOOKS,
   NICKNAME_RULE_NOTICE,
@@ -14,6 +15,7 @@ import {
   setAvatarMessage,
   type AvatarKey,
 } from "@/lib/profile/profile";
+import { fetchRankingPublic, setRankingPublic } from "@/features/ranking/api";
 import { changeNickname, setAvatar } from "./api";
 
 // 내 정보 상단(아바타 + 닉네임)과 그 아래 변경 흐름.
@@ -129,6 +131,73 @@ export function NicknameCard() {
           닉네임 변경
         </button>
       )}
+    </section>
+  );
+}
+
+/** 전체 랭킹 공개 카드: 스위치를 켜고 끄면 바로 서버에 저장한다. 실패하면 되돌리고 안내한다.
+ *  공개 여부는 앱 전체가 쓰는 프로필 조회에 열을 더하지 않고 전용 RPC 로만 읽는다
+ *  (열이 아직 없는 서버에서 프로필 조회가 깨지면 앱 전체가 열리지 않는다). */
+export function RankingPublicCard() {
+  const [value, setValue] = useState<boolean | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState<Message | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    fetchRankingPublic().then((result) => {
+      if (!alive) return;
+      if (result === "error" || result.status !== "ok") {
+        setMessage({ ok: false, text: "공개 설정을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요." });
+        return;
+      }
+      setValue(result.isPublic);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const toggle = async () => {
+    if (value === null || busy) return;
+    const next = !value;
+    setBusy(true);
+    setMessage(null);
+    setValue(next); // 먼저 바꿔 보여 주고, 실패하면 되돌린다
+    const result = await setRankingPublic(next);
+    setBusy(false);
+    if (result === "error" || result.status !== "ok") {
+      setValue(!next);
+      setMessage({ ok: false, text: "설정을 바꾸지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요." });
+      return;
+    }
+    setValue(result.isPublic);
+    setMessage({ ok: true, text: result.isPublic ? "전체 랭킹에 공개했어요." : "전체 랭킹에서 숨겼어요." });
+  };
+
+  return (
+    <section className="card" aria-labelledby="ranking-public-title">
+      <h2 id="ranking-public-title">전체 랭킹</h2>
+      <div className="pref-row">
+        <span id="ranking-public-label">전체 랭킹에 내 닉네임 공개</span>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={value ?? false}
+          aria-labelledby="ranking-public-label"
+          className="switch"
+          disabled={value === null || busy}
+          onClick={() => void toggle()}
+        >
+          <span className="switch-text">{value === null ? "…" : value ? "켬" : "끔"}</span>
+        </button>
+      </div>
+      <p className="muted small">{RANKING_PUBLIC_NOTICE}</p>
+      {message ? (
+        <p role={message.ok ? "status" : "alert"} className={`notice ${message.ok ? "notice-success" : "notice-error"}`}>
+          {message.text}
+        </p>
+      ) : null}
     </section>
   );
 }

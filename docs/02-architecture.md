@@ -174,7 +174,7 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
 제출: 판정은 그대로(고른 번호 = 저장된 정답 번호). ssong_study_logs.quiz_type 에 실제 유형 저장
 ```
 - 비율(상수는 `ssong_pick_quiz_type` 한 곳): 새 단어 40/30/30(뜻/단어/빈칸), 복습 상자 0~1은 70/15/15, 상자 2 이상은 같은 비율. 빈칸을 만들 수 없는 단어는 빈칸을 빼고 남은 비율로 고른다.
-- 빈칸: 예문에 단어가 철자 그대로(대소문자 무시, 단어 단위) 있을 때만 `____`로 가린다. 활용형은 추정하지 않는다(적용 당시 시드 600개 중 561개 가능, 2026-12-02 실제 DB 기준. 현재 618개 기준 개수는 미확인).
+- 빈칸: 예문에 단어가 철자 그대로(대소문자 무시, 단어 단위) 있을 때만 `____`로 가린다. 활용형은 추정하지 않는다. 실제 DB 기준 **단어 618개 중 579개**가 빈칸을 만들 수 있다(2026-12-03, `ssong_blank_example(example, word) is not null` 인 행 수 = 퀴즈 유형 선택이 쓰는 것과 같은 기준. 레벨별 Lv0 99/100, Lv1 98/100, Lv2 91/100, Lv3 88/100, Lv4 91/100, Lv5 112/118. 예문이 없는 단어는 0개). 적용 당시 600개 시점에는 561개였다.
 - 단어 보기의 오답: 같은 언어의 다른 단어 중 레벨이 가까운 순, 정답과 같은 단어(대소문자 무시)·같은 뜻 단어 제외.
 - 이전 세션(문제에 type 없음)은 서버·화면 모두 meaning_choice 로 처리한다. 화면은 type 없는 응답도 읽으므로 화면을 먼저 배포해도 된다.
 
@@ -185,6 +185,9 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
 홈:     rpc ssong_get_dashboard → + today_xp, week_xp, streak, attended_today
 랭킹:   rpc ssong_get_weekly_ranking → {week_start, friend_count, friend_limit, entries[{rank, nickname, avatar_key, xp, streak, is_me}]}
         (friend_limit 은 M5-A, avatar_key 는 M5-B 에서 추가)
+전체 랭킹: rpc ssong_get_global_ranking → {week_start, total_ranked, entries[{rank, nickname, avatar_key, weekly_xp, streak, is_me}](상위 50),
+        me{rank|null, weekly_xp, streak, nickname, avatar_key, public}}  (M7-A)
+        rpc ssong_get_ranking_public → {public} / rpc ssong_set_ranking_public(bool) → {public}  (M7-A)
 친구:   rpc ssong_get_friend_code(없으면 생성) / rpc ssong_add_friend(code) → ok·invalid_code·self·already_friends·friend_limit·too_many_attempts·…
         rpc ssong_remove_friend(nickname) → ok·not_found (M5-A, 양쪽 행 함께 삭제)
 프로필: rpc ssong_change_nickname(nickname) → ok(+next_change_at)·cooldown(+next_change_at)·invalid_nickname·nickname_taken·same_nickname (M5-B, 7일 1회)
@@ -194,6 +197,7 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
 - XP 값은 `ssong_xp_for` 하나(정답당 10, 세트 보너스 20). 0XP 행은 만들지 않는다. `(session_id, kind)` 유니크.
 - 연속 출석(`ssong_streak`): 출석일 = 세트 보너스 기록이 있는 한국 날짜(M3 당시. M4 에서 말하기 제출, M6-A 에서 문장 만들기 세트 완료가 출석에 더해졌다). 기준일 = 오늘 출석했으면 오늘, 아니면 어제. 기준일부터 거꾸로 빠짐없이 이어진 날 수.
 - 주간 랭킹(`ssong_weekly_ranking`): 이번 주 월 0시(KST, `ssong_week_start`)부터의 XP 합. 정렬 = XP 내림차순 → 마지막 XP 시각 오름차순 → 닉네임. 초기화 작업 없이 기간으로 집계한다(pg_cron 불필요).
+- M7-A 부터 주간 합산·정렬은 공용 내부 함수 `ssong_weekly_rank_rows(user_id[], now)` 한 곳에 있고, 친구 랭킹과 전체 랭킹이 그것을 같이 쓴다(두 화면의 규칙이 어긋날 수 없다).
 - 다른 사용자에게 보이는 값은 닉네임·이번 주 XP·연속 출석뿐(user_id 를 응답에 넣지 않는다). 테이블은 모두 본인 행만 조회.
 - 화면은 XP·연속 출석 필드가 없으면(M3 적용 전 서버) 해당 카드만 숨긴다.
 
@@ -286,13 +290,13 @@ interface SpeechProvider {
 | `ssong_build_sessions` | 20261217000000 | 차단 |
 | `ssong_build_results` | 20261217000000 | 본인 행 SELECT |
 
-### 함수 (50개 = 클라이언트용 18 + 내부 전용 32)
+### 함수 (56개 = 클라이언트용 21 + 내부 전용 35, M7-A 적용 후 기준)
 | 구분 | 함수 |
 |---|---|
-| 클라이언트용(authenticated 만 실행, anon 불가) 18개 | 가입·설정: `ssong_register(text)`, `ssong_save_settings(text, text, int)`, `ssong_redeem_invite(text, text)`(휴면, 호출처 없음) · 단어 학습·복습: `ssong_start_session(int)`, `ssong_start_review(int)`, `ssong_submit_answers(uuid, jsonb)` · 홈: `ssong_get_dashboard()` · 말하기: `ssong_start_speaking()`, `ssong_submit_speaking(uuid, jsonb)` · 문장 만들기: `ssong_start_build()`, `ssong_answer_build(uuid, int, int[])`, `ssong_finish_build(uuid)` · 친구·랭킹: `ssong_get_friend_code()`, `ssong_add_friend(text)`, `ssong_remove_friend(text)`, `ssong_get_weekly_ranking()` · 프로필: `ssong_change_nickname(text)`, `ssong_set_avatar(text)` |
-| 내부 전용(실행 권한 회수) 32개 | 규칙 값(교체 단위): `ssong_xp_for`, `ssong_speaking_rules`, `ssong_build_rules`, `ssong_friend_limit`, `ssong_avatar_keys` · 계산: `ssong_srs_next`, `ssong_week_start`, `ssong_streak`, `ssong_weekly_ranking`, `ssong_speaking_words`, `ssong_speaking_score`, `ssong_speaking_award`, `ssong_speaking_xp_today`, `ssong_build_xp_today`, `ssong_nickname_normalize`, `ssong_nickname_valid`, `ssong_nickname_cooldown` · 문제·조각 만들기: `ssong_build_quiz`(호출처 없음, 삭제 안 함), `ssong_build_typed_quiz`, `ssong_build_question`, `ssong_pick_quiz_type`, `ssong_blank_example`, `ssong_build_tokens`, `ssong_build_shuffle`, `ssong_ensure_friend_code` · 응답 만들기: `ssong_session_payload`, `ssong_session_result`, `ssong_speaking_payload`, `ssong_speaking_result`, `ssong_build_payload`, `ssong_build_answer_result`, `ssong_build_result` |
+| 클라이언트용(authenticated 만 실행, anon 불가) 21개 | 가입·설정: `ssong_register(text)`, `ssong_save_settings(text, text, int)`, `ssong_redeem_invite(text, text)`(휴면, 호출처 없음) · 단어 학습·복습: `ssong_start_session(int)`, `ssong_start_review(int)`, `ssong_submit_answers(uuid, jsonb)` · 홈: `ssong_get_dashboard()` · 말하기: `ssong_start_speaking()`, `ssong_submit_speaking(uuid, jsonb)` · 문장 만들기: `ssong_start_build()`, `ssong_answer_build(uuid, int, int[])`, `ssong_finish_build(uuid)` · 친구·랭킹: `ssong_get_friend_code()`, `ssong_add_friend(text)`, `ssong_remove_friend(text)`, `ssong_get_weekly_ranking()`, `ssong_get_global_ranking()` · 프로필: `ssong_change_nickname(text)`, `ssong_set_avatar(text)`, `ssong_get_ranking_public()`, `ssong_set_ranking_public(boolean)` |
+| 내부 전용(실행 권한 회수) 35개 | 규칙 값(교체 단위): `ssong_xp_for`, `ssong_speaking_rules`, `ssong_build_rules`, `ssong_friend_limit`, `ssong_avatar_keys`, `ssong_global_ranking_size` · 계산: `ssong_srs_next`, `ssong_week_start`, `ssong_streak`, `ssong_weekly_rank_rows`, `ssong_weekly_ranking`, `ssong_global_ranking`, `ssong_speaking_words`, `ssong_speaking_score`, `ssong_speaking_award`, `ssong_speaking_xp_today`, `ssong_build_xp_today`, `ssong_nickname_normalize`, `ssong_nickname_valid`, `ssong_nickname_cooldown` · 문제·조각 만들기: `ssong_build_quiz`(호출처 없음, 삭제 안 함), `ssong_build_typed_quiz`, `ssong_build_question`, `ssong_pick_quiz_type`, `ssong_blank_example`, `ssong_build_tokens`, `ssong_build_shuffle`, `ssong_ensure_friend_code` · 응답 만들기: `ssong_session_payload`, `ssong_session_result`, `ssong_speaking_payload`, `ssong_speaking_result`, `ssong_build_payload`, `ssong_build_answer_result`, `ssong_build_result` |
 
-### 마이그레이션 (18건, 모두 적용됨)
+### 마이그레이션 (19건, 18건 적용됨 + 1건 적용 대기)
 적용일은 이 문서·`docs/03-roadmap.md` 의 적용 기록 기준이다(DB 이력 표에는 적용 시각이 없다).
 
 | 번호 | 내용 | 단계 | 적용일 |
@@ -315,6 +319,7 @@ interface SpeechProvider {
 | 20261215000000 | 문장 시드 2차 (누적 250) | M5-A | 2026-12-02 |
 | 20261216000000 | 닉네임 변경·아바타, 닉네임 규칙 단일 출처 | M5-B | 2026-12-03 |
 | 20261217000000 | 문장 만들기(단어 순서 맞추기) | M6-A | 2026-12-03 |
+| 20261218000000 | 전체 랭킹 + 랭킹 공개 설정 (`ranking_public` 열, 주간 순위 공용 함수) | M7-A | 미적용 (총괄 승인 대기) |
 
 ### XP·상한·출석 요약
 | 활동 | XP (값의 출처) | 하루 상한 (KST) | 출석 |
@@ -433,6 +438,20 @@ interface SpeechProvider {
 | `ssong_build_xp_today`, `ssong_build_payload`, `ssong_build_answer_result`, `ssong_build_result` | 오늘 문장 만들기 XP, 시작·답변·마감 응답 | 내부 전용 |
 | `ssong_start_build()`, `ssong_answer_build(uuid, int, int[])`, `ssong_finish_build(uuid)` | 시작·답변·마감 | authenticated만 |
 | `ssong_streak`·`ssong_get_dashboard` (교체) | 출석에 문장 만들기 세트 완료 포함, 잔디에 문장 만들기 문장 수 포함(인자·응답 모양 동일) | 기존과 같음 |
+
+### 작성됨, 적용 대기 (M7-A, `supabase/migrations/20261218000000_ssong_global_ranking.sql`)
+| 객체 | 내용 | 접근 |
+|---|---|---|
+| `ssong_profiles.ranking_public` 열 추가 | boolean not null default **true**. 전체 랭킹에 내 닉네임·아바타를 보일지. 기존 행은 모두 true 로 채워진다 | 기존과 같음(RLS 본인 행 SELECT, 쓰기는 RPC) |
+| `ssong_global_ranking_size()` | 전체 랭킹 목록 길이 50 (교체 단위) | 내부 전용 |
+| `ssong_weekly_rank_rows(uuid[], timestamptz)` | **주간 합산·정렬의 단일 출처**. 주어진 사용자 집합의 이번 주 XP 합·마지막 XP 시각·순위를 돌려준다. 프로필이 없는 사용자는 빠지고, XP 0 도 행으로 돌려준다(걸러내는 것은 부르는 쪽) | 내부 전용 |
+| `ssong_global_ranking(uuid, timestamptz)` | 공개 사용자 중 XP > 0 인 사람의 상위 50명 + 내 순위. 내 순위는 "공개 사용자 + 나" 집합에서 계산하므로 내가 비공개여도 값이 나오고, 다른 비공개 사용자는 어느 계산에도 들어가지 않는다 | 내부 전용 |
+| `ssong_get_global_ranking()` | 전체 랭킹 RPC | authenticated만 |
+| `ssong_get_ranking_public()`, `ssong_set_ranking_public(boolean)` | 내 공개 여부 읽기·쓰기(본인 행만). 값이 null 이면 invalid_value | authenticated만 |
+| `ssong_weekly_ranking` (교체) | 주간 합산·정렬을 `ssong_weekly_rank_rows` 에 위임. 응답 필드·값·정렬·`friend_count`·`friend_limit` 은 그대로(기존 DB 테스트로 증명) | 내부 전용 |
+- 기존 데이터 변경은 `ranking_public` 기본값 채우기뿐이다(마이그레이션에 UPDATE / DELETE 문이 없다). 공개 여부 변경은 RPC 안에서 본인 행에만 일어난다(D-060 과 같은 해석).
+- 새 테이블은 없다. 앱 전체가 쓰는 프로필 조회에는 `ranking_public` 을 넣지 않는다(D-064) → 화면을 먼저 배포해도 앱이 깨지지 않는다.
+- 전체 랭킹 응답에도 `user_id` 는 넣지 않는다(DB 테스트가 응답 키·값 전체를 훑어 확인한다).
 
 ### 이후 (개념 초안 — 진행하며 확정, 모두 `ssong_` 접두어)
 - `ssong_profiles` 확장: 현재 레벨, 환경설정(테마, 효과음)

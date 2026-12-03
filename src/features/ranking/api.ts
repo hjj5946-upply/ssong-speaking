@@ -2,10 +2,14 @@ import { getSupabase } from "@/lib/supabase/client";
 import {
   parseAddFriend,
   parseFriendCode,
+  parseGlobalRanking,
   parseRanking,
+  parseRankingPublic,
   parseRemoveFriend,
   type AddFriendResult,
   type FriendCodeResult,
+  type GlobalRankingResult,
+  type RankingPublicResult,
   type RankingResult,
   type RemoveFriendResult,
 } from "@/lib/gamification/gamification";
@@ -26,6 +30,21 @@ async function callRpc<T>(name: string, parse: (raw: unknown) => T | null, args?
 
 export function fetchWeeklyRanking(): Promise<RankingResult | "error"> {
   return callRpc("ssong_get_weekly_ranking", parseRanking);
+}
+
+// 전체 랭킹: 공개 필터·상위 N·내 순위까지 서버가 정해서 내려준다
+export function fetchGlobalRanking(): Promise<GlobalRankingResult | "error"> {
+  return callRpc("ssong_get_global_ranking", parseGlobalRanking);
+}
+
+// 공개 여부는 프로필 전역 조회에 열을 더하지 않고 이 RPC 로만 읽는다
+// (열이 아직 없는 서버에서 프로필 조회가 깨지면 앱 전체가 열리지 않는다)
+export function fetchRankingPublic(): Promise<RankingPublicResult | "error"> {
+  return callRpc("ssong_get_ranking_public", parseRankingPublic);
+}
+
+export function setRankingPublic(value: boolean): Promise<RankingPublicResult | "error"> {
+  return callRpc("ssong_set_ranking_public", parseRankingPublic, { p_public: value });
 }
 
 export function fetchFriendCode(): Promise<FriendCodeResult | "error"> {

@@ -18,6 +18,7 @@ import {
   type WeeklyRanking,
 } from "@/lib/gamification/gamification";
 import { addFriend, fetchFriendCode, fetchWeeklyRanking, removeFriend } from "./api";
+import { GlobalRankingCard } from "./GlobalRankingCard";
 
 type Loaded = { key: string; ranking: RankingResult | "error"; code: FriendCodeResult | "error" };
 
@@ -42,9 +43,52 @@ function useRankingData(userId: string) {
   return { loaded, reload };
 }
 
-// 랭킹 탭: 이번 주 순위(나와 친구) + 내 친구 코드 + 친구 코드 입력.
-// 친구가 없으면 코드 안내를 먼저 보여 준다.
+type Scope = "friends" | "global";
+
+const SCOPES = [
+  ["friends", "친구"],
+  ["global", "전체"],
+] as const;
+
+// 랭킹 탭: [친구 | 전체] 전환. 기본은 친구.
+//  - 친구: 이번 주 순위(나와 친구) + 내 친구 코드 + 친구 코드 입력. 친구가 없으면 코드 안내를 먼저 보여 준다.
+//  - 전체: 공개한 사람들의 이번 주 순위 + 내 순위. 친구 추가·삭제는 두지 않는다.
 export function RankingTab() {
+  const [scope, setScope] = useState<Scope>("friends");
+
+  return (
+    <main className="container">
+      <h1>랭킹</h1>
+      <div className="ranking-scope" role="tablist" aria-label="랭킹 범위">
+        {SCOPES.map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            role="tab"
+            id={`ranking-scope-${value}`}
+            aria-selected={scope === value}
+            aria-controls={`ranking-panel-${value}`}
+            className={`ranking-scope-btn${scope === value ? " is-on" : ""}`}
+            onClick={() => setScope(value)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div
+        role="tabpanel"
+        id={`ranking-panel-${scope}`}
+        aria-labelledby={`ranking-scope-${scope}`}
+        className="ranking-panel"
+      >
+        {scope === "friends" ? <FriendsScope /> : <GlobalRankingCard />}
+      </div>
+    </main>
+  );
+}
+
+// 친구 랭킹(M3~M5-A 화면 그대로)
+function FriendsScope() {
   const { user } = useApp();
   const { loaded, reload } = useRankingData(user.id);
   const ranking = loaded?.ranking;
@@ -69,8 +113,7 @@ export function RankingTab() {
   const cards = noFriends ? [intro, codeCard, addCard, rankingCard] : [rankingCard, addCard, codeCard];
 
   return (
-    <main className="container">
-      <h1>랭킹</h1>
+    <>
       {failed ? (
         <div className="stack">
           <p role="alert" className="notice notice-error">
@@ -83,7 +126,7 @@ export function RankingTab() {
       ) : null}
       {loaded === null ? <p className="muted">순위를 불러오는 중…</p> : null}
       {cards}
-    </main>
+    </>
   );
 }
 

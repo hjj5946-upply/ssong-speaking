@@ -18,7 +18,7 @@ import {
   type Level,
   type PurposeId,
 } from "@/lib/onboarding/options";
-import { AvatarCard, NicknameCard, ProfileHead } from "@/features/profile/ProfileCards";
+import { AvatarCard, NicknameCard, ProfileHead, RankingPublicCard } from "@/features/profile/ProfileCards";
 import { settingsReturnPath, type SaveSettingsResult } from "@/lib/settings/settings";
 import { SpeakingCard } from "@/features/speaking/SpeakingCard";
 import { BuildCard } from "@/features/build/BuildCard";
@@ -75,6 +75,7 @@ export function MePage() {
 
       <NicknameCard />
       <AvatarCard />
+      <RankingPublicCard />
       <SettingsSummaryCard />
 
       <section className="card" aria-labelledby="prefs-title">

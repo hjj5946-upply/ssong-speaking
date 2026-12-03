@@ -98,6 +98,149 @@ export function parseRanking(raw: unknown): RankingResult | null {
   };
 }
 
+// ---- 전체 랭킹 (M7-A) ----
+// 공개 사용자 중 이번 주 XP 상위 N 명 + 내 순위. 집계·순위·공개 필터는 모두 서버(ssong_get_global_ranking)가 한다.
+// 응답에는 닉네임·아바타·주간 XP·연속 출석·순위만 들어온다(user_id 없음).
+
+export type GlobalRankingEntry = {
+  rank: number;
+  nickname: string;
+  avatarKey: AvatarKey;
+  weeklyXp: number;
+  streak: number;
+  isMe: boolean;
+};
+
+/** 내 순위. rank 가 null 이면 이번 주 XP 가 없어 순위가 없다 */
+export type GlobalRankingMe = {
+  rank: number | null;
+  weeklyXp: number;
+  streak: number;
+  /** 서버가 주는 내 닉네임. 형식이 어긋나면 null (화면은 내 프로필 닉네임으로 대신한다) */
+  nickname: string | null;
+  avatarKey: AvatarKey;
+  /** 전체 랭킹에 내 닉네임을 공개하는지 */
+  isPublic: boolean;
+};
+
+export type GlobalRanking = {
+  /** 이번 주 월요일 (KST) "YYYY-MM-DD" */
+  weekStart: string;
+  /** 순위가 매겨진 전체 인원(공개 + 이번 주 XP 있음). 목록은 그 중 상위 일부다 */
+  totalRanked: number;
+  entries: GlobalRankingEntry[];
+  me: GlobalRankingMe;
+};
+
+export type GlobalRankingResult =
+  | { status: "ok"; ranking: GlobalRanking }
+  | { status: "not_authenticated" | "not_registered" };
+
+function parseGlobalEntry(raw: unknown): GlobalRankingEntry | null {
+  if (!isRecord(raw)) return null;
+  const { rank, nickname, weekly_xp: weeklyXp, streak, is_me: isMe } = raw;
+  if (!isCount(rank) || rank < 1 || typeof nickname !== "string" || nickname.length === 0) return null;
+  if (!isCount(weeklyXp) || !isCount(streak) || typeof isMe !== "boolean") return null;
+  return { rank, nickname, weeklyXp, streak, isMe, avatarKey: avatarKeyOf(raw.avatar_key) };
+}
+
+function parseGlobalMe(raw: unknown): GlobalRankingMe | null {
+  if (!isRecord(raw)) return null;
+  const { rank, weekly_xp: weeklyXp, streak, nickname, public: isPublic } = raw;
+  if (rank !== null && (!isCount(rank) || rank < 1)) return null;
+  if (!isCount(weeklyXp) || !isCount(streak) || typeof isPublic !== "boolean") return null;
+  return {
+    rank: isCount(rank) ? rank : null,
+    weeklyXp,
+    streak,
+    nickname: typeof nickname === "string" && nickname.length > 0 ? nickname : null,
+    avatarKey: avatarKeyOf(raw.avatar_key),
+    isPublic,
+  };
+}
+
+export function parseGlobalRanking(raw: unknown): GlobalRankingResult | null {
+  if (!isRecord(raw)) return null;
+  const { status } = raw;
+  if (status === "not_authenticated" || status === "not_registered") return { status };
+  if (status !== "ok") return null;
+  const { week_start: weekStart, total_ranked: totalRanked } = raw;
+  if (typeof weekStart !== "string" || dayNumberOf(weekStart) === null || !isCount(totalRanked)) return null;
+  if (!Array.isArray(raw.entries)) return null;
+  const entries = raw.entries.map(parseGlobalEntry);
+  if (!entries.every((e): e is GlobalRankingEntry => e !== null)) return null;
+  if (entries.filter((e) => e.isMe).length > 1) return null;
+  const me = parseGlobalMe(raw.me);
+  if (me === null) return null;
+  return { status: "ok", ranking: { weekStart, totalRanked, entries, me } };
+}
+
+/** 전체 랭킹 화면이 그릴 내용. 목록 밖의 내 줄·빈 상태 판단을 한곳에 모은다 */
+export type GlobalRankingView = {
+  entries: GlobalRankingEntry[];
+  /** 목록(상위 N)에 내가 없을 때 아래에 따로 보여 줄 내 줄. 목록 안에 있거나 순위가 없으면 null */
+  myRow: { rank: number; weeklyXp: number; streak: number; nickname: string; avatarKey: AvatarKey } | null;
+  /** 이번 주 XP 가 없어 순위가 없다 */
+  noXp: boolean;
+  /** 내가 비공개라 다른 사람의 목록에는 내 닉네임이 안 보인다 */
+  hidden: boolean;
+  /** 아직 순위에 오른 사람이 아무도 없다 */
+  empty: boolean;
+};
+
+/** 내 닉네임은 서버 응답을 먼저 쓰고, 없으면 화면이 아는 내 닉네임(fallback)을 쓴다 */
+export function globalRankingView(ranking: GlobalRanking, fallbackNickname: string): GlobalRankingView {
+  const { entries, me } = ranking;
+  const inList = entries.some((entry) => entry.isMe);
+  return {
+    entries,
+    myRow:
+      me.rank === null || inList
+        ? null
+        : {
+            rank: me.rank,
+            weeklyXp: me.weeklyXp,
+            streak: me.streak,
+            nickname: me.nickname ?? fallbackNickname,
+            avatarKey: me.avatarKey,
+          },
+    noXp: me.rank === null,
+    hidden: !me.isPublic,
+    empty: entries.length === 0,
+  };
+}
+
+export type RankingPublicResult =
+  | { status: "ok"; isPublic: boolean }
+  | { status: "not_authenticated" | "not_registered" | "invalid_value" };
+
+const RANKING_PUBLIC_FAIL = new Set<string>(["not_authenticated", "not_registered", "invalid_value"]);
+
+export function parseRankingPublic(raw: unknown): RankingPublicResult | null {
+  if (!isRecord(raw) || typeof raw.status !== "string") return null;
+  if (raw.status === "ok") {
+    return typeof raw.public === "boolean" ? { status: "ok", isPublic: raw.public } : null;
+  }
+  return RANKING_PUBLIC_FAIL.has(raw.status)
+    ? { status: raw.status as Exclude<RankingPublicResult["status"], "ok"> }
+    : null;
+}
+
+/** 전체 랭킹 공개 스위치 설명. 친구 랭킹에는 계속 보인다는 점을 분명히 알린다 */
+export const RANKING_PUBLIC_NOTICE =
+  "끄면 다른 사람의 전체 랭킹에 내 닉네임과 아바타가 보이지 않아요. 친구 랭킹에는 계속 보여요.";
+
+/** 전체 랭킹에서 내가 숨겨져 있을 때의 안내 */
+export const RANKING_HIDDEN_NOTICE = "전체 랭킹에서 내 닉네임이 숨겨져 있어요.";
+
+/** "전체 00명 중" 같은 꼬리말 */
+export function globalRankingFootnote(ranking: Pick<GlobalRanking, "entries" | "totalRanked">): string {
+  const { entries, totalRanked } = ranking;
+  if (totalRanked === 0) return "이번 주에는 아직 순위에 오른 사람이 없어요.";
+  if (entries.length >= totalRanked) return `이번 주 순위에 오른 ${totalRanked}명을 모두 보여 줘요.`;
+  return `이번 주 순위에 오른 ${totalRanked}명 중 상위 ${entries.length}명이에요.`;
+}
+
 /** "11월 30일 (월) ~ 12월 6일 (일)" */
 export function weekRangeLabel(weekStart: string): string {
   const start = dayNumberOf(weekStart);

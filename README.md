@@ -2,7 +2,7 @@
 
 친구·연인과 함께 쓰는 개인용 영어 학습 웹서비스. 듀오링고의 게임화·친구 경쟁과 말해보카의 개인별 어휘·반복 복습(SRS)을 결합해, 재미있게 경쟁하면서 실제 영어 실력을 높이는 것이 목표입니다. 반응이 좋으면 정식 론칭도 염두에 둡니다.
 
-> 현재 상태 (2026-12-03, 커밋 `a72be39` 기준): **M0~M4, M5-A, M5-B, M6-A 구현 완료**. DB 마이그레이션 18건(`20261201000000`~`20261217000000`)이 모두 적용되어 있고, 화면은 GitHub Pages 에 배포되어 있습니다. 실기기 확인·DB 연동 수동 점검은 일부 남아 있습니다(`docs/03-roadmap.md`). 기본 폰트는 메이플스토리 OTF입니다.
+> 현재 상태 (2026-12-03 기준): **M0~M4, M5-A, M5-B, M6-A 구현·적용 완료, M7-A(전체 랭킹) 구현 완료·적용 대기**. DB 마이그레이션 18건(`20261201000000`~`20261217000000`)이 적용되어 있고, M7-A(`20261218000000`)는 총괄 승인 후 적용합니다. 화면은 GitHub Pages 에 배포되어 있습니다. 실기기 확인·DB 연동 수동 점검은 일부 남아 있습니다(`docs/03-roadmap.md`). 기본 폰트는 메이플스토리 OTF입니다.
 >
 > 배포 주소: https://hjj5946-upply.github.io/ssong-speaking/
 
@@ -15,8 +15,9 @@
 | 말하기 연습 | 문장 10개를 듣고 따라 말하기(브라우저 음성 인식). 인식을 쓸 수 없으면 자기 평가. 채점·XP 는 서버, 하루 300 XP 상한 | `src/features/speaking/` |
 | 문장 만들기 | 한국어 뜻을 보고 섞인 단어 조각을 순서대로 눌러 문장 완성. 판정·XP 는 서버, 하루 300 XP 상한(말하기와 별도), 소리 없이도 끝까지 진행 | `src/features/build/` |
 | XP·출석·랭킹 | 세트마다 XP(서버 기록), 연속 출석, 이번 주 친구 랭킹(월요일 0시 KST 초기화) | `src/features/{dashboard,ranking}/` |
+| 전체 랭킹 | 랭킹 탭 [친구 / 전체] 전환. 전체는 공개한 사람 중 이번 주 XP 상위 50명 + 내 순위. 집계·순위는 서버, 친구 랭킹과 같은 규칙 | `src/features/ranking/GlobalRankingCard.tsx` |
 | 친구 | 8자 친구 코드로 추가(요청·수락 없음), 삭제(양쪽 삭제), 인원 상한 30명 | `src/features/ranking/` |
-| 프로필 | 닉네임 변경(7일 1회, 서버 강제), 아바타 프리셋 12종(사진 업로드 없음) | `src/features/profile/`, `src/components/Avatar.tsx` |
+| 프로필 | 닉네임 변경(7일 1회, 서버 강제), 아바타 프리셋 12종(사진 업로드 없음), 전체 랭킹 공개 스위치 | `src/features/profile/`, `src/components/Avatar.tsx` |
 | 인앱 브라우저 대응 | 카카오톡 인앱일 때 안내 띠·외부 브라우저 열기, 듣기(TTS) 불가 시 버튼만 비활성 | `src/features/inapp/`, `src/lib/inapp.ts` |
 
 ## 콘텐츠 현황
@@ -39,7 +40,7 @@
 | 문장 시드 SQL 생성: `content/sentences/{lang}/{level}.json` → `npm run seed:sentences -- --out supabase/migrations/<타임스탬프>_ssong_sentences_seed.sql` (같은 방식) | `scripts/gen-sentence-seed.mjs` |
 | 콘텐츠 집필 규칙 검사: `npm run validate:content` (글자 종류·길이·트랙·전역 유일성·레벨별 개수. `npm test` 에도 들어 있다) | `scripts/validate-content.mjs`, `src/lib/content/` |
 | Supabase 클라이언트(공개 env 2개만), 닉네임 규칙·가입 결과 코드(순수 함수 + 테스트) | `src/lib/supabase/`, `src/lib/auth/` |
-| DB 마이그레이션 18건(`ssong_` 객체만, 모든 테이블 RLS). 목록·적용일은 `docs/02-architecture.md` | `supabase/migrations/` |
+| DB 마이그레이션 19건(`ssong_` 객체만, 모든 테이블 RLS). 목록·적용일은 `docs/02-architecture.md` | `supabase/migrations/` |
 | Next.js(App Router) + TypeScript strict, 정적 export, 하위 경로(basePath) 지원 | `next.config.ts` |
 | 디자인 토큰(라이트/다크 색 변수)과 테마 전환(라이트·다크·시스템, 기본 라이트, 깜빡임 방지) | `src/styles/tokens.css`, `src/lib/theme.ts`, `src/components/ThemeToggle.tsx` |
 | 프로필: 닉네임 변경(7일 1회, 서버 강제)과 아바타 12종(직접 그린 SVG, 색 4 × 모양 3). 홈·랭킹·내 정보에 표시 | `src/components/Avatar.tsx`, `src/features/profile/`, `src/lib/profile/` |
