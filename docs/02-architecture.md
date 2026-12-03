@@ -24,7 +24,7 @@
 | PWA | 수동 구현(manifest + 최소 service worker) | 라이브러리는 정적 export와 충돌 가능성이 있어 보류 |
 | 호스팅 | GitHub Pages → (도메인 구입 후) Cloudflare Pages | |
 
-## 현재 폴더 구조 (M5-B 기준, 2026-12-02)
+## 현재 폴더 구조 (M6-A 기준, 2026-12-03)
 ```
 src/
   app/
@@ -88,8 +88,8 @@ src/
 content/                 정적 학습 콘텐츠(빌드 때 번들, 서버 요청 없음). tsconfig 별칭 @content/*
   placement/en.json      레벨 테스트 문항 풀 (+ index.ts 등록)
   taste/{lang}/{purpose}/{level}.json  맛보기 세트 (+ index.ts 등록, 누락은 테스트가 잡음)
-  words/{lang}/{level}.json  로그인 학습용 단어(기획자 제공 예정) → npm run seed:words 로 SQL 생성
-  sentences/{lang}/{level}.json  말하기 연습 문장(key, sentence, translation, tracks[]) → npm run seed:sentences 로 SQL 생성
+  words/{lang}/{level}.json  로그인 학습용 단어(영어 618개) → npm run seed:words 로 SQL 생성
+  sentences/{lang}/{level}.json  말하기 연습·문장 만들기 공용 문장(key, sentence, translation, tracks[], 영어 250개) → npm run seed:sentences 로 SQL 생성
 scripts/gen-word-seed.mjs 단어 시드 SQL 생성(로컬 전용, DB 접속 없음. Node 타입 제거 실행으로 src/lib/learn/wordSeed.ts 사용)
 scripts/gen-sentence-seed.mjs 문장 시드 SQL 생성(같은 방식, src/lib/speaking/sentenceSeed.ts 사용)
 scripts/validate-content.mjs 콘텐츠 집필 규칙 검사(npm run validate:content, src/lib/content/validate.ts 사용)
@@ -139,6 +139,7 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
   → rpc ssong_start_session(DAILY_NEW_WORDS)   서버: 설정(lang, level, purpose)으로 신규 단어 선정 → 세션 저장
        ├ ok        → 카드 N장(TTS) → 뜻 고르기 N문제(보기: 같은 레벨 먼저, 모자라면 가까운 레벨) → [결과 보기]
        │              → rpc ssong_submit_answers(session_id, [{word_id, is_correct}])  서버: 세션 단어와 정확히 일치·1회만 → 로그 저장
+       │                (M1 당시 형식. M2-A 부터 [{word_id, choice}] + 서버 판정, 아래 참고)
        │              → 결과(정답 수, 틀린 단어) → [한 세트 더] / [홈으로]
        ├ exhausted → "준비된 단어를 모두 학습했어요" + 수준·목적 바꾸기 (단어는 있으나 모두 학습)
        ├ no_content → "이 수준의 단어는 준비 중이에요" + 수준·목적 바꾸기 (이 lang·level 단어 0건)
@@ -173,7 +174,7 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
 제출: 판정은 그대로(고른 번호 = 저장된 정답 번호). ssong_study_logs.quiz_type 에 실제 유형 저장
 ```
 - 비율(상수는 `ssong_pick_quiz_type` 한 곳): 새 단어 40/30/30(뜻/단어/빈칸), 복습 상자 0~1은 70/15/15, 상자 2 이상은 같은 비율. 빈칸을 만들 수 없는 단어는 빈칸을 빼고 남은 비율로 고른다.
-- 빈칸: 예문에 단어가 철자 그대로(대소문자 무시, 단어 단위) 있을 때만 `____`로 가린다. 활용형은 추정하지 않는다(시드 600개 중 561개 가능, 2026-12-02 실제 DB 기준).
+- 빈칸: 예문에 단어가 철자 그대로(대소문자 무시, 단어 단위) 있을 때만 `____`로 가린다. 활용형은 추정하지 않는다(적용 당시 시드 600개 중 561개 가능, 2026-12-02 실제 DB 기준. 현재 618개 기준 개수는 미확인).
 - 단어 보기의 오답: 같은 언어의 다른 단어 중 레벨이 가까운 순, 정답과 같은 단어(대소문자 무시)·같은 뜻 단어 제외.
 - 이전 세션(문제에 type 없음)은 서버·화면 모두 meaning_choice 로 처리한다. 화면은 type 없는 응답도 읽으므로 화면을 먼저 배포해도 된다.
 
@@ -182,7 +183,8 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
 제출:   rpc ssong_submit_answers → (M2와 같이 판정·기록) + ssong_xp_for(정답 수) → ssong_xp_events(correct, set_bonus)
         응답에 xp_correct·xp_bonus·xp_total 추가. 재제출(already_submitted)은 저장된 XP 를 그대로 돌려준다
 홈:     rpc ssong_get_dashboard → + today_xp, week_xp, streak, attended_today
-랭킹:   rpc ssong_get_weekly_ranking → {week_start, friend_count, entries[{rank, nickname, xp, streak, is_me}]}
+랭킹:   rpc ssong_get_weekly_ranking → {week_start, friend_count, friend_limit, entries[{rank, nickname, avatar_key, xp, streak, is_me}]}
+        (friend_limit 은 M5-A, avatar_key 는 M5-B 에서 추가)
 친구:   rpc ssong_get_friend_code(없으면 생성) / rpc ssong_add_friend(code) → ok·invalid_code·self·already_friends·friend_limit·too_many_attempts·…
         rpc ssong_remove_friend(nickname) → ok·not_found (M5-A, 양쪽 행 함께 삭제)
 프로필: rpc ssong_change_nickname(nickname) → ok(+next_change_at)·cooldown(+next_change_at)·invalid_nickname·nickname_taken·same_nickname (M5-B, 7일 1회)
@@ -190,7 +192,7 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
         읽기는 기존대로 ssong_profiles 본인 행 조회(RLS): nickname, avatar_key, nickname_changed_at
 ```
 - XP 값은 `ssong_xp_for` 하나(정답당 10, 세트 보너스 20). 0XP 행은 만들지 않는다. `(session_id, kind)` 유니크.
-- 연속 출석(`ssong_streak`): 출석일 = 세트 보너스 기록이 있는 한국 날짜. 기준일 = 오늘 출석했으면 오늘, 아니면 어제. 기준일부터 거꾸로 빠짐없이 이어진 날 수.
+- 연속 출석(`ssong_streak`): 출석일 = 세트 보너스 기록이 있는 한국 날짜(M3 당시. M4 에서 말하기 제출, M6-A 에서 문장 만들기 세트 완료가 출석에 더해졌다). 기준일 = 오늘 출석했으면 오늘, 아니면 어제. 기준일부터 거꾸로 빠짐없이 이어진 날 수.
 - 주간 랭킹(`ssong_weekly_ranking`): 이번 주 월 0시(KST, `ssong_week_start`)부터의 XP 합. 정렬 = XP 내림차순 → 마지막 XP 시각 오름차순 → 닉네임. 초기화 작업 없이 기간으로 집계한다(pg_cron 불필요).
 - 다른 사용자에게 보이는 값은 닉네임·이번 주 XP·연속 출석뿐(user_id 를 응답에 넣지 않는다). 테이블은 모두 본인 행만 조회.
 - 화면은 XP·연속 출석 필드가 없으면(M3 적용 전 서버) 해당 카드만 숨긴다.
@@ -199,7 +201,7 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
 ```
 시작: rpc ssong_start_speaking() → 설정(레벨·목적) 기준 10문장(목적 트랙 → 모자라면 같은 레벨 daily, 미시도 우선, vocab 은 레벨 전체)
       세션(items: 정답 문장 포함) 저장 → {session_id, resumed, sentences[{id, sentence, translation}], pass_score, daily_cap, today_speaking_xp}
-화면: 문장마다 [듣기](TTS) → [말하기](STT, 15초 뒤 자동 종료·무응답 처리) → 표시용 추정 점수(src/lib/speaking/score.ts)
+화면: 문장마다 [듣기] (TTS) → [말하기] (STT, 15초 뒤 자동 종료·무응답 처리) → 표시용 추정 점수(src/lib/speaking/score.ts)
       음성 인식 미지원·권한 거부 → 자동 자기 평가([됐어요]/[다시 해볼래요]). 직접 전환도 가능
 제출: rpc ssong_submit_speaking(session_id, [{sentence_id, mode:'stt', transcript|null, attempts} | {sentence_id, mode:'self', self_passed, attempts}])
       → 서버 채점(ssong_speaking_score) → ssong_speaking_results(점수·통과·시도 수만, transcript 저장 안 함)
@@ -254,6 +256,75 @@ interface SpeechProvider {
 // ssong_srs_next(box, is_correct, now) → (box, due_at). FSRS 등으로 바꿀 때 이 함수만 교체
 ```
 
+## DB 한눈에 보기 (2026-12-03, 마이그레이션 18건 적용)
+아래 목록은 마이그레이션 파일과 2026-12-03 실제 DB 읽기 전용 조회(`begin transaction read only`)로 확인했다. 개별 객체의 자세한 설명은 아래 "데이터 모델"의 단계별 표에 있다.
+
+### 서버 권한 원칙
+- 모든 `ssong_` 테이블(18개)은 RLS 가 켜져 있다. 클라이언트(authenticated)가 직접 읽을 수 있는 테이블은 **본인 행 SELECT 정책 1개 + SELECT 권한만** 있는 9개뿐이고, INSERT/UPDATE/DELETE 권한은 어느 테이블에도 없다. anon 은 어떤 테이블도 읽지 못한다.
+- 정답·문제·콘텐츠가 든 테이블(세션, 단어, 문장, 트랙)은 정책 없음 + 권한 회수 → 직접 조회 차단, RPC 응답으로만 본다.
+- 쓰기와 중요한 계산(정답 판정, XP, 상한, 복습 간격, 출석, 랭킹)은 모두 DB 함수가 한다. 클라이언트용 함수는 전부 `SECURITY DEFINER`, 모든 `ssong_` 함수(50개)는 `search_path = ''` 이다. 내부 함수는 PUBLIC·anon·authenticated 실행 권한을 회수한다.
+
+### 테이블 (18개)
+| 테이블 | 만든 마이그레이션 | 클라이언트 접근 |
+|---|---|---|
+| `ssong_profiles` | 20261201000000 | 본인 행 SELECT |
+| `ssong_invite_codes` (휴면) | 20261201000000 | 차단 |
+| `ssong_user_settings` | 20261202000000 | 본인 행 SELECT |
+| `ssong_words` | 20261203000000 | 차단 (R-25, 20261213000000) |
+| `ssong_word_tracks` | 20261203000000 | 차단 (R-25, 20261213000000) |
+| `ssong_study_sessions` | 20261203000000 | 차단 |
+| `ssong_study_logs` | 20261203000000 | 본인 행 SELECT |
+| `ssong_user_words` | 20261205000000 | 본인 행 SELECT |
+| `ssong_xp_events` | 20261206000000 | 본인 행 SELECT |
+| `ssong_friend_codes` | 20261206000000 | 본인 행 SELECT |
+| `ssong_friendships` | 20261206000000 | 본인 행 SELECT |
+| `ssong_friend_code_failures` | 20261206000000 | 차단 |
+| `ssong_sentences` | 20261210000000 | 차단 |
+| `ssong_sentence_tracks` | 20261210000000 | 차단 |
+| `ssong_speaking_sessions` | 20261210000000 | 차단 |
+| `ssong_speaking_results` | 20261210000000 | 본인 행 SELECT |
+| `ssong_build_sessions` | 20261217000000 | 차단 |
+| `ssong_build_results` | 20261217000000 | 본인 행 SELECT |
+
+### 함수 (50개 = 클라이언트용 18 + 내부 전용 32)
+| 구분 | 함수 |
+|---|---|
+| 클라이언트용(authenticated 만 실행, anon 불가) 18개 | 가입·설정: `ssong_register(text)`, `ssong_save_settings(text, text, int)`, `ssong_redeem_invite(text, text)`(휴면, 호출처 없음) · 단어 학습·복습: `ssong_start_session(int)`, `ssong_start_review(int)`, `ssong_submit_answers(uuid, jsonb)` · 홈: `ssong_get_dashboard()` · 말하기: `ssong_start_speaking()`, `ssong_submit_speaking(uuid, jsonb)` · 문장 만들기: `ssong_start_build()`, `ssong_answer_build(uuid, int, int[])`, `ssong_finish_build(uuid)` · 친구·랭킹: `ssong_get_friend_code()`, `ssong_add_friend(text)`, `ssong_remove_friend(text)`, `ssong_get_weekly_ranking()` · 프로필: `ssong_change_nickname(text)`, `ssong_set_avatar(text)` |
+| 내부 전용(실행 권한 회수) 32개 | 규칙 값(교체 단위): `ssong_xp_for`, `ssong_speaking_rules`, `ssong_build_rules`, `ssong_friend_limit`, `ssong_avatar_keys` · 계산: `ssong_srs_next`, `ssong_week_start`, `ssong_streak`, `ssong_weekly_ranking`, `ssong_speaking_words`, `ssong_speaking_score`, `ssong_speaking_award`, `ssong_speaking_xp_today`, `ssong_build_xp_today`, `ssong_nickname_normalize`, `ssong_nickname_valid`, `ssong_nickname_cooldown` · 문제·조각 만들기: `ssong_build_quiz`(호출처 없음, 삭제 안 함), `ssong_build_typed_quiz`, `ssong_build_question`, `ssong_pick_quiz_type`, `ssong_blank_example`, `ssong_build_tokens`, `ssong_build_shuffle`, `ssong_ensure_friend_code` · 응답 만들기: `ssong_session_payload`, `ssong_session_result`, `ssong_speaking_payload`, `ssong_speaking_result`, `ssong_build_payload`, `ssong_build_answer_result`, `ssong_build_result` |
+
+### 마이그레이션 (18건, 모두 적용됨)
+적용일은 이 문서·`docs/03-roadmap.md` 의 적용 기록 기준이다(DB 이력 표에는 적용 시각이 없다).
+
+| 번호 | 내용 | 단계 | 적용일 |
+|---|---|---|---|
+| 20261201000000 | 가입(초대 코드 + 닉네임), `ssong_profiles`·`ssong_invite_codes` | M1-A | 2026-12-01 |
+| 20261201010000 | 자유 가입 `ssong_register` (초대 코드 휴면) | M1-A | 2026-12-01 |
+| 20261202000000 | 학습 설정 `ssong_user_settings`·`ssong_save_settings` | M1-B-0 | 2026-12-01 |
+| 20261203000000 | 단어·트랙·학습 세션·학습 기록, 오늘의 학습 RPC | M1-B-1 | 2026-12-01 |
+| 20261204000000 | 단어 시드 1차 (180개) | M1-B-1 | 2026-12-02 |
+| 20261205000000 | 복습(SRS)·서버 정답 판정·홈 대시보드 | M2-A | 2026-12-02 |
+| 20261206000000 | XP·연속 출석·친구·주간 랭킹 | M3-A | 2026-12-02 |
+| 20261207000000 | 단어 시드 2차 (누적 390) | 콘텐츠 | 2026-12-02 |
+| 20261208000000 | 퀴즈 유형(단어 고르기·예문 빈칸) | M2-B | 2026-12-02 |
+| 20261209000000 | 단어 시드 3차 (누적 600) | 콘텐츠 | 2026-12-02 |
+| 20261210000000 | 말하기 연습(문장·세션·결과, XP 기록 확장) | M4 | 2026-12-02 |
+| 20261211000000 | 문장 시드 1차 (240개) | M4 | 2026-12-02 |
+| 20261212000000 | 친구 삭제·인원 상한 30 | M5-A | 2026-12-02 |
+| 20261213000000 | R-25 단어 테이블 직접 조회 차단 | M5-A | 2026-12-02 |
+| 20261214000000 | 단어 시드 4차 (누적 618) | M5-A | 2026-12-02 |
+| 20261215000000 | 문장 시드 2차 (누적 250) | M5-A | 2026-12-02 |
+| 20261216000000 | 닉네임 변경·아바타, 닉네임 규칙 단일 출처 | M5-B | 2026-12-03 |
+| 20261217000000 | 문장 만들기(단어 순서 맞추기) | M6-A | 2026-12-03 |
+
+### XP·상한·출석 요약
+| 활동 | XP (값의 출처) | 하루 상한 (KST) | 출석 |
+|---|---|---|---|
+| 단어 학습·복습 세트 | 정답당 10 + 세트 제출 보너스 20 (`ssong_xp_for`) | 없음 | 세트 제출(보너스 기록) |
+| 말하기 연습 | 음성 통과 15, 자기 평가 통과 5, 세트 보너스 20 (`ssong_speaking_rules`) | 300, 보너스 먼저 지급 | 세트 제출 (XP 0 이어도) |
+| 문장 만들기 | 정답당 10 + 모든 문항 응답 시 보너스 20 (`ssong_build_rules`) | 300 (말하기와 별도), 보너스 먼저 지급 | 모든 문항에 답하고 마감 (XP 0 이어도) |
+- 오늘 XP·주간 XP·주간 랭킹은 `ssong_xp_events` 의 모든 기록을 더한다. 상한에 걸려 0 이 된 지급분은 기록 행을 만들지 않는다.
+- 잔디 칸 숫자 = 그날 학습·복습한 서로 다른 단어 수 + 말하기로 연습한 문장 수 + 문장 만들기로 답한 문장 수.
+
 ## 데이터 모델
 ### 적용 대상 (M1-A, `supabase/migrations/20261201000000_ssong_auth_invite.sql` 적용됨, `20261201010000_ssong_register.sql` 적용됨, `20261202000000_ssong_user_settings.sql` 적용됨, `20261203000000_ssong_learning.sql` 적용됨)
 | 객체 | 내용 | 접근 |
@@ -263,7 +334,7 @@ interface SpeechProvider {
 | `ssong_user_settings` (M1-B-0, 적용됨 2026-12-01) | `user_id`(PK, auth.users 참조, on delete cascade), `lang`(기본 'en'), `purpose`, `level`(smallint, 0~5 check), `updated_at`. `20261202000000_ssong_user_settings.sql` | RLS: authenticated 본인 행 SELECT만. INSERT/UPDATE/DELETE 정책·권한 없음 |
 | `ssong_save_settings(p_lang, p_purpose, p_level)` (M1-B-0, 적용됨 2026-12-01) | SECURITY DEFINER, `search_path=''`. 값 검증(lang en/ja/ko, purpose 5종, level 0~5) 후 upsert. 가입(프로필) 없는 사용자 거부. 결과 코드: `ok`/`not_authenticated`/`not_registered`/`invalid_lang`/`invalid_purpose`/`invalid_level` | EXECUTE는 authenticated만 |
 | `ssong_words` (M1-B-1, 적용됨 2026-12-01) | `id`(uuid), `content_key`(unique), `lang`, `level`(0~5), `word`, `meaning_ko`, `example`, `example_ko`, `created_at`. `20261203000000_ssong_learning.sql` | RLS 켜고 정책·권한 없음(RPC 응답으로만 본다. M5-A `20261213000000` 에서 회수, R-25) |
-| `ssong_word_tracks` (M1-B-1, 적용됨 2026-12-01) | `word_id`, `track`(daily/travel/business/exam), PK(word_id, track) | RLS: authenticated SELECT만 |
+| `ssong_word_tracks` (M1-B-1, 적용됨 2026-12-01) | `word_id`, `track`(daily/travel/business/exam), PK(word_id, track) | RLS 켜고 정책·권한 없음(M5-A `20261213000000` 에서 회수, R-25. 그 전에는 authenticated SELECT) |
 | `ssong_study_sessions` (M1-B-1, 적용됨 2026-12-01) | 서버가 고른 세션 단어 `word_ids uuid[]`, 선정 당시 lang/level/purpose, `filled_from_daily`, `created_at`, `submitted_at` | RLS 켜고 정책 없음 + 권한 회수 → 클라이언트 접근 불가(RPC 전용) |
 | `ssong_study_logs` (M1-B-1, 적용됨 2026-12-01) | `id`, `user_id`, `word_id`, `session_id`, `quiz_type`('meaning_choice'), `is_correct`, `answered_at` | RLS: 본인 행 SELECT만. 쓰기는 RPC로만 |
 | `ssong_start_session(p_count)` (적용됨) | SECURITY DEFINER. 가입·설정 확인 → 이어하기 또는 신규 선정(트랙 → daily 채움) → 0개면 no_content(그 lang·level 단어 없음)/exhausted(모두 학습) → 세션 저장 → jsonb(status, session_id, resumed, filled_from_daily, words, distractors) | EXECUTE는 authenticated만 |
@@ -381,7 +452,7 @@ interface SpeechProvider {
 
 ## 보안 원칙
 - 퍼블릭 저장소: 비밀 키 커밋 금지, `.env*`는 gitignore, `.env.example`만 커밋.
-- 클라이언트에는 공개용 anon 키만. 접근 통제는 RLS가 담당.
+- 클라이언트에는 공개용 anon 키만. 접근 통제는 RLS가 담당한다(자세한 원칙은 위 "DB 한눈에 보기 → 서버 권한 원칙").
 - 가입은 DB 함수(`ssong_register`)로 검증한다. 자유 가입이라 로그인한 카카오 계정이면 누구나 가입할 수 있다(R-15).
 - DB 접속 문자열(`DATABASE_URL`)은 마이그레이션 적용용으로 `.env.local`에만 두며 화면 코드·CI·문서에서 참조하지 않는다.
 
