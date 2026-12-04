@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildGrassWeeks, grassLevel, parseDashboard, progressPercent } from "./dashboard";
+import { buildGrassWeeks, grassLevel, parseDashboard, progressPercent, reviewDueTotal, reviewStartHref } from "./dashboard";
 
 const raw = {
   status: "ok",
@@ -37,6 +37,25 @@ describe("대시보드 응답 해석", () => {
     });
     const without = parseDashboard(raw);
     expect(without?.status === "ok" && without.dashboard.effort).toBeNull();
+  });
+
+  it("복습할 문장 수(M9-A): 있으면 읽고, 없으면(적용 전 서버) 0. 홈 알림은 단어 + 문장", () => {
+    const withSentences = parseDashboard({ ...raw, review_due_sentences: 4 });
+    if (withSentences?.status !== "ok") throw new Error("parse");
+    expect(withSentences.dashboard.reviewDueSentences).toBe(4);
+    expect(reviewDueTotal(withSentences.dashboard)).toBe(7);
+    const without = parseDashboard(raw);
+    if (without?.status !== "ok") throw new Error("parse");
+    expect(without.dashboard.reviewDueSentences).toBe(0);
+    expect(reviewDueTotal(without.dashboard)).toBe(3);
+    expect(parseDashboard({ ...raw, review_due_sentences: -1 })).toBeNull();
+    expect(parseDashboard({ ...raw, review_due_sentences: "2" })).toBeNull();
+  });
+
+  it("홈 [복습 시작] 경로: 단어만 → 단어 복습, 문장만 → 문장 복습, 둘 다 → 복습 탭", () => {
+    expect(reviewStartHref(3, 0)).toBe("/review/session/");
+    expect(reviewStartHref(0, 2)).toBe("/review/sentences/");
+    expect(reviewStartHref(3, 2)).toBe("/review/");
   });
 
   it("상태 코드", () => {

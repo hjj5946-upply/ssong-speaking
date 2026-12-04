@@ -5,7 +5,7 @@ import { useState } from "react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { OptionCard } from "@/components/OptionCard";
 import { useAuth } from "@/features/auth/AuthProvider";
-import { DashboardError, ReviewCard } from "@/features/dashboard/DashboardCards";
+import { DashboardError, ReviewCard, SentenceReviewCard } from "@/features/dashboard/DashboardCards";
 import { useDashboard } from "@/features/dashboard/api";
 import { FlagIcon } from "@/features/guest/Flags";
 import { saveUserSettings } from "@/features/settings/api";
@@ -22,11 +22,12 @@ import { AvatarCard, NicknameCard, ProfileHead, RankingPublicCard } from "@/feat
 import { settingsReturnPath, type SaveSettingsResult } from "@/lib/settings/settings";
 import { SpeakingCard } from "@/features/speaking/SpeakingCard";
 import { BuildCard } from "@/features/build/BuildCard";
+import { SentenceQuizCard } from "@/features/sentence-quiz/SentenceQuizCard";
 import { SettingsSummaryCard, TodayCard } from "./Home";
 import { useApp } from "./AppShell";
 import { setSoundEnabled, useSoundEnabled, useSoundUnavailable } from "./sound";
 
-// 학습 탭: 카드 3개 — 단어 학습(오늘 학습 수는 서버 집계) / 말하기 연습 / 문장 만들기
+// 학습 탭: 카드 4개 — 단어 학습(오늘 학습 수는 서버 집계) / 문장 퀴즈 / 말하기 연습 / 문장 만들기
 export function LearnTab() {
   const { user } = useApp();
   const state = useDashboard(user.id);
@@ -35,28 +36,67 @@ export function LearnTab() {
       <h1>학습</h1>
       <DashboardError state={state} />
       <TodayCard title="단어 학습" from="learn" today={state.status === "ready" ? state.dashboard.todayWords : null} />
+      <SentenceQuizCard />
       <SpeakingCard />
       <BuildCard />
     </main>
   );
 }
 
-// 복습 탭: 오늘 복습할 단어 수 + [복습 시작] (0개면 학습 탭 안내)
+type ReviewScope = "words" | "sentences";
+
+const REVIEW_SCOPES = [
+  ["words", "단어"],
+  ["sentences", "문장"],
+] as const;
+
+// 복습 탭: 상단 [단어 | 문장] 전환. 기본은 단어. 각 쪽은 오늘 복습할 수 + [복습 시작] (0개면 학습 안내)
 export function ReviewTab() {
   const { user } = useApp();
   const state = useDashboard(user.id);
+  const [scope, setScope] = useState<ReviewScope>("words");
+  const dashboard = state.status === "ready" ? state.dashboard : null;
   return (
     <main className="container">
       <h1>복습</h1>
-      <DashboardError state={state} />
-      <ReviewCard due={state.status === "ready" ? state.dashboard.reviewDue : null} />
-      <section className="card" aria-labelledby="review-how-title">
-        <h2 id="review-how-title">복습은 이렇게 돌아가요</h2>
-        <p className="muted">
-          맞힌 단어는 1일, 3일, 7일, 14일, 30일로 점점 간격을 늘려 다시 나와요. 틀린 단어는 다음 복습 세트에 바로
-          다시 나와요.
-        </p>
-      </section>
+      <div className="ranking-scope" role="tablist" aria-label="복습 종류">
+        {REVIEW_SCOPES.map(([value, label]) => {
+          const due = dashboard ? (value === "words" ? dashboard.reviewDue : dashboard.reviewDueSentences) : null;
+          return (
+            <button
+              key={value}
+              type="button"
+              role="tab"
+              id={`review-scope-${value}`}
+              aria-selected={scope === value}
+              aria-controls={`review-panel-${value}`}
+              className={`ranking-scope-btn${scope === value ? " is-on" : ""}`}
+              onClick={() => setScope(value)}
+            >
+              {label}
+              {due !== null && due > 0 ? ` ${due}` : ""}
+            </button>
+          );
+        })}
+      </div>
+      <div role="tabpanel" id={`review-panel-${scope}`} aria-labelledby={`review-scope-${scope}`} className="ranking-panel">
+        <DashboardError state={state} />
+        {scope === "words" ? (
+          <ReviewCard due={dashboard ? dashboard.reviewDue : null} />
+        ) : (
+          <SentenceReviewCard due={dashboard ? dashboard.reviewDueSentences : null} />
+        )}
+        <section className="card" aria-labelledby="review-how-title">
+          <h2 id="review-how-title">복습은 이렇게 돌아가요</h2>
+          <p className="muted">
+            {scope === "words" ? "맞힌 단어는" : "맞힌 문장은"} 1일, 3일, 7일, 14일, 30일로 점점 간격을 늘려 다시
+            나와요. {scope === "words" ? "틀린 단어는" : "틀린 문장은"} 다음 복습 세트에 바로 다시 나와요.
+          </p>
+          {scope === "sentences" ? (
+            <p className="muted small">문장 복습 XP는 문장 퀴즈 XP와 합쳐서 하루 300 XP까지 받을 수 있어요.</p>
+          ) : null}
+        </section>
+      </div>
     </main>
   );
 }

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Avatar } from "@/components/Avatar";
 import { InAppBanner } from "@/features/inapp/InAppNotice";
-import { DashboardError, EffortCard, GrassCard, ProgressCard, ReviewCard } from "@/features/dashboard/DashboardCards";
+import { DashboardError, EffortCard, GrassCard, HomeReviewCard, ProgressCard } from "@/features/dashboard/DashboardCards";
 import { useDashboard } from "@/features/dashboard/api";
 import { StudySettingTag } from "@/features/learn/StudySettingTag";
 import { DAILY_NEW_WORDS } from "@/lib/learn/config";
@@ -104,7 +104,7 @@ export function Home() {
       <DashboardError state={state} />
       {dashboard?.effort ? <EffortCard effort={dashboard.effort} /> : null}
       <TodayCard from="home" today={dashboard?.todayWords ?? null} />
-      <ReviewCard due={dashboard?.reviewDue ?? null} />
+      <HomeReviewCard words={dashboard?.reviewDue ?? null} sentences={dashboard?.reviewDueSentences ?? null} />
       {dashboard ? (
         <>
           <ProgressCard dashboard={dashboard} currentLevel={currentLevel} />

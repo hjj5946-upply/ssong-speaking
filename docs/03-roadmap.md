@@ -16,6 +16,7 @@
 | M6-A 문장 만들기 | 완료 | 완료 | 완료 | 목업 화면 확인, 실기기 확인 |
 | M7-A 전체 랭킹·공개 설정 | 완료 | 완료 | 완료 | 목업 화면 확인, 실기기 확인, 두 계정 통합 확인 |
 | M8-A 콘텐츠 2차 확대 + 함수 정리 | 완료(단어 918·문장 370, 미사용 함수 삭제) | 완료 | 해당 없음 | 레벨 정확도 검수, 실사용 반응 보기 |
+| M9-A 문장 퀴즈·문장 복습 | 완료 | 완료 | 배포 확인 중 | 목업 화면 확인, 실기기 확인 |
 
 "화면 배포 완료"의 근거: 각 단계 커밋의 GitHub Actions 실행(build·deploy)이 성공했고, 2026-12-03 배포 사이트(https://hjj5946-upply.github.io/ssong-speaking/)에서 해당 화면(`/learn/speaking/`, `/learn/build/`, `/me/`, `/ranking/`)이 200 으로 응답하며 배포 번들에 해당 RPC 이름이 들어 있음을 확인했다.
 
@@ -212,6 +213,18 @@ M0 관문(Gate): 테스트 결과로 아래 중 하나를 결정한다.
   - `quizTypes.db.test.ts`: "이전 형식(type 없는) 세션" 을 `ssong_build_typed_quiz` 로 만든 뒤 `type`·`sentence` 키를 떼어 만든다(검증 의도 그대로).
   - `friends.db.test.ts`·`review.db.test.ts`·`sentenceBuild.db.test.ts`: 권한·속성 점검 목록에서 뺐다.
   - 삭제 확인: `friends.db.test.ts` 가 함수 0개(`to_regprocedure` null)·대체 함수 존재·`ssong_start_session` 정상 동작을, `sentenceBuild.db.test.ts` 가 함수 부재를 확인한다.
+
+## M9. 문장 학습 강화
+### M9-A. 문장 퀴즈 2종 + 문장 복습(SRS) + 복습 탭 단어/문장 전환 (2026-12-04)
+- [x] 마이그레이션 SQL 작성 (`20261222000000_ssong_sentence_quiz.sql`: 테이블 `ssong_squiz_sessions`·`ssong_squiz_results`·`ssong_user_sentences` 신규(RLS 켜고 정책 없음·권한 회수), `ssong_xp_events` 에 `squiz_session_id`·kind `squiz`/`squiz_bonus` 추가, RPC `ssong_start_sentence_quiz`·`ssong_start_sentence_review`·`ssong_answer_sentence_quiz`·`ssong_finish_sentence_quiz` 신규, 내부 함수 7개 신규, `ssong_streak`·`ssong_get_dashboard` 교체(필드 추가만))
+- [x] PGlite DB 테스트 `supabase/tests/sentenceQuiz.db.test.ts` 36개: 정답 노출 시점(시작 응답 키 집합, 답한 뒤에만), 문항당 1회 응답, 12시간 만료, 상한 300·보너스 먼저(180+120 / 181 / 299 / 어제 / 다른 버킷과 독립), 보기 중복 없음(시드 370문장 전부 빈칸 규칙 검사), 트랙 부족 시 daily 보충(0개·일부), 미시도 우선, 복습 대상·순서·상자 이동, 복습 XP 합산, 출석·대시보드, 권한(anon 불가, 테이블 직접 조회 불가, SECURITY DEFINER·search_path), 복습 기록 분리(단어 기록 불변), XP 기록 제약
+- [x] 응답 해석·화면 도우미 순수 함수와 단위 테스트 (`src/lib/sentenceQuiz/session.ts` + 테스트 12개, 대시보드 `review_due_sentences`·홈 이동 경로 테스트 2개)
+- [x] 화면: 학습 탭 "문장 퀴즈" 카드 → `/learn/sentence-quiz/`, 복습 탭 [단어 \| 문장] 전환 → `/review/sentences/`, 문항(뜻 고르기: 영어 문장 → 한국어 뜻 / 빈칸: 빈칸 문장 + 한국어 뜻 → 단어), 보기를 누르면 서버 판정 → 정답·오답 색 + 체크/X 아이콘 + 효과음(환경설정 따름), 결과(정답 수, XP, 상한 안내, 틀린 문장 뜻과 함께 복기), 홈 복습 카드 단어 + 문장 합산
+- [x] 기존 DB 테스트 1곳 조정: `sentenceBuild.db.test.ts` 의 대시보드 키 집합 비교에서 M9-A 가 더한 `review_due_sentences` 만 빼고 비교(필드 추가만 했음을 그대로 확인)
+- [ ] 목업 응답 기반 화면 확인(390px, 라이트·다크)
+- [x] 마이그레이션 적용 → 읽기 확인 (2026-12-04, R-22: 새 화면이 새 RPC 를 부르므로 **마이그레이션 먼저 → 화면 배포 나중**. 드라이런 대상 1건만 확인 후 `db push`. 이력 22 → **23**(마지막 20261222000000), `ssong_` 함수 55 → **66**(추가 11개뿐·삭제 0, 전부 `search_path = ''`), authenticated 실행 21 → **25**(새 RPC 4개)·anon 0, 새 내부 함수 7개 실행 권한 없음, 새 RPC 4개 SECURITY DEFINER. 테이블 18 → **21** 전부 RLS, 새 테이블 3개 정책 0·anon/authenticated 권한 없음·행 0. `ssong_xp_events` 16행·850XP·kind별(correct 8, set_bonus 8) 불변, `squiz_session_id` 열과 새 제약 2개(`squiz_kind_check`, `squiz_session_kind_key`)·교체 제약 2개 존재. 프로필 3·친구 0·단어 918·word_tracks 1510·문장 370·sentence_tracks 629, 먼저 들어간 618단어·250문장 내용 md5 불변. 토이 객체 md5 4범주(테이블·컬럼·정책·함수) 불변. 사용자 3명의 `ssong_get_dashboard` 응답을 적용 전후로 비교해 차이는 `review_due_sentences`(모두 0) 추가뿐(연속 출석·오늘 출석 그대로). 조회는 `begin transaction read only` 안에서 하고 쓰기 시도가 25006 으로 거부되는 것까지 확인.)
+- [ ] 화면 배포 확인
+- [ ] 실기기 확인(카카오톡 인앱에서 소리 없이 끝까지, 보기 버튼 터치 영역, 긴 번역 보기 줄바꿈)
 
 ## 이후 후보
 아래는 후보일 뿐 확정된 계획이 아니다.

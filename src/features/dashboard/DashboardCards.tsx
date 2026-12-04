@@ -8,6 +8,7 @@ import {
   GRASS_LEGEND,
   buildGrassWeeks,
   progressPercent,
+  reviewStartHref,
   type Dashboard,
   type GrassCell,
 } from "@/lib/dashboard/dashboard";
@@ -30,11 +31,11 @@ export function DashboardError({ state }: { state: DashboardState }) {
   );
 }
 
-/** 복습 대기 수 + [복습 시작]. 대기 0이면 학습 탭으로 안내 */
+/** 복습 탭 "단어": 복습 대기 수 + [복습 시작]. 대기 0이면 학습 탭으로 안내 */
 export function ReviewCard({ due }: { due: number | null }) {
   return (
     <section className="card" aria-labelledby="review-card-title">
-      <h2 id="review-card-title">오늘의 복습</h2>
+      <h2 id="review-card-title">오늘의 단어 복습</h2>
       {due === null ? (
         <p className="today-count" aria-live="polite">
           복습할 단어 <strong>…</strong>개
@@ -46,7 +47,7 @@ export function ReviewCard({ due }: { due: number | null }) {
           </p>
           <p className="muted">잊을 때쯤 다시 나오는 단어예요. 한 세트는 최대 10개예요.</p>
           <Link href="/review/session/" className="btn btn-brand btn-block btn-lg">
-            복습 시작
+            단어 복습 시작
           </Link>
         </>
       ) : (
@@ -55,6 +56,77 @@ export function ReviewCard({ due }: { due: number | null }) {
             오늘 복습할 단어가 없어요
           </p>
           <p className="muted">새 단어를 배우면 잊을 때쯤 여기서 다시 보여 드려요.</p>
+          <Link href="/learn/" className="btn btn-block btn-lg">
+            학습하러 가기
+          </Link>
+        </>
+      )}
+    </section>
+  );
+}
+
+/** 복습 탭 "문장": 복습할 문장 수 + [문장 복습 시작]. 대기 0이면 문장 퀴즈로 안내 */
+export function SentenceReviewCard({ due }: { due: number | null }) {
+  return (
+    <section className="card" aria-labelledby="sentence-review-card-title">
+      <h2 id="sentence-review-card-title">오늘의 문장 복습</h2>
+      {due === null ? (
+        <p className="today-count" aria-live="polite">
+          복습할 문장 <strong>…</strong>개
+        </p>
+      ) : due > 0 ? (
+        <>
+          <p className="today-count" aria-live="polite">
+            복습할 문장 <strong>{due}</strong>개
+          </p>
+          <p className="muted">문장 퀴즈에서 푼 문장이 잊을 때쯤 다시 나와요. 한 세트는 최대 10개예요.</p>
+          <Link href="/review/sentences/" className="btn btn-brand btn-block btn-lg">
+            문장 복습 시작
+          </Link>
+        </>
+      ) : (
+        <>
+          <p className="option-card-title" aria-live="polite">
+            오늘 복습할 문장이 없어요
+          </p>
+          <p className="muted">문장 퀴즈를 풀면 잊을 때쯤 여기서 다시 보여 드려요.</p>
+          <Link href="/learn/sentence-quiz/" className="btn btn-block btn-lg">
+            문장 퀴즈 풀기
+          </Link>
+        </>
+      )}
+    </section>
+  );
+}
+
+/** 홈: 복습 대기 수(단어 + 문장 합산) + [복습 시작]. 대기 0이면 학습 탭으로 안내 */
+export function HomeReviewCard({ words, sentences }: { words: number | null; sentences: number | null }) {
+  const total = words === null || sentences === null ? null : words + sentences;
+  return (
+    <section className="card" aria-labelledby="review-card-title">
+      <h2 id="review-card-title">오늘의 복습</h2>
+      {total === null ? (
+        <p className="today-count" aria-live="polite">
+          복습할 단어·문장 <strong>…</strong>개
+        </p>
+      ) : total > 0 ? (
+        <>
+          <p className="today-count" aria-live="polite">
+            복습할 단어·문장 <strong>{total}</strong>개
+          </p>
+          <p className="muted">
+            단어 {words}개 · 문장 {sentences}개. 잊을 때쯤 다시 나오는 것들이에요.
+          </p>
+          <Link href={reviewStartHref(words ?? 0, sentences ?? 0)} className="btn btn-brand btn-block btn-lg">
+            복습 시작
+          </Link>
+        </>
+      ) : (
+        <>
+          <p className="option-card-title" aria-live="polite">
+            오늘 복습할 단어·문장이 없어요
+          </p>
+          <p className="muted">새로 배우면 잊을 때쯤 여기서 다시 보여 드려요.</p>
           <Link href="/learn/" className="btn btn-block btn-lg">
             학습하러 가기
           </Link>
@@ -163,7 +235,7 @@ export function GrassCard({ dashboard }: { dashboard: Dashboard }) {
       <p className="grass-detail" aria-live="polite">
         {selectedCell?.label}
       </p>
-      <div className="grass-legend" aria-label="색 범례 (하루 학습한 단어 수 + 말하기·문장 만들기로 푼 문장 수)">
+      <div className="grass-legend" aria-label="색 범례 (하루 학습한 단어 수 + 말하기·문장 만들기·문장 퀴즈로 푼 문장 수)">
         <span className="muted small">적음</span>
         {GRASS_LEGEND.map((item) => (
           <span key={item.level} className="grass-legend-item small">

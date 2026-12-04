@@ -40,7 +40,7 @@
 | 문장 시드 SQL 생성: `content/sentences/{lang}/{level}.json` → `npm run seed:sentences -- --out supabase/migrations/<타임스탬프>_ssong_sentences_seed.sql` (같은 방식) | `scripts/gen-sentence-seed.mjs` |
 | 콘텐츠 집필 규칙 검사: `npm run validate:content` (글자 종류·길이·트랙·전역 유일성·레벨별 개수. `npm test` 에도 들어 있다) | `scripts/validate-content.mjs`, `src/lib/content/` |
 | Supabase 클라이언트(공개 env 2개만), 닉네임 규칙·가입 결과 코드(순수 함수 + 테스트) | `src/lib/supabase/`, `src/lib/auth/` |
-| DB 마이그레이션 22건(`ssong_` 객체만, 모든 테이블 RLS). 모두 적용됨. 목록·적용일은 `docs/02-architecture.md` | `supabase/migrations/` |
+| DB 마이그레이션 23건(`ssong_` 객체만, 모든 테이블 RLS). 모두 적용됨. 목록·적용일은 `docs/02-architecture.md` | `supabase/migrations/` |
 | Next.js(App Router) + TypeScript strict, 정적 export, 하위 경로(basePath) 지원 | `next.config.ts` |
 | 디자인 토큰(라이트/다크 색 변수)과 테마 전환(라이트·다크·시스템, 기본 라이트, 깜빡임 방지) | `src/styles/tokens.css`, `src/lib/theme.ts`, `src/components/ThemeToggle.tsx` |
 | 프로필: 닉네임 변경(7일 1회, 서버 강제)과 아바타 12종(직접 그린 SVG, 색 4 × 모양 3). 홈·랭킹·내 정보에 표시 | `src/components/Avatar.tsx`, `src/features/profile/`, `src/lib/profile/` |

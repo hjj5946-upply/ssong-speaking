@@ -11,12 +11,15 @@ export type Dashboard = {
   /** 한국 날짜 "YYYY-MM-DD" */
   today: string;
   todayWords: number;
+  /** 오늘 복습할 단어 수 */
   reviewDue: number;
+  /** 오늘 복습할 문장 수 (M9-A). 서버가 보내지 않으면 0 */
+  reviewDueSentences: number;
   learnedWords: number;
   levels: LevelProgress[];
   /** 잔디 첫 날(월요일) */
   grassStart: string;
-  /** 날짜별 학습한 단어 수 + 말하기로 연습한 문장 수 + 문장 만들기로 푼 문장 수 (서버 집계, 0인 날은 없음) */
+  /** 날짜별 학습한 단어 수 + 말하기로 연습한 문장 수 + 문장 만들기·문장 퀴즈로 푼 문장 수 (서버 집계, 0인 날은 없음) */
   grass: Map<string, number>;
   /** XP·연속 출석 (M3). 서버가 보내지 않으면 null */
   effort: Effort | null;
@@ -48,6 +51,9 @@ export function parseDashboard(raw: unknown): DashboardResult | null {
   const { lang, today, today_words: todayWords, review_due: reviewDue, learned_words: learnedWords } = raw;
   if (!isLangId(lang) || !isDate(today) || !isDate(raw.grass_start)) return null;
   if (!isCount(todayWords) || !isCount(reviewDue) || !isCount(learnedWords)) return null;
+  // M9-A 에서 추가한 필드: 마이그레이션 적용 전 서버(필드 없음)는 0 으로 본다. 있으면 형식을 확인한다
+  const reviewDueSentences = raw.review_due_sentences === undefined ? 0 : raw.review_due_sentences;
+  if (!isCount(reviewDueSentences)) return null;
   if (!Array.isArray(raw.levels) || !Array.isArray(raw.grass)) return null;
   const levels: LevelProgress[] = [];
   for (const item of raw.levels) {
@@ -66,6 +72,7 @@ export function parseDashboard(raw: unknown): DashboardResult | null {
       today,
       todayWords,
       reviewDue,
+      reviewDueSentences,
       learnedWords,
       levels,
       grassStart: raw.grass_start,
@@ -136,4 +143,16 @@ export function buildGrassWeeks(grassStart: string, today: string, grass: Readon
 export function progressPercent(learned: number, total: number): number {
   if (total <= 0) return 0;
   return Math.min(100, Math.round((learned / total) * 100));
+}
+
+/** 홈 복습 알림: 단어 + 문장 합산 */
+export function reviewDueTotal(dashboard: Pick<Dashboard, "reviewDue" | "reviewDueSentences">): number {
+  return dashboard.reviewDue + dashboard.reviewDueSentences;
+}
+
+/** 홈 복습 카드의 [복습 시작] 이동 경로: 한쪽만 있으면 바로 그 복습, 둘 다 있으면 복습 탭에서 고른다 */
+export function reviewStartHref(words: number, sentences: number): string {
+  if (sentences <= 0) return "/review/session/";
+  if (words <= 0) return "/review/sentences/";
+  return "/review/";
 }

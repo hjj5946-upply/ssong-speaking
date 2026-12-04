@@ -24,7 +24,7 @@
 | PWA | 수동 구현(manifest + 최소 service worker) | 라이브러리는 정적 export와 충돌 가능성이 있어 보류 |
 | 호스팅 | GitHub Pages → (도메인 구입 후) Cloudflare Pages | |
 
-## 현재 폴더 구조 (M6-A 기준, 2026-12-03)
+## 현재 폴더 구조 (M9-A 기준, 2026-12-04)
 ```
 src/
   app/
@@ -35,8 +35,8 @@ src/
     onboarding/          /onboarding/ 닉네임 가입(자유 가입)
     (app)/               로그인·가입을 마친 사용자 영역(라우트 그룹, URL 에는 안 붙음). layout = AppShell
       home/              /home/ 연속 출석·XP + 오늘의 학습 카드 + 오늘의 복습 + 학습 현황(누적·레벨별) + 12주 잔디 + 내 학습 설정
-      learn/             /learn/ 학습 탭(카드 3개: 단어 학습 / 말하기 연습 / 문장 만들기), learn/session/ 오늘의 학습 세션(탭 숨김), learn/speaking/ 말하기 연습 세션(탭 숨김), learn/build/ 문장 만들기 세션(탭 숨김)
-      review/            /review/ 복습 탭(대기 수·[복습 시작]), review/session/ 복습 세션(탭 숨김)
+      learn/             /learn/ 학습 탭(카드 4개: 단어 학습 / 문장 퀴즈 / 말하기 연습 / 문장 만들기), learn/session/ 오늘의 학습 세션(탭 숨김), learn/sentence-quiz/ 문장 퀴즈 세션(탭 숨김), learn/speaking/ 말하기 연습 세션(탭 숨김), learn/build/ 문장 만들기 세션(탭 숨김)
+      review/            /review/ 복습 탭([단어 | 문장] 전환, 대기 수·[복습 시작]), review/session/ 단어 복습 세션(탭 숨김), review/sentences/ 문장 복습 세션(탭 숨김)
       ranking/           /ranking/ 이번 주 친구 랭킹 + 내 친구 코드 + 친구 추가
       me/                /me/ 내 정보(닉네임, 설정 요약, 효과음, 테마, 로그아웃), me/settings/ 학습 설정(첫 설정 겸용)
     start/               게스트 온보딩: / (언어), purpose/, level/, test/(짧은 테스트), taste/(맛보기), done/(종료)
@@ -54,9 +54,10 @@ src/
     settings/            api.ts — ssong_user_settings 조회, ssong_save_settings RPC 호출
     app/                 AppShell(가드·설정 컨텍스트·하단 탭), Home(오늘의 학습·복습·현황·잔디·설정), pages(학습 탭·복습 탭·내 정보·설정), sound(효과음·XP 획득음)
     learn/               StudySession(새 단어·복습 세션 시작과 상태별 화면), SessionRunner(카드 → 퀴즈(유형별 문제: 뜻 고르기·단어 고르기·예문 빈칸) → 제출 → 서버 판정 결과·다음 복습 예정, 두 종류 공용), StudySettingTag, api(시작·제출 RPC)
+    sentence-quiz/       SentenceQuizCard(학습 탭 카드), SentenceQuizSession(kind = quiz | review 공용: 시작·상태별 화면 → 보기 누르면 서버 판정·정답 표시 → 마감 → 결과·XP·상한 안내·틀린 문장 복기), api(시작 2종·답변·마감 RPC)
     build/               BuildCard(학습 탭 카드), BuildSession(시작·상태별 화면 → 문항별 조각 조립 → 서버 판정·정답 표시 → 마감 → 결과·XP·상한 안내), api(시작·답변·마감 RPC)
     speaking/            SpeakingCard(학습 탭 카드), SpeakingSession(시작·상태별 화면 → 문장별 듣기·말하기·표시용 추정 점수 → 제출 → 서버 채점 결과·XP·상한 안내, 자기 평가 모드), api(시작·제출 RPC)
-    dashboard/           api(ssong_get_dashboard 호출·useDashboard), DashboardCards(연속 출석·XP, 복습 카드, 학습 현황, 12주 잔디)
+    dashboard/           api(ssong_get_dashboard 호출·useDashboard), DashboardCards(연속 출석·XP, 복습 카드(단어·문장·홈 합산), 학습 현황, 12주 잔디)
     ranking/             api(랭킹·친구 코드·친구 추가·친구 삭제 RPC), RankingTab(순위표 = 친구 목록, 줄마다 아바타·[삭제]+확인 팝업, 코드 복사, 코드 입력·상한 안내)
     profile/             api(닉네임 변경·아바타 저장 RPC), ProfileCards(내 정보 상단 아바타+닉네임, 닉네임 변경 흐름, 아바타 12칸 격자)
     speech-lab/          SpeechLab.tsx (음성 실험 화면, 진단에 인앱 여부·AudioContext 상태 포함)
@@ -80,6 +81,7 @@ src/
     basePath.ts          하위 경로 환경변수
     inapp.ts             카카오톡 인앱 판정(user agent), 외부 열기 주소(같은 origin·basePath 아래만 허용), 듣기 불가 문구 + 테스트
     theme.ts             테마 저장·적용, 첫 렌더용 인라인 스크립트
+    sentenceQuiz/        session.ts(문장 퀴즈·문장 복습 시작·답변·마감 응답 해석, 보기 표시 상태, 이어하기 위치, 복기 목록, 상한 문구) + 테스트
     build/               session.ts(문장 만들기 시작·답변·마감 응답 해석, 조각 놓기·빼기·확인 활성화, 상한 문구) + 테스트
     similarity/          문장 일치율(순수 함수, 말하기 실험 화면용) + 단위 테스트
     speaking/            score.ts(채점 미리보기: 정규화·LCS 점수, 서버 ssong_speaking_score 와 같은 규칙), scoreVectors.json(서버·화면 공용 테스트 벡터), session.ts(시작·제출 응답 해석, 제출 데이터, 음성 인식 오류 안내, 상한 문구), sentenceSeed.ts + 테스트
@@ -237,6 +239,27 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
 - 잔디(`ssong_get_dashboard` 교체) = 단어 수 + 말하기 문장 수 + 문장 만들기로 답한 문장 수. 응답 필드 모양은 그대로.
 - 소리를 쓰지 않으므로 카카오톡 인앱에서도 끝까지 된다. 정답 문장 듣기(TTS)만 쓸 수 없으면 비활성.
 
+## 문장 퀴즈·문장 복습 흐름 (M9-A, 적용됨 2026-12-04: `20261222000000_ssong_sentence_quiz.sql`)
+```
+시작(퀴즈): rpc ssong_start_sentence_quiz() → 문장 만들기와 같은 선정 규칙(목적 트랙 → 모자라면 같은 레벨 daily, 문장 퀴즈 미응답 문장 우선, 12시간 이어하기)
+시작(복습): rpc ssong_start_sentence_review() → ssong_user_sentences 중 due_at 이 지난 문장(현재 언어), 상자 낮은 순 → due_at 오래된 순, 최대 10. 없으면 empty
+      문항 만들기(ssong_squiz_items): 빈칸을 만들 수 있는 문장 중 무작위 floor(n/2) 개는 빈칸, 나머지는 뜻 고르기
+        뜻 고르기: 영어 문장 → 한국어 뜻 4지선다(오답 = 같은 레벨 다른 문장 번역, 서로 다르고 정답과 다름)
+        빈칸: 학습 단어를 빈칸으로(ssong_squiz_blank, D-072) + 한국어 뜻 힌트 → 단어 4지선다
+      → {session_id, kind, resumed, items[{ord, type, choices, answered, (meaning) sentence | (blank) blank_sentence, translation
+                                          + 답한 문항만 choice, answer, correct, sentence, translation}], daily_cap, today_squiz_xp}
+      정답 번호·정답 뜻·빈칸 단어는 답하기 전에는 응답에 없다(세션·결과·복습 테이블은 RPC 전용)
+답변: rpc ssong_answer_sentence_quiz(session_id, ord, choice) → 범위 검사(아니면 invalid_choice, 저장 없음) → 판정 → ssong_squiz_results 저장
+      → 문장 복습 상태 갱신(ssong_srs_next, 단어와 같은 함수) → {choice, answer, correct, sentence, translation}
+      문항당 한 번만(already_answered + 첫 결과), 12시간 지난 세트는 expired, 마감된 세트는 finished
+마감: rpc ssong_finish_sentence_quiz(session_id) → 미응답 문항 오답 기록(복습 상태는 그대로) → XP(ssong_squiz_rules: 정답 10, 완료 보너스 20)
+      → 하루 상한 300(KST, 문장 퀴즈 + 문장 복습 합산, 보너스 먼저) → ssong_xp_events(kind 'squiz'·'squiz_bonus', squiz_session_id)
+```
+- 단어 SRS 규칙(코드 기준 요약): 단어 세트(새 단어·복습)를 **제출**하면 답한 모든 단어를 `ssong_user_words` 에 upsert 한다. 처음이면 상자 0 기준으로 계산해 맞히면 상자 1(다음날 0시 KST), 틀리면 상자 0(바로). 이후 맞히면 +1(최대 5), 틀리면 0. 간격 0/1/3/7/14/30일. 복습 대상은 `due_at <= now`(현재 언어), 상자 낮은 순 → due_at → 마지막 응답. 단어 복습 XP 는 새 단어와 같고 상한 없음.
+- 문장 SRS 는 위 규칙을 그대로 쓰되 저장 시점만 "문항에 답할 때"다(문장 퀴즈는 문항마다 서버에 바로 저장). 답하지 않은 문항은 단어처럼 기록하지 않는다.
+- 출석(`ssong_streak` 교체): 문장 퀴즈·문장 복습 세트 완료 마감도 출석. 잔디(`ssong_get_dashboard` 교체) = 단어 + 말하기 + 문장 만들기 + 문장 퀴즈로 답한 문장 수. 응답에 `review_due_sentences` 추가.
+- 소리를 쓰지 않으므로 카카오톡 인앱에서도 끝까지 된다.
+
 ## 정적 export 제약 (GitHub Pages)
 사용하지 않는 것: API Routes/Route Handlers, SSR, middleware, 서버 액션, `next/image` 서버 최적화(`images.unoptimized: true` 사용).
 하위 경로 배포: 프로젝트 사이트 주소가 `https://<아이디>.github.io/<저장소명>/`이므로 `NEXT_PUBLIC_BASE_PATH`로 `basePath`/`assetPrefix`를 제어한다. manifest의 `start_url`/`scope`, service worker 경로, 아이콘 경로도 basePath를 따라야 한다.
@@ -261,15 +284,15 @@ interface SpeechProvider {
 // ssong_srs_next(box, is_correct, now) → (box, due_at). FSRS 등으로 바꿀 때 이 함수만 교체
 ```
 
-## DB 한눈에 보기 (2026-12-03, 마이그레이션 18건 적용)
-아래 목록은 마이그레이션 파일과 2026-12-03 실제 DB 읽기 전용 조회(`begin transaction read only`)로 확인했다. 개별 객체의 자세한 설명은 아래 "데이터 모델"의 단계별 표에 있다.
+## DB 한눈에 보기 (2026-12-04, 마이그레이션 23건 적용)
+아래 목록은 마이그레이션 파일과 2026-12-03·2026-12-04 실제 DB 읽기 전용 조회(`begin transaction read only`)로 확인했다. 개별 객체의 자세한 설명은 아래 "데이터 모델"의 단계별 표에 있다.
 
 ### 서버 권한 원칙
-- 모든 `ssong_` 테이블(18개)은 RLS 가 켜져 있다. 클라이언트(authenticated)가 직접 읽을 수 있는 테이블은 **본인 행 SELECT 정책 1개 + SELECT 권한만** 있는 9개뿐이고, INSERT/UPDATE/DELETE 권한은 어느 테이블에도 없다. anon 은 어떤 테이블도 읽지 못한다.
+- 모든 `ssong_` 테이블(21개)은 RLS 가 켜져 있다. 클라이언트(authenticated)가 직접 읽을 수 있는 테이블은 **본인 행 SELECT 정책 1개 + SELECT 권한만** 있는 9개뿐이고, INSERT/UPDATE/DELETE 권한은 어느 테이블에도 없다. anon 은 어떤 테이블도 읽지 못한다.
 - 정답·문제·콘텐츠가 든 테이블(세션, 단어, 문장, 트랙)은 정책 없음 + 권한 회수 → 직접 조회 차단, RPC 응답으로만 본다.
-- 쓰기와 중요한 계산(정답 판정, XP, 상한, 복습 간격, 출석, 랭킹)은 모두 DB 함수가 한다. 클라이언트용 함수는 전부 `SECURITY DEFINER`, 모든 `ssong_` 함수(50개)는 `search_path = ''` 이다. 내부 함수는 PUBLIC·anon·authenticated 실행 권한을 회수한다.
+- 쓰기와 중요한 계산(정답 판정, XP, 상한, 복습 간격, 출석, 랭킹)은 모두 DB 함수가 한다. 클라이언트용 함수는 전부 `SECURITY DEFINER`, 모든 `ssong_` 함수(66개, 2026-12-04 조회)는 `search_path = ''` 이다. 내부 함수는 PUBLIC·anon·authenticated 실행 권한을 회수한다.
 
-### 테이블 (18개)
+### 테이블 (21개)
 | 테이블 | 만든 마이그레이션 | 클라이언트 접근 |
 |---|---|---|
 | `ssong_profiles` | 20261201000000 | 본인 행 SELECT |
@@ -290,14 +313,19 @@ interface SpeechProvider {
 | `ssong_speaking_results` | 20261210000000 | 본인 행 SELECT |
 | `ssong_build_sessions` | 20261217000000 | 차단 |
 | `ssong_build_results` | 20261217000000 | 본인 행 SELECT |
+| `ssong_squiz_sessions` | 20261222000000 | 차단 |
+| `ssong_squiz_results` | 20261222000000 | 차단 |
+| `ssong_user_sentences` | 20261222000000 | 차단 |
 
-### 함수 (55개 = 클라이언트용 21 + 내부 전용 34)
+### 함수 (66개 = 클라이언트용 25 + 내부 전용 41)
+아래 표는 M8-A 시점(55개)이다. M9-A(2026-12-04 적용)가 더한 함수: 클라이언트용 `ssong_start_sentence_quiz()`, `ssong_start_sentence_review()`, `ssong_answer_sentence_quiz(uuid, int, int)`, `ssong_finish_sentence_quiz(uuid)` · 내부 전용 `ssong_squiz_rules`, `ssong_squiz_xp_today`, `ssong_squiz_blank`, `ssong_squiz_items`, `ssong_squiz_payload`, `ssong_squiz_answer_result`, `ssong_squiz_result`. 교체: `ssong_streak`, `ssong_get_dashboard`.
+
 | 구분 | 함수 |
 |---|---|
 | 클라이언트용(authenticated 만 실행, anon 불가) 21개 | 가입·설정: `ssong_register(text)`, `ssong_save_settings(text, text, int)`, `ssong_redeem_invite(text, text)`(휴면, 호출처 없음) · 단어 학습·복습: `ssong_start_session(int)`, `ssong_start_review(int)`, `ssong_submit_answers(uuid, jsonb)` · 홈: `ssong_get_dashboard()` · 말하기: `ssong_start_speaking()`, `ssong_submit_speaking(uuid, jsonb)` · 문장 만들기: `ssong_start_build()`, `ssong_answer_build(uuid, int, int[])`, `ssong_finish_build(uuid)` · 친구·랭킹: `ssong_get_friend_code()`, `ssong_add_friend(text)`, `ssong_remove_friend(text)`, `ssong_get_weekly_ranking()`, `ssong_get_global_ranking()` · 프로필: `ssong_change_nickname(text)`, `ssong_set_avatar(text)`, `ssong_get_ranking_public()`, `ssong_set_ranking_public(boolean)` |
 | 내부 전용(실행 권한 회수) 34개 | 규칙 값(교체 단위): `ssong_xp_for`, `ssong_speaking_rules`, `ssong_build_rules`, `ssong_friend_limit`, `ssong_avatar_keys`, `ssong_global_ranking_size` · 계산: `ssong_srs_next`, `ssong_week_start`, `ssong_streak`, `ssong_weekly_rank_rows`, `ssong_weekly_ranking`, `ssong_global_ranking`, `ssong_speaking_words`, `ssong_speaking_score`, `ssong_speaking_award`, `ssong_speaking_xp_today`, `ssong_build_xp_today`, `ssong_nickname_normalize`, `ssong_nickname_valid`, `ssong_nickname_cooldown` · 문제·조각 만들기: `ssong_build_typed_quiz`, `ssong_build_question`, `ssong_pick_quiz_type`, `ssong_blank_example`, `ssong_build_tokens`, `ssong_build_shuffle`, `ssong_ensure_friend_code` · 응답 만들기: `ssong_session_payload`, `ssong_session_result`, `ssong_speaking_payload`, `ssong_speaking_result`, `ssong_build_payload`, `ssong_build_answer_result`, `ssong_build_result` |
 
-### 마이그레이션 (22건, 모두 적용됨)
+### 마이그레이션 (23건, 모두 적용됨)
 적용일은 이 문서·`docs/03-roadmap.md` 의 적용 기록 기준이다(DB 이력 표에는 적용 시각이 없다).
 
 | 번호 | 내용 | 단계 | 적용일 |
@@ -324,6 +352,7 @@ interface SpeechProvider {
 | 20261219000000 | 단어 시드 5차 (누적 918) | M8-A | 2026-12-04 |
 | 20261220000000 | 문장 시드 3차 (누적 370) | M8-A | 2026-12-04 |
 | 20261221000000 | 미사용 함수 `ssong_build_quiz(uuid[])` 삭제 | M8-A | 2026-12-04 |
+| 20261222000000 | 문장 퀴즈 2종 + 문장 복습(SRS), XP 기록 확장 | M9-A | 2026-12-04 |
 
 ### XP·상한·출석 요약
 | 활동 | XP (값의 출처) | 하루 상한 (KST) | 출석 |
@@ -331,6 +360,7 @@ interface SpeechProvider {
 | 단어 학습·복습 세트 | 정답당 10 + 세트 제출 보너스 20 (`ssong_xp_for`) | 없음 | 세트 제출(보너스 기록) |
 | 말하기 연습 | 음성 통과 15, 자기 평가 통과 5, 세트 보너스 20 (`ssong_speaking_rules`) | 300, 보너스 먼저 지급 | 세트 제출 (XP 0 이어도) |
 | 문장 만들기 | 정답당 10 + 모든 문항 응답 시 보너스 20 (`ssong_build_rules`) | 300 (말하기와 별도), 보너스 먼저 지급 | 모든 문항에 답하고 마감 (XP 0 이어도) |
+| 문장 퀴즈·문장 복습 (M9-A) | 정답당 10 + 모든 문항 응답 시 보너스 20 (`ssong_squiz_rules`) | 300 (둘 합산, 말하기·문장 만들기와 별도), 보너스 먼저 지급 | 모든 문항에 답하고 마감 (XP 0 이어도) |
 - 오늘 XP·주간 XP·주간 랭킹은 `ssong_xp_events` 의 모든 기록을 더한다. 상한에 걸려 0 이 된 지급분은 기록 행을 만들지 않는다.
 - 잔디 칸 숫자 = 그날 학습·복습한 서로 다른 단어 수 + 말하기로 연습한 문장 수 + 문장 만들기로 답한 문장 수.
 
@@ -468,6 +498,21 @@ interface SpeechProvider {
 - 새 객체·새 열·새 함수는 없다. 기존 단어·문장의 id 와 학습 기록은 그대로 두고, 같은 `content_key` 는 내용만 갱신한다.
 - 삭제 대상 함수의 참조는 모두 정리했다: `supabase/tests/quizTypes.db.test.ts` 는 `ssong_build_typed_quiz` 로 만든 문제에서 `type`·`sentence` 키를 떼어 "이전 형식" 세션을 만들고, 권한·속성 점검 목록(friends·review·sentenceBuild)에서는 이 함수를 뺐다. 삭제 뒤 함수가 남아 있지 않음을 DB 테스트가 확인한다.
 - 적용 후 읽기 확인(2026-12-04): 단어 618 → **918**(트랙 연결 1076 → **1510**), 문장 250 → **370**(트랙 연결 444 → **629**), 빈칸 가능 단어 579 → **879**. `ssong_` 함수 56 → **55**(빠진 것은 `ssong_build_quiz(uuid[])` 하나뿐, 추가 0), authenticated 실행 21·anon 0 불변. 기존 618단어·250문장의 내용 md5 불변(`15e21ade…`, `49498a4d…`), 프로필 3·친구 0·XP 16행 850XP 불변. 토이 객체 md5 4범주(테이블 10·컬럼 40·정책 22·함수 3) 모두 불변. 이력 22건. 조회는 `begin transaction read only` 안에서 하고 쓰기 시도가 25006 으로 거부되는 것까지 확인.
+
+### 적용됨 (M9-A, 2026-12-04, `supabase/migrations/20261222000000_ssong_sentence_quiz.sql`)
+| 객체 | 내용 | 접근 |
+|---|---|---|
+| `ssong_squiz_sessions` | `user_id`, `kind`(quiz/review), `lang`, `level`, `purpose`, `track`, `filled_from_daily`, `items` jsonb(문항·보기·정답 번호·원문·번역), `status`(started/submitted), `completed`, `created_at`, `submitted_at` | RLS 켜고 정책·권한 없음(RPC 전용) |
+| `ssong_squiz_results` | PK(session_id, ord), `sentence_id`, `user_id`, `quiz_type`(meaning/blank), `answered`, `correct`, `choice`, `answered_at` | RLS 켜고 정책·권한 없음(RPC 전용) |
+| `ssong_user_sentences` | PK(user_id, sentence_id), `box`(0~5), `due_at`, `correct_count`, `wrong_count`, `last_answered_at` (단어 `ssong_user_words` 와 같은 모양) | RLS 켜고 정책·권한 없음(RPC 전용) |
+| `ssong_xp_events` 변경 | `squiz_session_id` 추가(FK), 세션 id 네 가지 중 정확히 하나, kind 에 'squiz'·'squiz_bonus' 추가(문장 퀴즈 세션에만), unique(squiz_session_id, kind) | 기존과 같음 |
+| `ssong_squiz_rules`, `ssong_squiz_blank`, `ssong_squiz_items` | 규칙 값(10/20/300/10), 빈칸 문항, 세트 문항 만들기 | 내부 전용 |
+| `ssong_squiz_xp_today`, `ssong_squiz_payload`, `ssong_squiz_answer_result`, `ssong_squiz_result` | 오늘 문장 퀴즈 XP(복습 포함), 시작·답변·마감 응답 | 내부 전용 |
+| `ssong_start_sentence_quiz()`, `ssong_start_sentence_review()`, `ssong_answer_sentence_quiz(uuid, int, int)`, `ssong_finish_sentence_quiz(uuid)` | 시작 2종·답변·마감 (SECURITY DEFINER, search_path = '') | authenticated만 |
+| `ssong_streak`·`ssong_get_dashboard` (교체) | 출석에 문장 퀴즈 완료 마감 포함, 잔디에 문장 퀴즈 문장 수 포함, `review_due_sentences` 추가(기존 필드 그대로) | 기존과 같음 |
+- 새 응답에는 `user_id` 를 넣지 않는다. 앱 전체가 쓰는 프로필 조회는 건드리지 않는다(D-064).
+- 데이터 INSERT/UPDATE/DELETE 문은 없다. 기존 콘텐츠·기존 마이그레이션은 바꾸지 않는다.
+- 적용 후 읽기 확인(2026-12-04): 드라이런 대상 1건만 확인 후 `db push`. 이력 22 → **23**(마지막 20261222000000), `ssong_` 함수 55 → **66**(추가 11개뿐·삭제 0, 전부 `search_path = ''`), authenticated 실행 21 → **25**(새 RPC 4개)·anon 0, 새 내부 함수 7개 실행 권한 없음, 새 RPC 4개 SECURITY DEFINER. 테이블 18 → **21** 전부 RLS, 새 테이블 3개 정책 0·anon/authenticated 권한 없음·행 0. `ssong_xp_events` 16행·850XP·kind별(correct 8, set_bonus 8) 불변, `squiz_session_id` 열과 새 제약 2개(`squiz_kind_check`, `squiz_session_kind_key`)·교체 제약 2개 존재. 프로필 3·친구 0·단어 918·word_tracks 1510·문장 370·sentence_tracks 629, 먼저 들어간 618단어·250문장 내용 md5 불변. 토이 객체 md5 4범주(테이블·컬럼·정책·함수) 불변. 사용자 3명의 `ssong_get_dashboard` 응답을 적용 전후로 비교해 차이는 `review_due_sentences`(모두 0) 추가뿐(연속 출석·오늘 출석 그대로). 조회는 `begin transaction read only` 안에서 하고 쓰기 시도가 25006 으로 거부되는 것까지 확인.
 
 ### 이후 (개념 초안 — 진행하며 확정, 모두 `ssong_` 접두어)
 - `ssong_profiles` 확장: 현재 레벨, 환경설정(테마, 효과음)

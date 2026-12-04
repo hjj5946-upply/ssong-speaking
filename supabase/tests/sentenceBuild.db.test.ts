@@ -791,8 +791,8 @@ describe("출석·랭킹·대시보드 반영", () => {
     expect(d.attended_today).toBe(true);
     expect(d.today_words).toBe(0);
     expect(d.grass.find((g: any) => g.date === d.today).count).toBe(10);
-    // 응답 필드 모양 그대로
-    expect(Object.keys(d).sort()).toEqual(
+    // 응답 필드 모양 그대로 (뒤 마이그레이션은 필드를 더하기만 한다: M9-A review_due_sentences)
+    expect(Object.keys(d).filter((k) => k !== "review_due_sentences").sort()).toEqual(
       [
         "attended_today",
         "grass",
