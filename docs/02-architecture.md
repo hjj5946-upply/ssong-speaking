@@ -354,6 +354,20 @@ interface SpeechProvider {
 | 20261221000000 | 미사용 함수 `ssong_build_quiz(uuid[])` 삭제 | M8-A | 2026-12-04 |
 | 20261222000000 | 문장 퀴즈 2종 + 문장 복습(SRS), XP 기록 확장 | M9-A | 2026-12-04 |
 
+### 적용 전후 검증 기준값 (2026-12-04 정함)
+마이그레이션 적용 전후 비교에 쓰는 값이다. 조회는 모두 `begin transaction read only` 안에서 한다. 계산식이 바뀌면 값도 바뀌므로 **아래 계산식 그대로** 계산한다.
+
+| 기준 | 계산식 (요약) | 현재 값 (2026-12-04, M9-A 적용 전후 동일) |
+|---|---|---|
+| 기존 618단어 내용 | `ssong_words` 를 `created_at, content_key` 순으로 처음 618행 → 그 행들을 `content_key` 순으로 `content_key\|word\|meaning_ko\|example\|example_ko` 로 잇고 줄바꿈 문자(SQL `E'\n'`)로 합친 문자열의 md5 | `5ad69fadb0cf39a9ea0cbb6348961bc1` |
+| 기존 250문장 내용 | `ssong_sentences` 를 `created_at, content_key` 순으로 처음 250행 → `content_key` 순으로 `content_key\|sentence\|translation` 을 줄바꿈으로 합친 md5 | `019342d413b7e4593222406785da3cdf` |
+| 토이 테이블 | `public` 의 `ssong_` 아닌 relkind r·v·m·p(**시퀀스 제외**): `relname\|\|relkind\|\|relrowsecurity` 를 relname 순으로 `,` 로 합친 md5 (개수:md5) | `8:e8a412469c4080894277e4470758aa5e` (테이블 7 + 뷰 1) |
+| 토이 컬럼 | `information_schema.columns` 의 `public`·`ssong_` 아닌 테이블: `table.column:data_type:is_nullable:column_default` 를 (table, column) 순으로 `,` 로 합친 md5 | `40:24730e0fcc8faf0c005b91db217bbd25` |
+| 토이 정책 | `pg_policies` 의 `public`·`ssong_` 아닌 테이블: `table.policy:cmd:qual:with_check` 를 (table, policy) 순으로 `,` 로 합친 md5 | `22:25f6a315e00b74d8e87cbd38abf1f207` |
+| 토이 함수 | `public` 의 `ssong_` 아닌 함수: `regprocedure:md5(prosrc)` 를 서명 순으로 `,` 로 합친 md5 | `3:e490566e00e03375ed137ed3f9fb9e86` |
+- 이전 보고의 옛 값(618단어 `15e21ade…`, 250문장 `49498a4d…`, 토이 테이블 10 = 시퀀스 2 포함)은 계산식이 남아 있지 않아 재현할 수 없으므로 **폐기**한다. 이후 비교는 위 값만 쓴다.
+- 그 밖에 함께 보는 값: 이력 건수, `ssong_` 함수 수·서명 목록 md5·authenticated/anon 실행 가능 수, `ssong_` 테이블 수와 RLS, 프로필·친구·XP 행 수와 합계·kind별 개수, 단어·트랙·문장·트랙 수, 사용자별 `ssong_get_dashboard` 응답(JWT 클레임만 설정, 쓰기 없음).
+
 ### XP·상한·출석 요약
 | 활동 | XP (값의 출처) | 하루 상한 (KST) | 출석 |
 |---|---|---|---|

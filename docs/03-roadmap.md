@@ -16,7 +16,7 @@
 | M6-A 문장 만들기 | 완료 | 완료 | 완료 | 목업 화면 확인, 실기기 확인 |
 | M7-A 전체 랭킹·공개 설정 | 완료 | 완료 | 완료 | 목업 화면 확인, 실기기 확인, 두 계정 통합 확인 |
 | M8-A 콘텐츠 2차 확대 + 함수 정리 | 완료(단어 918·문장 370, 미사용 함수 삭제) | 완료 | 해당 없음 | 레벨 정확도 검수, 실사용 반응 보기 |
-| M9-A 문장 퀴즈·문장 복습 | 완료 | 완료 | 배포 확인 중 | 목업 화면 확인, 실기기 확인 |
+| M9-A 문장 퀴즈·문장 복습 | 완료 | 완료 | 완료 | 목업 화면 확인, 실기기 확인, 실사용 확인 |
 
 "화면 배포 완료"의 근거: 각 단계 커밋의 GitHub Actions 실행(build·deploy)이 성공했고, 2026-12-03 배포 사이트(https://hjj5946-upply.github.io/ssong-speaking/)에서 해당 화면(`/learn/speaking/`, `/learn/build/`, `/me/`, `/ranking/`)이 200 으로 응답하며 배포 번들에 해당 RPC 이름이 들어 있음을 확인했다.
 
@@ -223,7 +223,7 @@ M0 관문(Gate): 테스트 결과로 아래 중 하나를 결정한다.
 - [x] 기존 DB 테스트 1곳 조정: `sentenceBuild.db.test.ts` 의 대시보드 키 집합 비교에서 M9-A 가 더한 `review_due_sentences` 만 빼고 비교(필드 추가만 했음을 그대로 확인)
 - [ ] 목업 응답 기반 화면 확인(390px, 라이트·다크)
 - [x] 마이그레이션 적용 → 읽기 확인 (2026-12-04, R-22: 새 화면이 새 RPC 를 부르므로 **마이그레이션 먼저 → 화면 배포 나중**. 드라이런 대상 1건만 확인 후 `db push`. 이력 22 → **23**(마지막 20261222000000), `ssong_` 함수 55 → **66**(추가 11개뿐·삭제 0, 전부 `search_path = ''`), authenticated 실행 21 → **25**(새 RPC 4개)·anon 0, 새 내부 함수 7개 실행 권한 없음, 새 RPC 4개 SECURITY DEFINER. 테이블 18 → **21** 전부 RLS, 새 테이블 3개 정책 0·anon/authenticated 권한 없음·행 0. `ssong_xp_events` 16행·850XP·kind별(correct 8, set_bonus 8) 불변, `squiz_session_id` 열과 새 제약 2개(`squiz_kind_check`, `squiz_session_kind_key`)·교체 제약 2개 존재. 프로필 3·친구 0·단어 918·word_tracks 1510·문장 370·sentence_tracks 629, 먼저 들어간 618단어·250문장 내용 md5 불변. 토이 객체 md5 4범주(테이블·컬럼·정책·함수) 불변. 사용자 3명의 `ssong_get_dashboard` 응답을 적용 전후로 비교해 차이는 `review_due_sentences`(모두 0) 추가뿐(연속 출석·오늘 출석 그대로). 조회는 `begin transaction read only` 안에서 하고 쓰기 시도가 25006 으로 거부되는 것까지 확인.)
-- [ ] 화면 배포 확인
+- [x] 화면 배포 확인 (커밋 `53f3058`, GitHub Actions 실행 47291949633 build·deploy 성공 2026-12-04. 배포 사이트 `/learn/sentence-quiz/`(제목 "문장 퀴즈 · 쏭스피킹")·`/review/sentences/`(제목 "문장 복습 · 쏭스피킹")·`/review/` 모두 200, 번들 `_next/static/chunks/2jv3owls8pxia.js` 에 `ssong_start_sentence_quiz`·`ssong_start_sentence_review`·`ssong_answer_sentence_quiz`·`ssong_finish_sentence_quiz` 4개 포함 확인)
 - [ ] 실기기 확인(카카오톡 인앱에서 소리 없이 끝까지, 보기 버튼 터치 영역, 긴 번역 보기 줄바꿈)
 
 ## 이후 후보
