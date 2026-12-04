@@ -540,6 +540,338 @@
       "tracks": [
         "daily"
       ]
+    },
+    {
+      "key": "sen-en-3-61",
+      "sentence": "Travel insurance covers most medical costs abroad.",
+      "translation": "여행 보험은 해외의 의료 비용을 대부분 보장해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-3-62",
+      "sentence": "Our itinerary includes two museums and a temple.",
+      "translation": "우리 일정에는 박물관 두 곳과 사원 하나가 들어 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-3-63",
+      "sentence": "Security at the airport was slower than usual.",
+      "translation": "공항 보안 검사는 평소보다 느렸어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-3-64",
+      "sentence": "The next destination on our route is a small island.",
+      "translation": "우리 경로의 다음 목적지는 작은 섬이에요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-3-65",
+      "sentence": "Please attach the proposal to your email.",
+      "translation": "제안서를 이메일에 첨부해 주세요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-3-66",
+      "sentence": "My colleague will handle the client tomorrow.",
+      "translation": "제 동료가 내일 그 고객을 담당할 거예요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-3-67",
+      "sentence": "Our branch earns a steady income every month.",
+      "translation": "우리 지점은 매달 꾸준한 수입을 올려요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-3-68",
+      "sentence": "We must meet the deadline without extra expense.",
+      "translation": "우리는 추가 비용 없이 기한을 맞춰야 해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-3-69",
+      "sentence": "We cannot find a reliable supply of quality parts.",
+      "translation": "우리는 믿을 만한 양질의 부품 공급처를 찾지 못해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-3-70",
+      "sentence": "Modern technology affects education in many ways.",
+      "translation": "현대 기술은 여러 방식으로 교육에 영향을 줘요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-3-71",
+      "sentence": "The research reveals a clear trend in our society.",
+      "translation": "그 연구는 우리 사회의 분명한 흐름을 드러내요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-3-72",
+      "sentence": "Summarize the main idea of this passage in one sentence.",
+      "translation": "이 지문의 핵심 생각을 한 문장으로 요약하세요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-3-73",
+      "sentence": "The price depends on the season.",
+      "translation": "가격은 계절에 따라 달라져요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-74",
+      "sentence": "Regular sleep can increase your energy.",
+      "translation": "규칙적인 수면은 활력을 높일 수 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-75",
+      "sentence": "I doubt the weather will improve.",
+      "translation": "날씨가 좋아질지 의심스러워요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-76",
+      "sentence": "We communicate by letter every month.",
+      "translation": "우리는 매달 편지로 연락해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-77",
+      "sentence": "They combine fresh fruit and honey.",
+      "translation": "그들은 신선한 과일과 꿀을 섞어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-78",
+      "sentence": "Please consider my small request once more.",
+      "translation": "제 작은 요청을 한 번 더 고려해 주세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-79",
+      "sentence": "She manages the whole garden by herself.",
+      "translation": "그녀는 정원 전체를 혼자서 관리해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-80",
+      "sentence": "My neighbor complains about every small thing.",
+      "translation": "제 이웃은 모든 사소한 일에 불평해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-81",
+      "sentence": "He was exhausted after the long walk.",
+      "translation": "그는 오래 걸은 뒤에 기진맥진했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-82",
+      "sentence": "Do not compare yourself with other people.",
+      "translation": "자신을 다른 사람과 비교하지 마세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-83",
+      "sentence": "This bus stop is very convenient for us.",
+      "translation": "이 버스 정류장은 우리에게 매우 편리해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-84",
+      "sentence": "I prepare my lunch early the night before.",
+      "translation": "저는 전날 밤 일찍 점심을 준비해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-85",
+      "sentence": "This simple recipe requires only four fresh ingredients.",
+      "translation": "이 간단한 조리법은 신선한 재료 네 가지만 필요해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-86",
+      "sentence": "I agree with your advice about this matter.",
+      "translation": "이 일에 대한 당신의 조언에 동의해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-87",
+      "sentence": "We should reduce the noise in this building.",
+      "translation": "우리는 이 건물의 소음을 줄여야 해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-88",
+      "sentence": "Each student is responsible for their own notebook.",
+      "translation": "각 학생은 자기 공책을 책임져요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-89",
+      "sentence": "Children develop useful skills through simple daily play.",
+      "translation": "아이들은 날마다 하는 단순한 놀이를 통해 유용한 기술을 길러요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-90",
+      "sentence": "Her generous gift surprised everyone in the class.",
+      "translation": "그녀의 후한 선물은 반 아이들 모두를 놀라게 했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-91",
+      "sentence": "Can you identify the bird by its song?",
+      "translation": "그 새를 노랫소리로 알아볼 수 있어요?",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-92",
+      "sentence": "Imagine a quiet morning without any loud noise.",
+      "translation": "큰 소음이 없는 조용한 아침을 상상해 보세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-93",
+      "sentence": "The doctor examined my sore throat very carefully.",
+      "translation": "의사가 제 아픈 목을 아주 주의 깊게 진찰했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-94",
+      "sentence": "She achieved her goal after years of hard effort.",
+      "translation": "그녀는 여러 해의 힘든 노력 끝에 목표를 이뤘어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-95",
+      "sentence": "We celebrate my birthday with a small sweet cake.",
+      "translation": "우리는 작고 달콤한 케이크로 제 생일을 축하해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-96",
+      "sentence": "He created a simple song for the young children.",
+      "translation": "그는 어린아이들을 위해 단순한 노래를 만들었어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-97",
+      "sentence": "I discovered a quiet path behind the old library.",
+      "translation": "저는 오래된 도서관 뒤에서 조용한 길을 발견했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-98",
+      "sentence": "Please continue the story after we finish the short break.",
+      "translation": "짧은 휴식을 마친 뒤에 이야기를 계속해 주세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-99",
+      "sentence": "The two sides debated the issue for more than three hours.",
+      "translation": "양쪽은 그 문제를 세 시간 넘게 토론했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-3-100",
+      "sentence": "I applied for a part time job at the market last week.",
+      "translation": "저는 지난주에 시장에서 시간제 일자리에 지원했어요.",
+      "tracks": [
+        "daily"
+      ]
     }
   ]
 }

@@ -497,6 +497,331 @@
       "tracks": [
         "daily"
       ]
+    },
+    {
+      "key": "sen-en-0-61",
+      "sentence": "Sugar, please.",
+      "translation": "설탕 주세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-62",
+      "sentence": "Stand up.",
+      "translation": "일어나세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-63",
+      "sentence": "Open your mouth.",
+      "translation": "입을 벌리세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-64",
+      "sentence": "I like juice.",
+      "translation": "저는 주스를 좋아해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-65",
+      "sentence": "Sheep eat grass.",
+      "translation": "양들이 풀을 먹어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-66",
+      "sentence": "Close the box.",
+      "translation": "상자를 닫으세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-67",
+      "sentence": "Ten boys run.",
+      "translation": "남자아이 열 명이 달려요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-68",
+      "sentence": "I feel cold.",
+      "translation": "저는 추워요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-69",
+      "sentence": "The cow walks.",
+      "translation": "소가 걸어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-70",
+      "sentence": "We eat rice.",
+      "translation": "우리는 밥을 먹어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-71",
+      "sentence": "I write slowly.",
+      "translation": "저는 천천히 써요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-72",
+      "sentence": "The egg is white.",
+      "translation": "달걀은 하얘요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-73",
+      "sentence": "My brother is tall.",
+      "translation": "제 남자 형제는 키가 커요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-74",
+      "sentence": "The moon is bright.",
+      "translation": "달이 밝아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-75",
+      "sentence": "I need a fork.",
+      "translation": "포크가 필요해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-0-76",
+      "sentence": "The rabbit eats carrots.",
+      "translation": "토끼가 당근을 먹어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-77",
+      "sentence": "My skirt is new.",
+      "translation": "제 치마는 새것이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-78",
+      "sentence": "Turn off the lamp.",
+      "translation": "램프를 꺼 주세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-79",
+      "sentence": "Give me your hand.",
+      "translation": "손을 주세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-80",
+      "sentence": "My head hurts today.",
+      "translation": "오늘 머리가 아파요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-81",
+      "sentence": "This candy is sweet.",
+      "translation": "이 사탕은 달아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-82",
+      "sentence": "The banana is yellow.",
+      "translation": "바나나는 노란색이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-83",
+      "sentence": "The sand is warm.",
+      "translation": "모래가 따뜻해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-84",
+      "sentence": "That man is old.",
+      "translation": "그 남자는 나이가 많아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-85",
+      "sentence": "The woman is kind.",
+      "translation": "그 여자는 친절해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-86",
+      "sentence": "I play every day.",
+      "translation": "저는 매일 놀아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-87",
+      "sentence": "My bed is soft.",
+      "translation": "제 침대는 부드러워요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-88",
+      "sentence": "My nose is cold.",
+      "translation": "제 코가 차가워요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-89",
+      "sentence": "The stone is heavy.",
+      "translation": "그 돌은 무거워요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-90",
+      "sentence": "The girl is young.",
+      "translation": "그 여자아이는 어려요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-91",
+      "sentence": "Please give me some soap.",
+      "translation": "비누를 좀 주세요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-0-92",
+      "sentence": "I want a small room.",
+      "translation": "저는 작은 방을 원해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-0-93",
+      "sentence": "Where is my blue bag?",
+      "translation": "제 파란 가방은 어디 있어요?",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-0-94",
+      "sentence": "The hotel room is clean.",
+      "translation": "호텔 방이 깨끗해요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-0-95",
+      "sentence": "Please sit on this chair.",
+      "translation": "이 의자에 앉아 주세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-96",
+      "sentence": "I do not like onion.",
+      "translation": "저는 양파를 좋아하지 않아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-97",
+      "sentence": "The horse eats my carrot.",
+      "translation": "말이 제 당근을 먹어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-98",
+      "sentence": "The egg is in the bowl.",
+      "translation": "달걀이 그릇에 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-99",
+      "sentence": "I eat meat with a fork.",
+      "translation": "저는 포크로 고기를 먹어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-0-100",
+      "sentence": "Please put salt on my food.",
+      "translation": "제 음식에 소금을 뿌려 주세요.",
+      "tracks": [
+        "daily"
+      ]
     }
   ]
 }

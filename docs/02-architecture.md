@@ -91,7 +91,7 @@ content/                 정적 학습 콘텐츠(빌드 때 번들, 서버 요�
   placement/en.json      레벨 테스트 문항 풀 (+ index.ts 등록)
   taste/{lang}/{purpose}/{level}.json  맛보기 세트 (+ index.ts 등록, 누락은 테스트가 잡음)
   words/{lang}/{level}.json  로그인 학습용 단어(영어 918개) → npm run seed:words 로 SQL 생성
-  sentences/{lang}/{level}.json  말하기 연습·문장 만들기 공용 문장(key, sentence, translation, tracks[], 영어 370개) → npm run seed:sentences 로 SQL 생성
+  sentences/{lang}/{level}.json  말하기 연습·문장 만들기·문장 퀴즈 공용 문장(key, sentence, translation, tracks[], 영어 600개) → npm run seed:sentences 로 SQL 생성
 scripts/gen-word-seed.mjs 단어 시드 SQL 생성(로컬 전용, DB 접속 없음. Node 타입 제거 실행으로 src/lib/learn/wordSeed.ts 사용)
 scripts/gen-sentence-seed.mjs 문장 시드 SQL 생성(같은 방식, src/lib/speaking/sentenceSeed.ts 사용)
 scripts/validate-content.mjs 콘텐츠 집필 규칙 검사(npm run validate:content, src/lib/content/validate.ts 사용)
@@ -240,6 +240,8 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
 - 소리를 쓰지 않으므로 카카오톡 인앱에서도 끝까지 된다. 정답 문장 듣기(TTS)만 쓸 수 없으면 비활성.
 
 ## 문장 퀴즈·문장 복습 흐름 (M9-A, 적용됨 2026-12-04: `20261222000000_ssong_sentence_quiz.sql`)
+
+문장 빈칸 가능 개수(D-072 규칙, PGlite 에 모든 마이그레이션을 적용해 `ssong_squiz_blank(id) is not null` 로 센 값, 2026-12-04): **600개 중 593개**(Lv0 98/100, Lv1 99/100, Lv2 98/100, Lv3 99/100, Lv4 99/100, Lv5 100/100). M9-B-1 신규 230개는 **전부 가능**하다. 빈칸을 만들 수 없는 문장은 뜻 고르기로만 나온다.
 ```
 시작(퀴즈): rpc ssong_start_sentence_quiz() → 문장 만들기와 같은 선정 규칙(목적 트랙 → 모자라면 같은 레벨 daily, 문장 퀴즈 미응답 문장 우선, 12시간 이어하기)
 시작(복습): rpc ssong_start_sentence_review() → ssong_user_sentences 중 due_at 이 지난 문장(현재 언어), 상자 낮은 순 → due_at 오래된 순, 최대 10. 없으면 empty
@@ -284,7 +286,7 @@ interface SpeechProvider {
 // ssong_srs_next(box, is_correct, now) → (box, due_at). FSRS 등으로 바꿀 때 이 함수만 교체
 ```
 
-## DB 한눈에 보기 (2026-12-04, 마이그레이션 23건 적용)
+## DB 한눈에 보기 (2026-12-05, 마이그레이션 24건 모두 적용)
 아래 목록은 마이그레이션 파일과 2026-12-03·2026-12-04 실제 DB 읽기 전용 조회(`begin transaction read only`)로 확인했다. 개별 객체의 자세한 설명은 아래 "데이터 모델"의 단계별 표에 있다.
 
 ### 서버 권한 원칙
@@ -325,7 +327,7 @@ interface SpeechProvider {
 | 클라이언트용(authenticated 만 실행, anon 불가) 21개 | 가입·설정: `ssong_register(text)`, `ssong_save_settings(text, text, int)`, `ssong_redeem_invite(text, text)`(휴면, 호출처 없음) · 단어 학습·복습: `ssong_start_session(int)`, `ssong_start_review(int)`, `ssong_submit_answers(uuid, jsonb)` · 홈: `ssong_get_dashboard()` · 말하기: `ssong_start_speaking()`, `ssong_submit_speaking(uuid, jsonb)` · 문장 만들기: `ssong_start_build()`, `ssong_answer_build(uuid, int, int[])`, `ssong_finish_build(uuid)` · 친구·랭킹: `ssong_get_friend_code()`, `ssong_add_friend(text)`, `ssong_remove_friend(text)`, `ssong_get_weekly_ranking()`, `ssong_get_global_ranking()` · 프로필: `ssong_change_nickname(text)`, `ssong_set_avatar(text)`, `ssong_get_ranking_public()`, `ssong_set_ranking_public(boolean)` |
 | 내부 전용(실행 권한 회수) 34개 | 규칙 값(교체 단위): `ssong_xp_for`, `ssong_speaking_rules`, `ssong_build_rules`, `ssong_friend_limit`, `ssong_avatar_keys`, `ssong_global_ranking_size` · 계산: `ssong_srs_next`, `ssong_week_start`, `ssong_streak`, `ssong_weekly_rank_rows`, `ssong_weekly_ranking`, `ssong_global_ranking`, `ssong_speaking_words`, `ssong_speaking_score`, `ssong_speaking_award`, `ssong_speaking_xp_today`, `ssong_build_xp_today`, `ssong_nickname_normalize`, `ssong_nickname_valid`, `ssong_nickname_cooldown` · 문제·조각 만들기: `ssong_build_typed_quiz`, `ssong_build_question`, `ssong_pick_quiz_type`, `ssong_blank_example`, `ssong_build_tokens`, `ssong_build_shuffle`, `ssong_ensure_friend_code` · 응답 만들기: `ssong_session_payload`, `ssong_session_result`, `ssong_speaking_payload`, `ssong_speaking_result`, `ssong_build_payload`, `ssong_build_answer_result`, `ssong_build_result` |
 
-### 마이그레이션 (23건, 모두 적용됨)
+### 마이그레이션 (24건, 모두 적용됨)
 적용일은 이 문서·`docs/03-roadmap.md` 의 적용 기록 기준이다(DB 이력 표에는 적용 시각이 없다).
 
 | 번호 | 내용 | 단계 | 적용일 |
@@ -353,6 +355,7 @@ interface SpeechProvider {
 | 20261220000000 | 문장 시드 3차 (누적 370) | M8-A | 2026-12-04 |
 | 20261221000000 | 미사용 함수 `ssong_build_quiz(uuid[])` 삭제 | M8-A | 2026-12-04 |
 | 20261222000000 | 문장 퀴즈 2종 + 문장 복습(SRS), XP 기록 확장 | M9-A | 2026-12-04 |
+| 20261223000000 | 문장 시드 4차 (누적 600, 레벨당 100) | M9-B-1 | 2026-12-05 |
 
 ### 적용 전후 검증 기준값 (2026-12-04 정함)
 마이그레이션 적용 전후 비교에 쓰는 값이다. 조회는 모두 `begin transaction read only` 안에서 한다. 계산식이 바뀌면 값도 바뀌므로 **아래 계산식 그대로** 계산한다.
@@ -361,7 +364,10 @@ interface SpeechProvider {
 |---|---|---|
 | 기존 618단어 내용 | `ssong_words` 를 `created_at, content_key` 순으로 처음 618행 → 그 행들을 `content_key` 순으로 `content_key\|word\|meaning_ko\|example\|example_ko` 로 잇고 줄바꿈 문자(SQL `E'\n'`)로 합친 문자열의 md5 | `5ad69fadb0cf39a9ea0cbb6348961bc1` |
 | 기존 250문장 내용 | `ssong_sentences` 를 `created_at, content_key` 순으로 처음 250행 → `content_key` 순으로 `content_key\|sentence\|translation` 을 줄바꿈으로 합친 md5 | `019342d413b7e4593222406785da3cdf` |
-| 토이 테이블 | `public` 의 `ssong_` 아닌 relkind r·v·m·p(**시퀀스 제외**): `relname\|\|relkind\|\|relrowsecurity` 를 relname 순으로 `,` 로 합친 md5 (개수:md5) | `8:e8a412469c4080894277e4470758aa5e` (테이블 7 + 뷰 1) |
+| 기존 370문장 내용 | `ssong_sentences` 를 `created_at, content_key` 순으로 처음 370행 → `content_key` 순으로 `content_key\|sentence\|translation` 을 줄바꿈으로 합친 md5 | `b716acd2875f1977f315eb633a8abb3a` (`20261223000000` 적용 전후 동일) |
+| 전체 600문장 내용 | 위와 같은 계산식, 처음 600행 | `ef0223fd4caa56660d7038c50e46017d` (2026-12-05 적용 후) |
+| 기존 370문장 id 목록 | 위 370행을 `content_key` 순으로 `id` 를 `,` 로 합친 md5 (문장 id 가 바뀌지 않았는지) | `60594dd3268e11dbc8ba1dbd80139ca6` (적용 전후 동일) |
+| 토이 테이블 | `public` 의 `ssong_` 아닌 relkind r·v·m·p(**시퀀스 제외**): `relname \|\| relkind::text \|\| relrowsecurity::text`(**세 값 사이에 구분자를 넣지 않는다**)를 relname 순으로 `,` 로 합친 md5 (개수:md5) | `8:e8a412469c4080894277e4470758aa5e` (테이블 7 + 뷰 1) |
 | 토이 컬럼 | `information_schema.columns` 의 `public`·`ssong_` 아닌 테이블: `table.column:data_type:is_nullable:column_default` 를 (table, column) 순으로 `,` 로 합친 md5 | `40:24730e0fcc8faf0c005b91db217bbd25` |
 | 토이 정책 | `pg_policies` 의 `public`·`ssong_` 아닌 테이블: `table.policy:cmd:qual:with_check` 를 (table, policy) 순으로 `,` 로 합친 md5 | `22:25f6a315e00b74d8e87cbd38abf1f207` |
 | 토이 함수 | `public` 의 `ssong_` 아닌 함수: `regprocedure:md5(prosrc)` 를 서명 순으로 `,` 로 합친 md5 | `3:e490566e00e03375ed137ed3f9fb9e86` |
@@ -527,6 +533,17 @@ interface SpeechProvider {
 - 새 응답에는 `user_id` 를 넣지 않는다. 앱 전체가 쓰는 프로필 조회는 건드리지 않는다(D-064).
 - 데이터 INSERT/UPDATE/DELETE 문은 없다. 기존 콘텐츠·기존 마이그레이션은 바꾸지 않는다.
 - 적용 후 읽기 확인(2026-12-04): 드라이런 대상 1건만 확인 후 `db push`. 이력 22 → **23**(마지막 20261222000000), `ssong_` 함수 55 → **66**(추가 11개뿐·삭제 0, 전부 `search_path = ''`), authenticated 실행 21 → **25**(새 RPC 4개)·anon 0, 새 내부 함수 7개 실행 권한 없음, 새 RPC 4개 SECURITY DEFINER. 테이블 18 → **21** 전부 RLS, 새 테이블 3개 정책 0·anon/authenticated 권한 없음·행 0. `ssong_xp_events` 16행·850XP·kind별(correct 8, set_bonus 8) 불변, `squiz_session_id` 열과 새 제약 2개(`squiz_kind_check`, `squiz_session_kind_key`)·교체 제약 2개 존재. 프로필 3·친구 0·단어 918·word_tracks 1510·문장 370·sentence_tracks 629, 먼저 들어간 618단어·250문장 내용 md5 불변. 토이 객체 md5 4범주(테이블·컬럼·정책·함수) 불변. 사용자 3명의 `ssong_get_dashboard` 응답을 적용 전후로 비교해 차이는 `review_due_sentences`(모두 0) 추가뿐(연속 출석·오늘 출석 그대로). 조회는 `begin transaction read only` 안에서 하고 쓰기 시도가 25006 으로 거부되는 것까지 확인.
+
+### 적용됨 (M9-B-1 문장 콘텐츠 3차 확대, 2026-12-05, `supabase/migrations/20261223000000_ssong_sentences_seed_4.sql`)
+| 파일 | 내용 | 접근 |
+|---|---|---|
+| `20261223000000_ssong_sentences_seed_4.sql` | 문장 600개(누적) upsert, 트랙 연결 916개 insert-only. 기존 시드와 같은 방식(`content_key` 기준 upsert, 트랙은 추가만, 삭제 없음) | 기존과 같음 |
+- `npm run seed:sentences` 로 콘텐츠 JSON 에서 생성한다(두 번 생성해 바이트 단위로 같은 결과임을 확인했다). 줄 수 1535, SHA-256(LF 기준) `92f683313077623d2042165fa37d3707456e284dd17aba4e5b7fcc35833f7503`(적용 직전 재계산해 일치 확인).
+- 새 객체·새 열·새 함수는 없고, `ssong_sentences`·`ssong_sentence_tracks` 에 대한 INSERT(…on conflict) 만 들어 있다. DELETE/UPDATE/DROP/ALTER 문은 없다.
+- 기존 370개 문장 행은 `20261220000000_ssong_sentences_seed_3.sql` 과 **한 글자도 다르지 않다**(생성 결과를 키 단위로 비교해 확인) → 그 370개에 대한 upsert 는 값이 같아 아무것도 바꾸지 않고, 신규 230개만 새로 들어간다. 기존 트랙 연결 629개도 그대로 있고(제거 없음) 290개가 더해진다.
+- 기존 문장의 id·학습 기록·복습 일정(`ssong_user_sentences`)은 그대로 유지된다.
+- R-22: 새 열·새 함수를 쓰는 화면이 없고 RPC 응답 모양도 그대로이므로 **배포 순서 제약이 없었다**.
+- 적용 후 읽기 확인(2026-12-05): 드라이런 대상 1건만 확인 후 `db push --yes`. 이력 23 → **24**(마지막 20261223000000). 문장 370 → **600**(레벨별 각 100), `sentence_tracks` 629 → **916**(daily 600·travel 132·business 89·exam 95). 신규 230개 `content_key` 전부 존재(빠진 키 0), 세 자리 키 6개(레벨마다 `-100` 하나). 빈칸 가능 문장 **593/600**(98.8%, Lv0 98·Lv1 99·Lv2 98·Lv3 99·Lv4 99·Lv5 100 — `ssong_squiz_blank(id) is not null` 로 DB 에서 직접 측정, 신규 230개는 **230/230**). 불변 확인: 단어 918·word_tracks 1510, `ssong_` 함수 66(authenticated 25·anon 0), 테이블 21 전부 RLS, 기존 370문장 내용 md5 `b716acd2…`·id 목록 md5 `60594dd3…`·처음 250문장 md5 `019342d4…`·처음 618단어 md5 `5ad69fad…`, 토이 객체 md5 4범주(테이블 8·컬럼 40·정책 22·함수 3) 모두 불변. 프로필 3·친구 0·XP 16행 850XP(kind별 correct 8·set_bonus 8)·문장 퀴즈 세션 0·결과 0·`ssong_user_sentences` 0 모두 적용 직전 값과 같다(사용자 활동 없음). 조회는 `begin transaction read only` 안에서 하고 임시 테이블 생성 시도가 `25006` 으로 거부되는 것까지 확인.
 
 ### 이후 (개념 초안 — 진행하며 확정, 모두 `ssong_` 접두어)
 - `ssong_profiles` 확장: 현재 레벨, 환경설정(테마, 효과음)

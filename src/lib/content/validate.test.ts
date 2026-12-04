@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  MIN_SENTENCES_PER_LEVEL,
   exampleHasWord,
   properNouns,
   validateSentenceContent,
@@ -109,9 +110,13 @@ describe("문장 규칙", () => {
     expect(sentenceErrors()).toEqual([]);
   });
 
-  it("key 는 sen-en-{레벨}-{두 자리}", () => {
+  it("key 는 sen-en-{레벨}-{두~세 자리}", () => {
     expect(sentenceErrors({ key: "sen-en-3-1" })).toHaveLength(1);
     expect(sentenceErrors({ key: "sen-en-4-01" })).toHaveLength(1);
+    // 레벨당 100개이므로 세 자리(100)까지 쓴다. 0 으로 시작하는 세 자리·네 자리는 아니다.
+    expect(sentenceErrors({ key: "sen-en-3-100" })).toEqual([]);
+    expect(sentenceErrors({ key: "sen-en-3-010" })).toHaveLength(1);
+    expect(sentenceErrors({ key: "sen-en-3-1000" })).toHaveLength(1);
   });
 
   it("숫자·축약형·고유명사 금지", () => {
@@ -166,11 +171,12 @@ describe("문장 규칙", () => {
   });
 
   it("번호가 01 부터 이어지지 않으면 오류", () => {
-    const list = Array.from({ length: 40 }, (_, i) => sentence({ key: `sen-en-3-${String(i + 1).padStart(2, "0")}` }));
+    const num = (n: number) => (n < 100 ? String(n).padStart(2, "0") : String(n));
+    const list = Array.from({ length: MIN_SENTENCES_PER_LEVEL }, (_, i) => sentence({ key: `sen-en-3-${num(i + 1)}` }));
     const unique = list.map((s, i) => ({ ...s, sentence: `We checked plan number ${"a".repeat(i + 1)} before leaving.`, translation: `번역 ${"가".repeat(i + 1)} 이에요.` }));
     const ok = validateSentenceContent([{ path: SENT_PATH, data: { lang: "en", level: 3, sentences: unique } }]);
     expect(ok.filter((e) => e.startsWith("레벨 3"))).toEqual([]);
-    const gap = unique.map((s, i) => (i === 5 ? { ...s, key: "sen-en-3-99" } : s));
+    const gap = unique.map((s, i) => (i === 5 ? { ...s, key: `sen-en-3-${num(MIN_SENTENCES_PER_LEVEL + 1)}` } : s));
     const bad = validateSentenceContent([{ path: SENT_PATH, data: { lang: "en", level: 3, sentences: gap } }]);
     expect(bad.filter((e) => e.startsWith("레벨 3"))).toHaveLength(1);
   });

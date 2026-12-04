@@ -615,6 +615,259 @@
       "tracks": [
         "daily"
       ]
+    },
+    {
+      "key": "sen-en-5-71",
+      "sentence": "The two branches will consolidate before the next acquisition.",
+      "translation": "두 지점은 다음 인수 전에 통합될 거예요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-5-72",
+      "sentence": "The plan looks feasible but the budget remains tentative.",
+      "translation": "그 계획은 실현 가능해 보이지만 예산은 아직 잠정적이에요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-5-73",
+      "sentence": "That contract became lucrative only after a long arbitration.",
+      "translation": "그 계약은 긴 중재 끝에야 수익성이 좋아졌어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-5-74",
+      "sentence": "A single firm holds a near monopoly in this region.",
+      "translation": "한 회사가 이 지역을 거의 독점하고 있어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-5-75",
+      "sentence": "Stringent rules can hinder a small but promising young business.",
+      "translation": "엄격한 규칙은 작지만 유망한 신생 사업을 방해할 수 있어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-5-76",
+      "sentence": "The board offered a generous incentive to retain its senior staff.",
+      "translation": "이사회는 고위 직원을 붙잡으려고 넉넉한 성과급을 제시했어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-5-77",
+      "sentence": "The whole team finally reached a consensus on the proprietary design.",
+      "translation": "그 팀 전체가 독자 설계에 대해 마침내 합의에 이르렀어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-5-78",
+      "sentence": "We prepared a contingency plan for every volatile market in the region.",
+      "translation": "우리는 그 지역의 변동이 큰 모든 시장에 대비한 비상 계획을 준비했어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-5-79",
+      "sentence": "A cogent argument relies on evidence rather than empty rhetoric.",
+      "translation": "설득력 있는 논거는 빈 수사가 아니라 증거에 의지해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-80",
+      "sentence": "The two reports show an obvious discrepancy in their final figures.",
+      "translation": "두 보고서는 최종 수치에서 명백한 불일치를 보여요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-81",
+      "sentence": "Careful readers ponder every nuance of a long and difficult passage.",
+      "translation": "꼼꼼한 독자는 길고 어려운 지문의 모든 미묘한 차이를 숙고해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-5-82",
+      "sentence": "The sprawling old city offers a quintessential culinary adventure.",
+      "translation": "넓게 퍼진 그 구시가지는 전형적인 미식 모험을 안겨 줘요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-5-83",
+      "sentence": "We disembark at dawn and traverse the rugged coast on foot.",
+      "translation": "우리는 새벽에 배에서 내려 험한 해안을 걸어서 건너요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-5-84",
+      "sentence": "Diligent practice matters far more than inherent talent.",
+      "translation": "부지런한 연습이 타고난 재능보다 훨씬 더 중요해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-85",
+      "sentence": "Her long explanation sounded plausible but not coherent.",
+      "translation": "그녀의 긴 설명은 그럴듯하게 들렸지만 일관되지는 않았어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-86",
+      "sentence": "Cherry blossoms are beautiful because they are so ephemeral.",
+      "translation": "벚꽃은 아주 짧게 피기 때문에 아름다워요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-87",
+      "sentence": "That old machine is obsolete yet still remarkably robust.",
+      "translation": "그 낡은 기계는 구식이지만 여전히 놀랍도록 튼튼해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-88",
+      "sentence": "Warm milk may mitigate the pain of a sore throat.",
+      "translation": "따뜻한 우유는 아픈 목의 통증을 덜어 줄 수 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-89",
+      "sentence": "She gave an elaborate account of her long childhood summers.",
+      "translation": "그녀는 길었던 어린 시절 여름에 대해 자세한 이야기를 들려줬어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-90",
+      "sentence": "I remain skeptical about any promise without clear tangible proof.",
+      "translation": "저는 분명히 눈에 보이는 증거가 없는 약속에는 회의적이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-91",
+      "sentence": "A benign and lenient teacher still expects honest daily effort.",
+      "translation": "자애롭고 너그러운 선생님도 정직한 매일의 노력을 바라요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-92",
+      "sentence": "An eloquent speaker can hold a tired audience for several hours.",
+      "translation": "웅변에 능한 연사는 지친 청중을 몇 시간이나 붙잡아 둬요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-93",
+      "sentence": "Constant criticism can undermine even a confident and talented young student.",
+      "translation": "끊임없는 비판은 자신감 있고 재능 있는 어린 학생조차 약해지게 해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-94",
+      "sentence": "His meticulous notes helped the whole group during the final revision.",
+      "translation": "그의 꼼꼼한 기록은 마지막 복습 동안 모임 전체에 도움이 됐어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-95",
+      "sentence": "Small bright screens are now ubiquitous in every quiet waiting room.",
+      "translation": "작고 밝은 화면은 이제 모든 조용한 대기실에 흔히 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-96",
+      "sentence": "Resilient people recover from hardship much faster than anyone around them expects.",
+      "translation": "회복력 있는 사람은 주변 누구의 예상보다 훨씬 빠르게 어려움에서 회복해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-97",
+      "sentence": "A candid and concise answer saves everyone a great deal of time.",
+      "translation": "솔직하고 간결한 답은 모두의 시간을 많이 아껴 줘요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-98",
+      "sentence": "Prices fluctuate sharply whenever the weather in this region turns unpredictable.",
+      "translation": "이 지역 날씨가 종잡을 수 없어지면 가격이 급격히 오르내려요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-99",
+      "sentence": "He felt quite ambivalent about leaving the tranquil mountain village behind him.",
+      "translation": "그는 고요한 산골 마을을 뒤에 두고 떠나는 일에 꽤 마음이 엇갈렸어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-5-100",
+      "sentence": "A pragmatic approach suits a busy household far better than a perfect one.",
+      "translation": "실용적인 방식이 완벽한 방식보다 바쁜 가정에 훨씬 더 잘 맞아요.",
+      "tracks": [
+        "daily"
+      ]
     }
   ]
 }

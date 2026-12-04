@@ -21,7 +21,8 @@ const trackCount = (level: number, track: string) =>
 const levelCount = (level: number) => CONTENT.find((c) => c.level === level)!.sentences.length;
 const TOTAL_SENTENCES = CONTENT.reduce((n, c) => n + c.sentences.length, 0);
 
-// A: 기본 흐름(daily Lv0), B: 다른 사용자, F: 트랙 문장 0개(business Lv1), T: 트랙 문장 일부(exam Lv2),
+// A: 기본 흐름(daily Lv0), B: 다른 사용자, F: 트랙 문장 0개(business Lv1), T: 트랙 문장이 세트보다 많음(exam Lv2),
+// G: 트랙 문장 일부(business Lv1 + 테스트 문장 몇 개를 그 트랙에 넣어 만든다),
 // P: 미시도 우선(daily Lv1), V: vocab, C/D/E: 상한 경계, Y: 어제 XP, I: 다른 종류 XP 와 독립,
 // R: 문장 복습, K: 출석·대시보드, X: 이어하기·만료, J: 콘텐츠 없음(ja), N: 설정 없음, W: 기존 기록
 const U = {
@@ -42,6 +43,7 @@ const U = {
   J: "20202020-0000-4000-8000-000000000015",
   N: "21212121-0000-4000-8000-000000000016",
   W: "22222222-0000-4000-8000-000000000017",
+  G: "24242424-0000-4000-8000-000000000018",
 } as const;
 
 const SETTINGS: Partial<Record<keyof typeof U, [string, string, number]>> = {
@@ -61,6 +63,7 @@ const SETTINGS: Partial<Record<keyof typeof U, [string, string, number]>> = {
   X: ["en", "daily", 4],
   J: ["ja", "daily", 0],
   W: ["en", "daily", 0],
+  G: ["en", "business", 1],
 };
 
 const db = new PGlite();
@@ -303,16 +306,47 @@ describe("시작 ssong_start_sentence_quiz", () => {
     expect((await sentenceTracks(ids)).every((t) => t.tracks.includes("daily"))).toBe(true);
   });
 
-  it("트랙 문장이 세트보다 적으면 트랙 전부 + daily 로 채운다 (exam Lv2)", async () => {
+  it("트랙 문장이 세트보다 많으면 트랙 안에서만 낸다 (exam Lv2)", async () => {
     const exam = trackCount(2, "exam");
-    expect(exam).toBeGreaterThan(0);
-    expect(exam).toBeLessThan(10);
+    expect(exam).toBeGreaterThanOrEqual(10);
     const s = await start(U.T);
-    expect([s.status, s.filled_from_daily, s.items.length]).toEqual(["ok", true, 10]);
+    expect([s.status, s.filled_from_daily, s.items.length]).toEqual(["ok", false, 10]);
     const ids = (await storedItems(s.session_id)).map((i) => i.sentence_id);
     const tracks = await sentenceTracks(ids);
-    expect(tracks.filter((t) => t.tracks.includes("exam"))).toHaveLength(exam);
-    expect(tracks.every((t) => t.tracks.includes("exam") || t.tracks.includes("daily"))).toBe(true);
+    expect(tracks.filter((t) => t.tracks.includes("exam"))).toHaveLength(10);
+    expect(await count("select count(*) c from public.ssong_sentences where id = any($1::uuid[]) and level=2", [ids])).toBe(10);
+  });
+
+  // 레벨당 문장 100개부터는 어떤 레벨·트랙도 10개를 넘으므로(business Lv1 처럼 0개인 조합만 예외),
+  // "트랙에 세트보다 적게 있다" 는 상황은 테스트 문장을 그 트랙에 넣어 만든다.
+  it("트랙 문장이 세트보다 적으면 트랙 전부 + daily 로 채운다 (테스트 문장으로 만든 business Lv1)", async () => {
+    expect(trackCount(1, "business")).toBe(0);
+    const partial = 4;
+    const made: string[] = [];
+    for (let i = 0; i < partial; i += 1) {
+      const id = (
+        await one(
+          "insert into public.ssong_sentences (content_key, lang, level, sentence, translation) values ($1,'en',1,$2,$3) returning id",
+          [`test-partial-${i}`, `Our office opens at nine every day number ${"a".repeat(i + 1)}.`, `우리 사무실은 매일 아홉 시에 열어요 ${"가".repeat(i + 1)}.`],
+        )
+      ).id as string;
+      await db.query("insert into public.ssong_sentence_tracks (sentence_id, track) values ($1,'daily'), ($1,'business')", [id]);
+      made.push(id);
+    }
+    try {
+      const s = await start(U.G);
+      expect([s.status, s.filled_from_daily, s.items.length]).toEqual(["ok", true, 10]);
+      const ids = (await storedItems(s.session_id)).map((i) => i.sentence_id);
+      const tracks = await sentenceTracks(ids);
+      // 트랙 문장 4개가 모두 들어가고, 나머지 6개는 같은 레벨 daily 로 채운다
+      expect(tracks.filter((t) => t.tracks.includes("business"))).toHaveLength(partial);
+      expect(new Set(ids.slice(0, partial))).toEqual(new Set(made));
+      expect(tracks.every((t) => t.tracks.includes("business") || t.tracks.includes("daily"))).toBe(true);
+      expect(await count("select count(*) c from public.ssong_sentences where id = any($1::uuid[]) and level=1", [ids])).toBe(10);
+    } finally {
+      // 뒤에 오는 "콘텐츠 수는 그대로" 검사를 위해 지운다 (트랙·세트 행은 on delete cascade 로 함께 지워진다)
+      await db.query("delete from public.ssong_sentences where id = any($1::uuid[])", [made]);
+    }
   });
 
   it("vocab 은 트랙 필터 없이 레벨 전체, 채우지 않음", async () => {

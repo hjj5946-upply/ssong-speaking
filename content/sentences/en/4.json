@@ -540,6 +540,339 @@
       "tracks": [
         "daily"
       ]
+    },
+    {
+      "key": "sen-en-4-61",
+      "sentence": "That stone tower is the most famous landmark here.",
+      "translation": "그 돌탑이 여기에서 가장 유명한 명소예요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-4-62",
+      "sentence": "The long voyage across the ocean took eleven days.",
+      "translation": "바다를 건너는 긴 항해는 열하루가 걸렸어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-4-63",
+      "sentence": "Our guide planned a short excursion to the waterfall.",
+      "translation": "우리 안내인이 폭포로 가는 짧은 여행을 준비했어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-4-64",
+      "sentence": "Transit passengers may rest in the quiet lounge upstairs.",
+      "translation": "환승 승객은 위층의 조용한 휴게실에서 쉴 수 있어요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-4-65",
+      "sentence": "The island offers diverse scenery within a very small area.",
+      "translation": "그 섬은 아주 좁은 지역 안에 다양한 경치를 보여 줘요.",
+      "tracks": [
+        "daily",
+        "travel"
+      ]
+    },
+    {
+      "key": "sen-en-4-66",
+      "sentence": "Every stakeholder received the forecast for next year.",
+      "translation": "모든 이해관계자가 내년 예측을 받았어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-67",
+      "sentence": "The company decided to outsource its delivery work.",
+      "translation": "그 회사는 배송 업무를 외부에 맡기기로 했어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-68",
+      "sentence": "Strict compliance with the new tax rule is crucial.",
+      "translation": "새 세금 규정을 엄격히 준수하는 것이 매우 중요해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-69",
+      "sentence": "Our inventory must stay stable through the busy season.",
+      "translation": "우리 재고는 바쁜 계절 동안 안정적으로 유지되어야 해요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-70",
+      "sentence": "We will recruit an efficient workforce before the spring launch.",
+      "translation": "우리는 봄 출시 전에 효율적인 인력을 모집할 거예요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-4-71",
+      "sentence": "A valid inference requires accurate and relevant evidence.",
+      "translation": "타당한 추론은 정확하고 관련 있는 증거를 필요로 해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-72",
+      "sentence": "The criteria for this judgment remain somewhat ambiguous.",
+      "translation": "이 판단의 기준은 다소 모호하게 남아 있어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-73",
+      "sentence": "This graph illustrates a widespread change in reading habits.",
+      "translation": "이 도표는 독서 습관의 광범위한 변화를 보여 줘요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-4-74",
+      "sentence": "I prioritize sleep over late evening television.",
+      "translation": "저는 늦은 저녁 텔레비전보다 잠을 우선해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-75",
+      "sentence": "They implement small improvements every single month.",
+      "translation": "그들은 매달 작은 개선을 실행해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-76",
+      "sentence": "The library restricts food and drink inside.",
+      "translation": "도서관 안에서는 음식과 음료를 제한해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-77",
+      "sentence": "Mutual respect keeps a long friendship alive.",
+      "translation": "서로에 대한 존중이 오랜 우정을 살아 있게 해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-78",
+      "sentence": "Learning a new language is a genuine challenge.",
+      "translation": "새 언어를 배우는 것은 진정한 도전이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-79",
+      "sentence": "I anticipate a quiet weekend with my family.",
+      "translation": "저는 가족과 함께 조용한 주말을 기대해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-80",
+      "sentence": "Some delay was inevitable after the heavy snow.",
+      "translation": "폭설 뒤에 어느 정도 지연은 불가피했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-81",
+      "sentence": "Old wooden floors deteriorate quickly in damp weather.",
+      "translation": "오래된 나무 바닥은 습한 날씨에 빠르게 망가져요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-82",
+      "sentence": "Every choice carries a consequence of some kind.",
+      "translation": "모든 선택에는 어떤 결과가 따라요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-83",
+      "sentence": "Do not assume that silence means full agreement.",
+      "translation": "침묵이 완전한 동의를 뜻한다고 가정하지 마세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-84",
+      "sentence": "A careful check can eliminate most obvious errors.",
+      "translation": "꼼꼼한 점검은 명백한 오류를 대부분 제거할 수 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-85",
+      "sentence": "He was reluctant to admit his own small mistake.",
+      "translation": "그는 자기 작은 실수를 인정하기를 꺼렸어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-86",
+      "sentence": "A flexible schedule helps parents with very young children.",
+      "translation": "유연한 일정은 아주 어린 자녀를 둔 부모에게 도움이 돼요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-87",
+      "sentence": "Her perspective on this matter surprised almost everyone present.",
+      "translation": "이 일에 대한 그녀의 관점은 거의 모두를 놀라게 했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-88",
+      "sentence": "This urgent letter needs an answer before tomorrow noon.",
+      "translation": "이 긴급한 편지는 내일 정오 전에 답이 필요해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-89",
+      "sentence": "A significant number of people adapt quickly to sudden change.",
+      "translation": "상당히 많은 사람이 갑작스러운 변화에 빠르게 적응해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-90",
+      "sentence": "Regular rest helps me sustain my energy all day long.",
+      "translation": "규칙적인 휴식은 제가 하루 종일 기력을 유지하도록 도와요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-91",
+      "sentence": "A simple strategy often works better than a complex plan.",
+      "translation": "단순한 전략이 복잡한 계획보다 더 잘 통하는 일이 많아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-92",
+      "sentence": "Fear of failure is the biggest obstacle for many students.",
+      "translation": "실패에 대한 두려움이 많은 학생에게 가장 큰 장애물이에요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-93",
+      "sentence": "One thin blanket was not sufficient for that cold night.",
+      "translation": "얇은 담요 하나는 그 추운 밤에 충분하지 않았어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-94",
+      "sentence": "Doctors assess every patient before they suggest a long treatment.",
+      "translation": "의사들은 긴 치료를 제안하기 전에 모든 환자를 평가해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-95",
+      "sentence": "We saved a substantial amount of water this dry summer.",
+      "translation": "우리는 이 건조한 여름에 상당한 양의 물을 절약했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-96",
+      "sentence": "The controversy about the new school rule still continues today.",
+      "translation": "새 학교 규칙에 대한 논란은 오늘도 계속돼요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-97",
+      "sentence": "It is easier to criticize a plan than to create one.",
+      "translation": "계획을 비판하는 것이 계획을 만드는 것보다 쉬워요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-98",
+      "sentence": "Every member of our small group contributes something useful every week.",
+      "translation": "우리 작은 모임의 모든 구성원이 매주 도움이 되는 것을 보태요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-99",
+      "sentence": "We finally reached a fair compromise after a long and honest talk.",
+      "translation": "우리는 길고 솔직한 대화 끝에 마침내 공정한 타협에 이르렀어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-4-100",
+      "sentence": "He acknowledged the help of his older sister in front of everyone.",
+      "translation": "그는 모두 앞에서 누나의 도움을 인정했어요.",
+      "tracks": [
+        "daily"
+      ]
     }
   ]
 }

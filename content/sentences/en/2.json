@@ -529,6 +529,339 @@
         "daily",
         "travel"
       ]
+    },
+    {
+      "key": "sen-en-2-61",
+      "sentence": "Is this statement true?",
+      "translation": "이 진술은 맞나요?",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-2-62",
+      "sentence": "Please pronounce this word slowly.",
+      "translation": "이 단어를 천천히 발음해 주세요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-2-63",
+      "sentence": "Write your answer in the notebook.",
+      "translation": "공책에 답을 쓰세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-64",
+      "sentence": "I finished my homework before dinner.",
+      "translation": "저는 저녁 전에 숙제를 끝냈어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-65",
+      "sentence": "This grammar rule is not easy.",
+      "translation": "이 문법 규칙은 쉽지 않아요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-2-66",
+      "sentence": "I read the whole passage twice.",
+      "translation": "저는 그 지문을 두 번 읽었어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-2-67",
+      "sentence": "The exam starts right after lunch.",
+      "translation": "시험은 점심 바로 뒤에 시작해요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-2-68",
+      "sentence": "Check that every answer is correct.",
+      "translation": "모든 답이 맞는지 확인하세요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-2-69",
+      "sentence": "My grade in grammar improved a lot.",
+      "translation": "제 문법 성적이 많이 올랐어요.",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-2-70",
+      "sentence": "The teacher gave us a clear example.",
+      "translation": "선생님이 우리에게 분명한 예시를 주셨어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-71",
+      "sentence": "Can you translate this sentence for me?",
+      "translation": "이 문장을 저에게 번역해 주실 수 있어요?",
+      "tracks": [
+        "daily",
+        "exam"
+      ]
+    },
+    {
+      "key": "sen-en-2-72",
+      "sentence": "The office rent went up.",
+      "translation": "사무실 임대료가 올랐어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-2-73",
+      "sentence": "I have an appointment today.",
+      "translation": "저는 오늘 약속이 있어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-2-74",
+      "sentence": "Our team suggested a useful idea.",
+      "translation": "우리 팀은 유용한 생각을 제안했어요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-2-75",
+      "sentence": "Please deliver this order by Friday.",
+      "translation": "이 주문을 금요일까지 배달해 주세요.",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-2-76",
+      "sentence": "Could you send me the receipt again?",
+      "translation": "영수증을 다시 보내 주시겠어요?",
+      "tracks": [
+        "daily",
+        "business"
+      ]
+    },
+    {
+      "key": "sen-en-2-77",
+      "sentence": "This chair is very comfortable.",
+      "translation": "이 의자는 매우 편안해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-78",
+      "sentence": "The bottle is almost empty.",
+      "translation": "그 병은 거의 비었어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-79",
+      "sentence": "Which direction is the bakery?",
+      "translation": "빵집은 어느 방향이에요?",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-80",
+      "sentence": "I accept your kind offer.",
+      "translation": "당신의 친절한 제안을 받아들일게요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-81",
+      "sentence": "We share one small apartment.",
+      "translation": "우리는 작은 아파트 하나를 함께 써요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-82",
+      "sentence": "That furniture looks very expensive.",
+      "translation": "그 가구는 매우 비싸 보여요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-83",
+      "sentence": "The bus was crowded this morning.",
+      "translation": "오늘 아침 버스는 붐볐어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-84",
+      "sentence": "My phone needs a quick repair.",
+      "translation": "제 전화기는 빠른 수리가 필요해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-85",
+      "sentence": "We leave the house at eight.",
+      "translation": "우리는 여덟 시에 집을 나서요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-86",
+      "sentence": "Did you notice the new sign?",
+      "translation": "새 표지판을 알아챘어요?",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-87",
+      "sentence": "I miss my old school friends.",
+      "translation": "저는 옛 학교 친구들이 그리워요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-88",
+      "sentence": "A high fever can be dangerous.",
+      "translation": "높은 열은 위험할 수 있어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-89",
+      "sentence": "The train arrives early this morning.",
+      "translation": "기차가 오늘 아침 일찍 도착해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-90",
+      "sentence": "The cashier gave me the wrong bill.",
+      "translation": "점원이 저에게 잘못된 계산서를 줬어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-91",
+      "sentence": "I decided to walk home after the rain.",
+      "translation": "저는 비가 그친 뒤에 걸어서 집에 가기로 했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-92",
+      "sentence": "We invited our neighbors for coffee and dessert.",
+      "translation": "우리는 이웃들을 커피와 디저트에 초대했어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-93",
+      "sentence": "I collect old coins as a quiet hobby.",
+      "translation": "저는 조용한 취미로 오래된 동전을 모아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-94",
+      "sentence": "Please mention this problem to the kind nurse.",
+      "translation": "이 문제를 친절한 간호사에게 말해 주세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-95",
+      "sentence": "The streets near my house are always safe.",
+      "translation": "제 집 근처 거리는 항상 안전해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-96",
+      "sentence": "Do not forget to leave a small tip.",
+      "translation": "작은 팁을 남기는 것을 잊지 마세요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-97",
+      "sentence": "This bakery is famous for its warm bread.",
+      "translation": "이 빵집은 따뜻한 빵으로 유명해요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-98",
+      "sentence": "The grocery store near the station closes very early.",
+      "translation": "역 근처 식료품 가게는 아주 일찍 닫아요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-99",
+      "sentence": "It was an ordinary day without any real trouble.",
+      "translation": "그것은 별다른 문제가 없는 평범한 날이었어요.",
+      "tracks": [
+        "daily"
+      ]
+    },
+    {
+      "key": "sen-en-2-100",
+      "sentence": "I search for my key every morning before I leave.",
+      "translation": "저는 매일 아침 나가기 전에 열쇠를 찾아요.",
+      "tracks": [
+        "daily"
+      ]
     }
   ]
 }

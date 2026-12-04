@@ -9,8 +9,8 @@ export const CONTENT_LEVELS = [0, 1, 2, 3, 4, 5] as const;
 
 /** 레벨마다 최소 단어 수 (레벨 전체를 쓰는 "단어 공부" 목적이 한 세트 30개를 여러 날 돌릴 수 있는 양) */
 export const MIN_WORDS_PER_LEVEL = 100;
-/** 레벨마다 최소 문장 수 */
-export const MIN_SENTENCES_PER_LEVEL = 40;
+/** 레벨마다 최소 문장 수 (레벨 전체를 쓰는 트랙 세트 10개를 여러 날 돌릴 수 있는 양) */
+export const MIN_SENTENCES_PER_LEVEL = 100;
 
 /** 영어 예문·문장에 쓸 수 있는 글자: ASCII 알파벳·공백과 아래 구두점뿐.
  *  대시(- 와 유니코드 대시), 글머리 기호, 둥근 따옴표, 줄임표는 모두 막힌다. */
@@ -255,7 +255,7 @@ export function validateSentenceContent(inputs: readonly ContentInput[]): string
       }
       keys.push(key);
 
-      if (!new RegExp(`^sen-${expected.lang}-${expected.level}-\\d\\d$`).test(key)) {
+      if (!new RegExp(`^sen-${expected.lang}-${expected.level}-(?:\\d\\d|[1-9]\\d\\d)$`).test(key)) {
         errors.push(`${at}.key 는 sen-${expected.lang}-${expected.level}-01 모양이어야 해요 (현재 ${key})`);
       }
       errors.push(...englishErrors(sentence, at, "sentence", range));
@@ -282,7 +282,7 @@ export function validateSentenceContent(inputs: readonly ContentInput[]): string
       continue;
     }
     // key 의 번호가 01 부터 빠짐없이 이어지는지 (중간에 비면 사람이 번호를 잘못 붙인 것)
-    const numbers = keys.map((k) => Number(k.slice(-2))).sort((a, b) => a - b);
+    const numbers = keys.map((k) => Number(k.slice(k.lastIndexOf("-") + 1))).sort((a, b) => a - b);
     const gaps = numbers.filter((n, i) => n !== i + 1);
     if (gaps.length > 0) errors.push(`레벨 ${level}: 문장 번호가 01 부터 이어지지 않아요 (${keys.length}개)`);
   }
