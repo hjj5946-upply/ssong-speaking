@@ -24,7 +24,7 @@
 | PWA | 수동 구현(manifest + 최소 service worker) | 라이브러리는 정적 export와 충돌 가능성이 있어 보류 |
 | 호스팅 | GitHub Pages → (도메인 구입 후) Cloudflare Pages | |
 
-## 현재 폴더 구조 (M9-A 기준, 2026-12-04)
+## 현재 폴더 구조 (M9-B-2 기준, 2026-12-05)
 ```
 src/
   app/
@@ -34,7 +34,7 @@ src/
     auth/callback/       /auth/callback/ OAuth 복귀(코드 교환) + 오류 안내
     onboarding/          /onboarding/ 닉네임 가입(자유 가입)
     (app)/               로그인·가입을 마친 사용자 영역(라우트 그룹, URL 에는 안 붙음). layout = AppShell
-      home/              /home/ 연속 출석·XP + 오늘의 학습 카드 + 오늘의 복습 + 학습 현황(누적·레벨별) + 12주 잔디 + 내 학습 설정
+      home/              /home/ 오늘의 학습 체크리스트(4항목) + 연속 출석·XP + 단어 학습 카드 + 오늘의 복습 + 학습 현황(누적·레벨별) + 12주 잔디 + 내 학습 설정
       learn/             /learn/ 학습 탭(카드 4개: 단어 학습 / 문장 퀴즈 / 말하기 연습 / 문장 만들기), learn/session/ 오늘의 학습 세션(탭 숨김), learn/sentence-quiz/ 문장 퀴즈 세션(탭 숨김), learn/speaking/ 말하기 연습 세션(탭 숨김), learn/build/ 문장 만들기 세션(탭 숨김)
       review/            /review/ 복습 탭([단어 | 문장] 전환, 대기 수·[복습 시작]), review/session/ 단어 복습 세션(탭 숨김), review/sentences/ 문장 복습 세션(탭 숨김)
       ranking/           /ranking/ 이번 주 친구 랭킹 + 내 친구 코드 + 친구 추가
@@ -58,6 +58,7 @@ src/
     build/               BuildCard(학습 탭 카드), BuildSession(시작·상태별 화면 → 문항별 조각 조립 → 서버 판정·정답 표시 → 마감 → 결과·XP·상한 안내), api(시작·답변·마감 RPC)
     speaking/            SpeakingCard(학습 탭 카드), SpeakingSession(시작·상태별 화면 → 문장별 듣기·말하기·표시용 추정 점수 → 제출 → 서버 채점 결과·XP·상한 안내, 자기 평가 모드), api(시작·제출 RPC)
     dashboard/           api(ssong_get_dashboard 호출·useDashboard), DashboardCards(연속 출석·XP, 복습 카드(단어·문장·홈 합산), 학습 현황, 12주 잔디)
+    today/               api(ssong_get_today_progress 호출·useTodayProgress), TodayChecklistCard(홈 상단 "오늘의 학습" 체크리스트: 진행률·항목 4줄·[이어서 하기]. 읽기 실패 시 카드만 숨김) + 렌더 테스트
     ranking/             api(랭킹·친구 코드·친구 추가·친구 삭제 RPC), RankingTab(순위표 = 친구 목록, 줄마다 아바타·[삭제]+확인 팝업, 코드 복사, 코드 입력·상한 안내)
     profile/             api(닉네임 변경·아바타 저장 RPC), ProfileCards(내 정보 상단 아바타+닉네임, 닉네임 변경 흐름, 아바타 12칸 격자)
     speech-lab/          SpeechLab.tsx (음성 실험 화면, 진단에 인앱 여부·AudioContext 상태 포함)
@@ -95,6 +96,7 @@ content/                 정적 학습 콘텐츠(빌드 때 번들, 서버 요�
 scripts/gen-word-seed.mjs 단어 시드 SQL 생성(로컬 전용, DB 접속 없음. Node 타입 제거 실행으로 src/lib/learn/wordSeed.ts 사용)
 scripts/gen-sentence-seed.mjs 문장 시드 SQL 생성(같은 방식, src/lib/speaking/sentenceSeed.ts 사용)
 scripts/validate-content.mjs 콘텐츠 집필 규칙 검사(npm run validate:content, src/lib/content/validate.ts 사용)
+scripts/db-snapshot.mjs  공유 DB 읽기 전용 스냅샷(npm run db:snapshot). 적용 전후 비교용. DATABASE_URL 은 환경변수에서만 읽고 출력하지 않는다. 앱 번들·정적 export·CI 와 무관
 supabase/migrations/     DB 마이그레이션 SQL (ssong_ 객체만)
 supabase/tests/          DB 테스트(PGlite 메모리 DB에 마이그레이션 적용 후 RPC·RLS 확인, npm test 에 포함)
 public/                  sw.js, icons/, images/(symbol_logo.png 앱 아이콘 원본, ssong_logo.png→.webp 화면 로고, character_image.png→.webp 랜딩 히어로 캐릭터), og.png(공유 카드), .nojekyll
@@ -102,7 +104,7 @@ scripts/gen-icons.mjs    이미지 산출물 생성(npm run icons): 앱 아이�
 scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run og:image)
 .github/workflows/deploy.yml
 ```
-사용 버전: Next 16.4.x, React 19.3.x, TypeScript 5.9.x, ESLint 9.39.x, Vitest 5.1.x, @supabase/supabase-js 2.120.x, @electric-sql/pglite 0.6.x(개발용, DB 테스트), Node 22.12 이상.
+사용 버전: Next 16.4.x, React 19.3.x, TypeScript 5.9.x, ESLint 9.39.x, Vitest 5.1.x, @supabase/supabase-js 2.120.x, @electric-sql/pglite 0.6.x(개발용, DB 테스트), pg 8.23.x(개발용, DB 스냅샷 스크립트 전용 — 앱 코드에서 쓰지 않는다), Node 22.12 이상.
 
 ## 인증 흐름 (M1-A)
 ```
@@ -286,7 +288,7 @@ interface SpeechProvider {
 // ssong_srs_next(box, is_correct, now) → (box, due_at). FSRS 등으로 바꿀 때 이 함수만 교체
 ```
 
-## DB 한눈에 보기 (2026-12-05, 마이그레이션 24건 모두 적용)
+## DB 한눈에 보기 (2026-12-05, 마이그레이션 25건 모두 적용)
 아래 목록은 마이그레이션 파일과 2026-12-03·2026-12-04 실제 DB 읽기 전용 조회(`begin transaction read only`)로 확인했다. 개별 객체의 자세한 설명은 아래 "데이터 모델"의 단계별 표에 있다.
 
 ### 서버 권한 원칙
@@ -319,15 +321,15 @@ interface SpeechProvider {
 | `ssong_squiz_results` | 20261222000000 | 차단 |
 | `ssong_user_sentences` | 20261222000000 | 차단 |
 
-### 함수 (66개 = 클라이언트용 25 + 내부 전용 41)
-아래 표는 M8-A 시점(55개)이다. M9-A(2026-12-04 적용)가 더한 함수: 클라이언트용 `ssong_start_sentence_quiz()`, `ssong_start_sentence_review()`, `ssong_answer_sentence_quiz(uuid, int, int)`, `ssong_finish_sentence_quiz(uuid)` · 내부 전용 `ssong_squiz_rules`, `ssong_squiz_xp_today`, `ssong_squiz_blank`, `ssong_squiz_items`, `ssong_squiz_payload`, `ssong_squiz_answer_result`, `ssong_squiz_result`. 교체: `ssong_streak`, `ssong_get_dashboard`.
+### 함수 (67개 = 클라이언트용 26 + 내부 전용 41)
+아래 표는 M8-A 시점(55개)이다. M9-B-2(2026-12-05 적용)가 더한 함수: 클라이언트용 `ssong_get_today_progress()` 1개(교체·삭제 없음). M9-A(2026-12-04 적용)가 더한 함수: 클라이언트용 `ssong_start_sentence_quiz()`, `ssong_start_sentence_review()`, `ssong_answer_sentence_quiz(uuid, int, int)`, `ssong_finish_sentence_quiz(uuid)` · 내부 전용 `ssong_squiz_rules`, `ssong_squiz_xp_today`, `ssong_squiz_blank`, `ssong_squiz_items`, `ssong_squiz_payload`, `ssong_squiz_answer_result`, `ssong_squiz_result`. 교체: `ssong_streak`, `ssong_get_dashboard`.
 
 | 구분 | 함수 |
 |---|---|
 | 클라이언트용(authenticated 만 실행, anon 불가) 21개 | 가입·설정: `ssong_register(text)`, `ssong_save_settings(text, text, int)`, `ssong_redeem_invite(text, text)`(휴면, 호출처 없음) · 단어 학습·복습: `ssong_start_session(int)`, `ssong_start_review(int)`, `ssong_submit_answers(uuid, jsonb)` · 홈: `ssong_get_dashboard()` · 말하기: `ssong_start_speaking()`, `ssong_submit_speaking(uuid, jsonb)` · 문장 만들기: `ssong_start_build()`, `ssong_answer_build(uuid, int, int[])`, `ssong_finish_build(uuid)` · 친구·랭킹: `ssong_get_friend_code()`, `ssong_add_friend(text)`, `ssong_remove_friend(text)`, `ssong_get_weekly_ranking()`, `ssong_get_global_ranking()` · 프로필: `ssong_change_nickname(text)`, `ssong_set_avatar(text)`, `ssong_get_ranking_public()`, `ssong_set_ranking_public(boolean)` |
 | 내부 전용(실행 권한 회수) 34개 | 규칙 값(교체 단위): `ssong_xp_for`, `ssong_speaking_rules`, `ssong_build_rules`, `ssong_friend_limit`, `ssong_avatar_keys`, `ssong_global_ranking_size` · 계산: `ssong_srs_next`, `ssong_week_start`, `ssong_streak`, `ssong_weekly_rank_rows`, `ssong_weekly_ranking`, `ssong_global_ranking`, `ssong_speaking_words`, `ssong_speaking_score`, `ssong_speaking_award`, `ssong_speaking_xp_today`, `ssong_build_xp_today`, `ssong_nickname_normalize`, `ssong_nickname_valid`, `ssong_nickname_cooldown` · 문제·조각 만들기: `ssong_build_typed_quiz`, `ssong_build_question`, `ssong_pick_quiz_type`, `ssong_blank_example`, `ssong_build_tokens`, `ssong_build_shuffle`, `ssong_ensure_friend_code` · 응답 만들기: `ssong_session_payload`, `ssong_session_result`, `ssong_speaking_payload`, `ssong_speaking_result`, `ssong_build_payload`, `ssong_build_answer_result`, `ssong_build_result` |
 
-### 마이그레이션 (24건, 모두 적용됨)
+### 마이그레이션 (25건, 모두 적용됨)
 적용일은 이 문서·`docs/03-roadmap.md` 의 적용 기록 기준이다(DB 이력 표에는 적용 시각이 없다).
 
 | 번호 | 내용 | 단계 | 적용일 |
@@ -356,6 +358,7 @@ interface SpeechProvider {
 | 20261221000000 | 미사용 함수 `ssong_build_quiz(uuid[])` 삭제 | M8-A | 2026-12-04 |
 | 20261222000000 | 문장 퀴즈 2종 + 문장 복습(SRS), XP 기록 확장 | M9-A | 2026-12-04 |
 | 20261223000000 | 문장 시드 4차 (누적 600, 레벨당 100) | M9-B-1 | 2026-12-05 |
+| 20261224000000 | 홈 "오늘의 학습" 체크리스트 집계 RPC `ssong_get_today_progress()` (읽기 전용, 추가만) | M9-B-2 | 2026-12-05 |
 
 ### 적용 전후 검증 기준값 (2026-12-04 정함)
 마이그레이션 적용 전후 비교에 쓰는 값이다. 조회는 모두 `begin transaction read only` 안에서 한다. 계산식이 바뀌면 값도 바뀌므로 **아래 계산식 그대로** 계산한다.
@@ -372,6 +375,9 @@ interface SpeechProvider {
 | 토이 정책 | `pg_policies` 의 `public`·`ssong_` 아닌 테이블: `table.policy:cmd:qual:with_check` 를 (table, policy) 순으로 `,` 로 합친 md5 | `22:25f6a315e00b74d8e87cbd38abf1f207` |
 | 토이 함수 | `public` 의 `ssong_` 아닌 함수: `regprocedure:md5(prosrc)` 를 서명 순으로 `,` 로 합친 md5 | `3:e490566e00e03375ed137ed3f9fb9e86` |
 - 이전 보고의 옛 값(618단어 `15e21ade…`, 250문장 `49498a4d…`, 토이 테이블 10 = 시퀀스 2 포함)은 계산식이 남아 있지 않아 재현할 수 없으므로 **폐기**한다. 이후 비교는 위 값만 쓴다.
+- 위 기준값과 아래 함께 보는 값을 한 번에 읽는 도구가 `npm run db:snapshot` 이다(읽기 전용, `scripts/db-snapshot.mjs`. 사용법은 `CLAUDE.md` 9절). 기준값이 스크립트 안의 `BASELINE` 에 들어 있어 표에 "=" / "다름" 으로 표시된다.
+- **스크립트 계산식 재현 확인(2026-12-05, 실제 DB 첫 실행)**: 위 표의 9개 기준값(콘텐츠 md5 5개 + 토이 4범주)이 **모두 "=" 로 일치**했다. 값이 비어 있을 수 있는 열(`column_default`·`qual`·`with_check`)은 `concat()` 으로 이어 붙여 NULL 을 빈 문자열로 둔다 — 이 방식이 기존 기준값을 그대로 재현하므로 기준값을 바꾸지 않았다.
+- `ssong_` 함수 서명 목록 md5(참고값, 같은 스크립트 기준): `20261223000000` 적용 상태 `ca8ff891e4580974594ab4e53c6a9bb7`(66개) → `20261224000000` 적용 후 `f3edb0b7e5ec1571cbbd40b4716254c4`(67개). 새 서명 하나를 뺀 목록의 md5 가 적용 전 값과 같아 **추가 1개·삭제 0개·기존 서명 불변**이 확인됐다.
 - 그 밖에 함께 보는 값: 이력 건수, `ssong_` 함수 수·서명 목록 md5·authenticated/anon 실행 가능 수, `ssong_` 테이블 수와 RLS, 프로필·친구·XP 행 수와 합계·kind별 개수, 단어·트랙·문장·트랙 수, 사용자별 `ssong_get_dashboard` 응답(JWT 클레임만 설정, 쓰기 없음).
 
 ### XP·상한·출석 요약
@@ -544,6 +550,26 @@ interface SpeechProvider {
 - 기존 문장의 id·학습 기록·복습 일정(`ssong_user_sentences`)은 그대로 유지된다.
 - R-22: 새 열·새 함수를 쓰는 화면이 없고 RPC 응답 모양도 그대로이므로 **배포 순서 제약이 없었다**.
 - 적용 후 읽기 확인(2026-12-05): 드라이런 대상 1건만 확인 후 `db push --yes`. 이력 23 → **24**(마지막 20261223000000). 문장 370 → **600**(레벨별 각 100), `sentence_tracks` 629 → **916**(daily 600·travel 132·business 89·exam 95). 신규 230개 `content_key` 전부 존재(빠진 키 0), 세 자리 키 6개(레벨마다 `-100` 하나). 빈칸 가능 문장 **593/600**(98.8%, Lv0 98·Lv1 99·Lv2 98·Lv3 99·Lv4 99·Lv5 100 — `ssong_squiz_blank(id) is not null` 로 DB 에서 직접 측정, 신규 230개는 **230/230**). 불변 확인: 단어 918·word_tracks 1510, `ssong_` 함수 66(authenticated 25·anon 0), 테이블 21 전부 RLS, 기존 370문장 내용 md5 `b716acd2…`·id 목록 md5 `60594dd3…`·처음 250문장 md5 `019342d4…`·처음 618단어 md5 `5ad69fad…`, 토이 객체 md5 4범주(테이블 8·컬럼 40·정책 22·함수 3) 모두 불변. 프로필 3·친구 0·XP 16행 850XP(kind별 correct 8·set_bonus 8)·문장 퀴즈 세션 0·결과 0·`ssong_user_sentences` 0 모두 적용 직전 값과 같다(사용자 활동 없음). 조회는 `begin transaction read only` 안에서 하고 임시 테이블 생성 시도가 `25006` 으로 거부되는 것까지 확인.
+
+### 적용됨 (M9-B-2 홈 "오늘의 학습" 체크리스트, 2026-12-05, `supabase/migrations/20261224000000_ssong_today_progress.sql`)
+| 객체 | 내용 | 접근 |
+|---|---|---|
+| `ssong_get_today_progress()` | 홈 체크리스트 집계. SECURITY DEFINER, `stable`, `search_path=''`. 읽기만 하고 쓰기 문장이 없다. 응답 jsonb: `status`(ok/not_authenticated/not_registered) · `today`(KST 날짜) · `done` · `total`(4) · `all_done` · `review_due`(단어 + 문장 합산) · `items`[{`key`, `done`}] 4개(`review`, `new_words`, `sentence_quiz`, `speak_build` 순). **user_id 를 내보내지 않는다** | EXECUTE 는 authenticated 만(anon·PUBLIC 회수) |
+- 새 테이블·새 열이 없고 기존 함수를 교체하지 않는다(추가만). 줄 수 139, SHA-256(LF 기준) `f863549105f6e3ba6a488fe25aad759d85c0c8064bb68cf752d267add7fcc3ab`.
+- 완료 판정(모두 서버가 KST 그날 0시 이후로 판정한다. D-075):
+
+| 항목 | 완료 조건 | 보는 곳 |
+|---|---|---|
+| `review` | 복습 대상(단어 + 문장)이 0개 **이거나** 오늘 복습 세트를 1회 이상 마감 | `ssong_user_words`·`ssong_user_sentences` 의 `due_at` + `ssong_study_sessions`(kind `review`, `submitted_at`) + `ssong_squiz_sessions`(kind `review`, `status='submitted'`) |
+| `new_words` | 오늘 새 단어 세트를 1회 이상 마감 | `ssong_study_sessions`(kind `new`, `submitted_at`) |
+| `sentence_quiz` | 오늘 문장 퀴즈 세트를 1회 이상 마감 | `ssong_squiz_sessions`(kind `quiz`, `status='submitted'`) |
+| `speak_build` | 오늘 말하기 **또는** 문장 만들기를 1회 이상 마감 | `ssong_speaking_sessions`·`ssong_build_sessions`(`status='submitted'`) |
+
+- 문장 퀴즈와 문장 복습은 같은 테이블 `ssong_squiz_sessions` 의 `kind`(`quiz`/`review`)로 구분한다 → 문장 복습은 `review` 항목에만 들어가고 `sentence_quiz` 로 세지 않는다.
+- 복습 대상 수는 `ssong_get_dashboard` 의 `review_due`·`review_due_sentences` 와 **같은 계산식**(현재 배우는 언어만)을 쓴다. 틀린 항목이 바로 다시 나오기 때문에 세트를 마친 뒤에도 대상이 남을 수 있어 "오늘 마감" 조건이 함께 필요하다.
+- XP·연속 출석 규칙은 건드리지 않는다. 체크리스트는 완료 표시뿐이고 보너스 XP 가 없다.
+- R-22: 홈 카드가 이 새 RPC 를 읽으므로 **마이그레이션 먼저 → 화면 배포 나중**(그대로 지켰다). 다만 화면이 먼저 나가도 홈은 깨지지 않는다(RPC 실패·응답 모양 불일치 시 그 카드만 숨고 다른 카드는 그대로).
+- 적용 후 읽기 확인(2026-12-05): 적용 직전 줄 수 139·SHA-256(LF) `f8635491…` 재계산해 일치 확인, 드라이런 대상 1건만 확인 후 `db push --yes`. 이력 24 → **25**(마지막 20261224000000), `ssong_` 함수 66 → **67**(authenticated 실행 25 → **26**, anon 0 그대로. 새 서명을 뺀 목록 md5 가 적용 전 값 `ca8ff891…` 과 같아 추가 1개·삭제 0개·기존 서명 불변). 새 함수는 `prosecdef = true`·`proconfig = {search_path=""}`·`provolatile = s`(stable)이고 EXECUTE 는 authenticated 만(anon·PUBLIC false, 실제로 anon 역할 호출이 `42501 permission denied` 로 거부). **불변 확인**: 테이블 21개 전부 RLS·행 수 전부 동일(`ssong_words` 918·`ssong_word_tracks` 1510·`ssong_sentences` 600·`ssong_sentence_tracks` 916·`ssong_study_logs` 76·`ssong_study_sessions` 15·`ssong_user_words` 70·`ssong_xp_events` 16·`ssong_profiles` 3 등), 콘텐츠 md5 5개·토이 4범주 md5(테이블 8·컬럼 40·정책 22·함수 3)·사용자 활동 수치(XP 16행 850XP, kind별 correct 8·690 / set_bonus 8·160) 모두 적용 전과 동일. 사용자 3명에게 JWT 클레임만 설정하고 `authenticated` 역할로 `ssong_get_today_progress()` 를 호출해 응답 구조(키 7개, `total` 4, 항목 4개 순서, user_id 없음)와 `done` 값을 세션·대기 테이블 직접 집계와 교차 확인했다(3명 모두 일치: 사용자 1 = 0/4·대기 60, 사용자 2 = 0/4·대기 10, 사용자 3 = 1/4·대기 0 → 복습 자동 완료). 조회는 `begin transaction read only` 안에서 하고 같은 트랜잭션의 테이블 생성 시도가 `25006` 으로 거부되는 것까지 확인.
 
 ### 이후 (개념 초안 — 진행하며 확정, 모두 `ssong_` 접두어)
 - `ssong_profiles` 확장: 현재 레벨, 환경설정(테마, 효과음)

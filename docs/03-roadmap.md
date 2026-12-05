@@ -18,6 +18,7 @@
 | M8-A 콘텐츠 2차 확대 + 함수 정리 | 완료(단어 918·문장 370, 미사용 함수 삭제) | 완료 | 해당 없음 | 레벨 정확도 검수, 실사용 반응 보기 |
 | M9-A 문장 퀴즈·문장 복습 | 완료 | 완료 | 완료 | 목업 화면 확인, 실기기 확인, 실사용 확인 |
 | M9-B-1 문장 콘텐츠 3차 확대 | 완료(문장 600·레벨당 100) | 완료 | 해당 없음 | 레벨 정확도 검수, 실사용 반응 보기 |
+| M9-B-2 오늘의 학습 체크리스트 | 완료 | 완료 | 푸시 후 확인 | 배포 확인, 목업 화면 확인, 실기기 확인, 실사용 확인 |
 
 "화면 배포 완료"의 근거: 각 단계 커밋의 GitHub Actions 실행(build·deploy)이 성공했고, 2026-12-03 배포 사이트(https://hjj5946-upply.github.io/ssong-speaking/)에서 해당 화면(`/learn/speaking/`, `/learn/build/`, `/me/`, `/ranking/`)이 200 으로 응답하며 배포 번들에 해당 RPC 이름이 들어 있음을 확인했다.
 
@@ -278,6 +279,31 @@ M0 관문(Gate): 테스트 결과로 아래 중 하나를 결정한다.
 - `sen-en-2-96` "Do not forget to leave a small tip."(팁 남기기) — 여행에서도 쓰지만 동네 식당에서도 쓰는 말이라 `travel` 을 붙이지 않고 `daily` 로만 두었다
 - `sen-en-0-75` "I need a fork."·`sen-en-0-91` "Please give me some soap." — 식당·숙소에서 쓰는 요청이라 `travel` 을 붙였다(Lv0 의 다른 요청 문장과 같은 기준)
 - `sen-en-3-73` "The price depends on the season." — 숙박비를 떠올릴 수 있으나 일반적인 문장이라 `daily` 로만 두었다
+
+## M9-B-2 홈 "오늘의 학습" 체크리스트 (2026-12-05)
+- [x] 마이그레이션 SQL 작성 `20261224000000_ssong_today_progress.sql` (읽기 전용 RPC `ssong_get_today_progress()` **추가만**: 새 테이블·새 열 없음, 기존 함수 교체 없음, 쓰기 문장 없음. SECURITY DEFINER · `stable` · `search_path=''` · authenticated 만 실행(anon·PUBLIC 회수) · 응답에 user_id 없음). 줄 수 139, SHA-256(LF) `f863549105f6e3ba6a488fe25aad759d85c0c8064bb68cf752d267add7fcc3ab`
+- [x] 완료 판정 4항목(모두 서버가 KST 그날 0시 이후로 판정, D-075): `review`(복습 대상 0개 **또는** 오늘 복습 세트 마감 — 단어 `ssong_study_sessions.kind='review'`, 문장 `ssong_squiz_sessions.kind='review'`), `new_words`(`ssong_study_sessions.kind='new'`), `sentence_quiz`(`ssong_squiz_sessions.kind='quiz'`), `speak_build`(`ssong_speaking_sessions` **또는** `ssong_build_sessions`, `status='submitted'`)
+- [x] 문장 퀴즈와 문장 복습의 구분: 기존 구조에 이미 구분 수단이 있었다 — 둘은 같은 테이블 `ssong_squiz_sessions` 를 쓰고 `kind`(`quiz`/`review`) 로 나뉜다(M9-A `20261222000000`). 새 열·새 테이블이 필요하지 않았다
+- [x] 복습 대기 수는 `ssong_get_dashboard` 의 `review_due`·`review_due_sentences` 와 **같은 계산식**(현재 배우는 언어만). 틀린 항목이 바로 다시 나와 세트를 마친 뒤에도 대상이 남을 수 있으므로 "오늘 마감" 조건이 함께 필요하다
+- [x] PGlite DB 테스트 `supabase/tests/todayProgress.db.test.ts` **32개**: 응답 키 집합(user_id 없음)·항목 순서·KST 오늘 날짜, 항목별 완료 판정, 복습 대상 0개 자동 완료, 오늘 복습 마감 후 대상이 남아도 완료, 문장 복습과 문장 퀴즈 구분, 말하기·문장 만들기 중 하나만 해도 완료, 시작만 한 세트는 미완료, 다른 언어 설정에서 대기 수 0, KST 자정 경계(어제 23:59:59 미포함 / 오늘 00:00:00 포함), 다른 사용자 기록 미반영, 설정 없는 사용자, anon·PUBLIC 실행 불가, SECURITY DEFINER·`search_path=''`·`stable`, 호출 후 모든 `ssong_` 테이블 행 수 불변, 읽기 전용 트랜잭션에서 동작(같은 트랜잭션의 쓰기는 거부), `ssong_get_dashboard` 불변. 실제 RPC 흐름(`ssong_start_session`+`ssong_submit_answers`, `ssong_start_sentence_quiz`+`ssong_finish_sentence_quiz`, `ssong_start_build`+`ssong_finish_build`)으로도 완료되는지 확인
+- [x] 응답 해석·화면 도우미 순수 함수 `src/lib/today/today.ts` + 단위 테스트 **13개**(항목 순서·개수·키 검증, 집계와 항목이 어긋나면 거부, 상태 코드, [이어서 하기] 목적지, 진행률)
+- [x] 화면: 홈 상단 "오늘의 학습" 카드 `src/features/today/TodayChecklistCard.tsx` + 렌더 테스트 **8개**(읽는 중·실패면 카드 숨김, 진행률·4줄, 완료/아직 글자와 체크 아이콘, [이어서 하기] 목적지, 모두 완료 시 축하 문구·버튼 숨김·XP 문구 없음, 복습 줄 문구 3가지, Lv0 안내)
+- [x] 기존 홈 카드는 지우지 않았다. 다만 같은 화면에 "오늘의 학습" 제목이 둘이 되지 않게 기존 `TodayCard` 의 홈 제목만 **"단어 학습"** 으로 바꿨다(학습 탭에서 이미 쓰던 이름, `title` prop 하나만 전달). 복습 카드·연속 출석·현황·잔디는 그대로
+- [x] 실패 안전: RPC 가 실패하거나 아직 DB 에 없으면 그 카드만 숨고 홈의 다른 카드는 그대로 뜬다(응답 모양이 다를 때도 `parseTodayProgress` 가 null → 카드 숨김). 소리에 의존하지 않아 카카오톡 인앱에서도 동작한다
+- [x] 디자인 토큰만 사용(새 hex 없음, 연두색 없음): 완료 줄 배경 `--color-track`, 체크 표시 `--color-brand` + `--color-on-brand`, 테두리 `--color-border`. 줄 높이는 `--tap-size`(44px) 이상
+- [x] `npm run lint` / `typecheck` / `test`(597) / `test:db`(304) / `build` / `validate:content`(단어 918·문장 600) 통과
+- [x] 마이그레이션 적용 → 읽기 확인 (2026-12-05, R-22 권고대로 **마이그레이션 먼저 → 화면 배포 나중**. 적용 직전 줄 수 139·SHA-256(LF) `f8635491…` 재계산해 일치 확인, 드라이런 대상 1건만 확인 후 `db push --yes`. 이력 24 → **25**(마지막 20261224000000), `ssong_` 함수 66 → **67**(authenticated 25 → **26**, anon 0 그대로). 새 서명을 뺀 서명 목록 md5 가 적용 전 값 `ca8ff891…` 과 같아 **추가 1개·삭제 0개·기존 서명 불변** 확인. 새 함수 `prosecdef=true`·`proconfig={search_path=""}`·`provolatile=s`, EXECUTE 는 authenticated 만(anon 역할 호출은 `42501 permission denied`). 불변: 테이블 21개 전부 RLS·**모든 테이블 행 수 동일**, 콘텐츠 md5 5개·토이 4범주 md5·사용자 활동 수치(XP 16행 850XP) 전부 동일. 사용자 3명에게 JWT 클레임만 설정해 호출 → 응답 구조와 `done` 을 세션 테이블 직접 집계와 교차 확인(3명 일치: 0/4·대기 60, 0/4·대기 10, 1/4·대기 0). 조회는 `begin transaction read only` 안에서 하고 쓰기 시도가 `25006` 으로 거부되는 것까지 확인)
+- [ ] 화면 배포 확인 (커밋 푸시 후 GitHub Actions build·deploy 결과와 배포 사이트 응답을 적는다)
+- [ ] 목업 응답 기반 화면 확인(390px, 라이트·다크)
+- [ ] 실기기 확인
+
+### 검증 스냅샷 스크립트 (결정 대기 ① 승인분)
+- [x] `pg` 를 정식 devDependency 로 올렸다(8.23.x). 앱 코드(`src/`)는 `pg` 를 가져오지 않으므로 번들·정적 export 와 무관하고, CI(`deploy.yml`)도 이 스크립트를 실행하지 않는다
+- [x] `scripts/db-snapshot.mjs` + `npm run db:snapshot`(`-- --json` 으로 JSON 출력): `DATABASE_URL` 은 환경변수에서만 읽고 화면·JSON·오류 메시지 어디에도 출력하지 않는다. 모든 조회는 `begin transaction read only` 안에서 하고 끝나면 `rollback` 한다(쓰기 문장 없음)
+- [x] 출력 표: 마이그레이션 이력 건수·마지막 번호 / `ssong_` 테이블별 행 수와 RLS(+ RLS 켜진 테이블 수) / `ssong_` 함수 수와 authenticated·anon 실행 가능 수·서명 목록 md5 / 토이 객체 4범주 개수·md5 / 콘텐츠 수와 내용 md5(처음 618단어·250문장·370문장·전체 600문장·370문장 id 목록) / 사용자 활동(프로필·설정·친구·XP 건수와 합계·kind별·세션 4종·SRS 기록 2종)
+- [x] 기준값 비교: `docs/02-architecture.md` 의 기준값을 스크립트 `BASELINE` 에 담아 표에 "=" / "다름" 으로 표시한다
+- [x] SQL 검증: 마이그레이션 25건을 모두 적용한 PGlite DB 에서 11개 쿼리 전부를 읽기 전용 트랜잭션으로 실행했다. 콘텐츠 md5 **네 개가 모두 문서 기준값과 일치**했다(618단어 `5ad69fad…`, 250문장 `019342d4…`, 370문장 `b716acd2…`, 600문장 `ef0223fd…`) → 계산식 구현이 문서와 같다는 뜻이다. 같은 트랜잭션의 쓰기 시도가 거부되는 것도 확인
+- [x] 실제 공유 DB 첫 실행(2026-12-05, M9-B-2 적용 전후로 각각): 문서 기준값 **9개가 모두 "=" 로 일치**했다 — 콘텐츠 md5 5개(618단어·250문장·370문장·600문장·370문장 id 목록)와 토이 4범주(테이블 8 `e8a41246…` · 컬럼 40 `24730e0f…` · 정책 22 `25f6a315…` · 함수 3 `e490566e…`). 값이 비어 있을 수 있는 열을 `concat()` 으로 이어 붙이는 방식(NULL = 빈 문자열)이 기존 기준값을 그대로 재현하므로 **기준값을 바꾸지 않았다**. 적용 전후 비교에서 달라진 값은 이력 건수·마지막 번호와 함수 수·서명 md5 뿐이었다
 
 ## 이후 후보
 아래는 후보일 뿐 확정된 계획이 아니다.

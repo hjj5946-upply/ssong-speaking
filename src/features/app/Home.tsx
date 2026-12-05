@@ -5,6 +5,8 @@ import { Avatar } from "@/components/Avatar";
 import { InAppBanner } from "@/features/inapp/InAppNotice";
 import { DashboardError, EffortCard, GrassCard, HomeReviewCard, ProgressCard } from "@/features/dashboard/DashboardCards";
 import { useDashboard } from "@/features/dashboard/api";
+import { TodayChecklistCard } from "@/features/today/TodayChecklistCard";
+import { useTodayProgress } from "@/features/today/api";
 import { StudySettingTag } from "@/features/learn/StudySettingTag";
 import { DAILY_NEW_WORDS } from "@/lib/learn/config";
 import { LEVEL_OPTIONS, langLabel, levelLabel, purposeLabel } from "@/lib/onboarding/options";
@@ -84,11 +86,13 @@ export function SettingsSummaryCard() {
   );
 }
 
-// 홈: 연속 출석·XP → 오늘의 학습 → 복습 → 학습 현황(누적·레벨별) → 12주 잔디 → 내 학습 설정
-// 대시보드 숫자는 서버 RPC 하나(ssong_get_dashboard)로 한 번에 읽는다.
+// 홈: 오늘의 학습 체크리스트 → 연속 출석·XP → 단어 학습 → 복습 → 학습 현황(누적·레벨별) → 12주 잔디 → 내 학습 설정
+// 대시보드 숫자는 서버 RPC 하나(ssong_get_dashboard)로, 체크리스트는 ssong_get_today_progress 로 읽는다.
+// 체크리스트 RPC 가 실패하면(아직 DB 에 없는 경우 포함) 그 카드만 숨고 나머지 홈은 그대로 보인다.
 export function Home() {
   const { profile, user, settings } = useApp();
   const state = useDashboard(user.id);
+  const today = useTodayProgress(user.id);
   const dashboard = state.status === "ready" ? state.dashboard : null;
   const currentLevel = settings?.status === "ready" ? (settings.settings?.level ?? null) : null;
   return (
@@ -102,8 +106,9 @@ export function Home() {
         </span>
       </header>
       <DashboardError state={state} />
+      <TodayChecklistCard state={today} level={currentLevel} />
       {dashboard?.effort ? <EffortCard effort={dashboard.effort} /> : null}
-      <TodayCard from="home" today={dashboard?.todayWords ?? null} />
+      <TodayCard from="home" title="단어 학습" today={dashboard?.todayWords ?? null} />
       <HomeReviewCard words={dashboard?.reviewDue ?? null} sentences={dashboard?.reviewDueSentences ?? null} />
       {dashboard ? (
         <>

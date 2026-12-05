@@ -1983,3 +1983,65 @@ button.grass-cell {
 .piece:disabled {
   cursor: default;
 }
+
+/* 홈 "오늘의 학습" 체크리스트 (M9-B-2).
+   완료 여부는 색 외에 체크 아이콘과 "완료 / 아직" 칩으로도 전달한다(색만으로 구분하지 않는다).
+   새 색 코드를 쓰지 않고 기존 토큰만 쓴다. */
+.today-tasks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.today-task {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-size);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  color: inherit;
+  text-decoration: none;
+}
+
+.today-task.is-done {
+  background: var(--color-track);
+}
+
+/* 빈 원(아직) / 체크(완료) */
+.today-task-mark {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-on-brand);
+}
+
+.today-task.is-done .today-task-mark {
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+}
+
+.today-task-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.today-task-label {
+  font-weight: var(--font-weight-bold);
+}
+
+.today-task .chip {
+  flex: none;
+}
