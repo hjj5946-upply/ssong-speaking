@@ -18,7 +18,7 @@
 | M8-A 콘텐츠 2차 확대 + 함수 정리 | 완료(단어 918·문장 370, 미사용 함수 삭제) | 완료 | 해당 없음 | 레벨 정확도 검수, 실사용 반응 보기 |
 | M9-A 문장 퀴즈·문장 복습 | 완료 | 완료 | 완료 | 목업 화면 확인, 실기기 확인, 실사용 확인 |
 | M9-B-1 문장 콘텐츠 3차 확대 | 완료(문장 600·레벨당 100) | 완료 | 해당 없음 | 레벨 정확도 검수, 실사용 반응 보기 |
-| M9-B-2 오늘의 학습 체크리스트 | 완료 | 완료 | 푸시 후 확인 | 배포 확인, 목업 화면 확인, 실기기 확인, 실사용 확인 |
+| M9-B-2 오늘의 학습 체크리스트 | 완료 | 완료 | 완료 | 목업 화면 확인, 실기기 확인, 실사용 확인 |
 
 "화면 배포 완료"의 근거: 각 단계 커밋의 GitHub Actions 실행(build·deploy)이 성공했고, 2026-12-03 배포 사이트(https://hjj5946-upply.github.io/ssong-speaking/)에서 해당 화면(`/learn/speaking/`, `/learn/build/`, `/me/`, `/ranking/`)이 200 으로 응답하며 배포 번들에 해당 RPC 이름이 들어 있음을 확인했다.
 
@@ -293,7 +293,7 @@ M0 관문(Gate): 테스트 결과로 아래 중 하나를 결정한다.
 - [x] 디자인 토큰만 사용(새 hex 없음, 연두색 없음): 완료 줄 배경 `--color-track`, 체크 표시 `--color-brand` + `--color-on-brand`, 테두리 `--color-border`. 줄 높이는 `--tap-size`(44px) 이상
 - [x] `npm run lint` / `typecheck` / `test`(597) / `test:db`(304) / `build` / `validate:content`(단어 918·문장 600) 통과
 - [x] 마이그레이션 적용 → 읽기 확인 (2026-12-05, R-22 권고대로 **마이그레이션 먼저 → 화면 배포 나중**. 적용 직전 줄 수 139·SHA-256(LF) `f8635491…` 재계산해 일치 확인, 드라이런 대상 1건만 확인 후 `db push --yes`. 이력 24 → **25**(마지막 20261224000000), `ssong_` 함수 66 → **67**(authenticated 25 → **26**, anon 0 그대로). 새 서명을 뺀 서명 목록 md5 가 적용 전 값 `ca8ff891…` 과 같아 **추가 1개·삭제 0개·기존 서명 불변** 확인. 새 함수 `prosecdef=true`·`proconfig={search_path=""}`·`provolatile=s`, EXECUTE 는 authenticated 만(anon 역할 호출은 `42501 permission denied`). 불변: 테이블 21개 전부 RLS·**모든 테이블 행 수 동일**, 콘텐츠 md5 5개·토이 4범주 md5·사용자 활동 수치(XP 16행 850XP) 전부 동일. 사용자 3명에게 JWT 클레임만 설정해 호출 → 응답 구조와 `done` 을 세션 테이블 직접 집계와 교차 확인(3명 일치: 0/4·대기 60, 0/4·대기 10, 1/4·대기 0). 조회는 `begin transaction read only` 안에서 하고 쓰기 시도가 `25006` 으로 거부되는 것까지 확인)
-- [ ] 화면 배포 확인 (커밋 푸시 후 GitHub Actions build·deploy 결과와 배포 사이트 응답을 적는다)
+- [x] 화면 배포 확인 (커밋 `271ebfd`, GitHub Actions 실행 47506186779 build·deploy 모두 성공 2026-12-05. 배포 사이트 `/`·`/home/`·`/learn/`·`/review/` 모두 200(홈 제목 "홈 · 쏭스피킹"), 번들 `_next/static/chunks/1jpo_k2rrqh8k.js` 에 `ssong_get_today_progress` 포함 확인)
 - [ ] 목업 응답 기반 화면 확인(390px, 라이트·다크)
 - [ ] 실기기 확인
 
