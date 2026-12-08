@@ -315,7 +315,7 @@ M0 관문(Gate): 테스트 결과로 아래 중 하나를 결정한다.
 - [x] 테스트: DB `supabase/tests/spelling.db.test.ts` 38개, 단위 `src/lib/spelling/session.test.ts` 12개, 렌더 `src/features/spelling/SpellingSession.test.tsx` 3개. `todayProgress.db.test.ts` 의 "마지막 마이그레이션" 확인을 "직전 번호 바로 뒤" 확인으로 바꿈
 - [x] `npm run lint` / `typecheck` / `test`(650) / `test:db`(342) / `build` / `validate:content` 통과
 - [x] 마이그레이션 적용 → 읽기 확인 (2026-12-08, 총괄 승인 후. 드라이런 대상 1건 확인 → `db push --yes`. 이력 25 → **26**, `ssong_` 함수 67 → **78**(authenticated 26 → 29, anon 0, 추가 11·삭제 0·기존 서명 불변), 테이블 21 → **23** 전부 RLS(새 2개 정책 0·권한 없음·행 0). 콘텐츠 md5·토이 4범주 md5·기존 행 수·사용자 활동·XP 46행/2545XP 불변, 사용자 4명의 대시보드·연속 출석 값 전후 동일, 읽기 전용 트랜잭션 쓰기 `25006` 거부. 자세한 내용은 `docs/02-architecture.md`)
-- [x] 화면 배포(R-22: 마이그레이션 먼저) → 배포 확인 (2026-12-08, Actions 48061088075 success. /me/·/ranking/ 200, 배포 CSS 에 `badge-icon`·`--badge-hue`·`badge-c-*` 4색, 배포 번들에 배지 RPC 4개와 랭킹 `badge_key` 확인)
+- [x] 화면 배포(R-22: 마이그레이션 먼저) → 배포 확인 (2026-12-08, 커밋 `0ecaf48`, Actions 48014868788 success)
 - [ ] 실제 RPC 로 끝까지 확인(390px 라이트·다크), 실기기 확인(모바일 키보드 자동 대문자·자동 교정이 꺼지는지)
 
 ### M10-B. 업적 배지 28개 + 대표 배지 (2026-12-08, 구현 완료·적용됨)
@@ -325,7 +325,7 @@ M0 관문(Gate): 테스트 결과로 아래 중 하나를 결정한다.
 - [x] 테스트: DB `badges.db.test.ts` 22개, 단위·렌더 `src/lib/badges/badges.test.ts`·`src/features/badges/badges.test.tsx`
 - [x] `npm ci` 후 `npm run lint` / `typecheck` / `test`(698) / `test:db`(364) / `build` / `validate:content`(단어 918·문장 600) 통과. `tokens.contrast.test.ts` 가 `globals.css` 를 여러 줄로 비교하는데 Windows 작업 사본이 CRLF 라서 걸렸으므로, CSS 를 LF 로 맞춰 읽도록 고쳤다(검증 내용은 그대로)
 - [x] 마이그레이션 적용 → 읽기 확인 (2026-12-08, 총괄 승인 후. 드라이런 대상 1건 확인 → `db push --yes`. 이력 26 → **27**, `ssong_` 함수 78 → **85**(authenticated 29 → 33, anon 0, 추가 7·삭제 0·기존 서명 불변 — 새 7개를 뺀 md5 가 적용 전 `a1d3387296be1e4b094de95fac975902` 와 같음), 테이블 23 → **25** 전부 RLS(새 2개 정책 0개·anon·authenticated 권한 없음·행 0). 새 함수 중 클라이언트용 4개는 `SECURITY DEFINER`·`search_path=""`·authenticated 만 실행, 내부용 3개는 anon·authenticated 모두 실행 불가. 콘텐츠 md5 5개·토이 4범주 md5·기존 행 수·사용자 활동·XP 58행/3240XP 불변, 사용자 4명의 대시보드·연속 출석 값 전후 동일, 친구·전체 랭킹은 `badge_key` 를 뺀 응답이 전후 동일(정렬·동점·내 순위·공개 규칙 같고 `user_id` 없음), 읽기 전용 트랜잭션 쓰기 `25006` 거부. 자세한 내용은 `docs/02-architecture.md`)
-- [ ] 화면 배포(R-22: 마이그레이션 먼저) → 배포 확인
+- [x] 화면 배포(R-22: 마이그레이션 먼저) → 배포 확인 (2026-12-08, 커밋 `ef9f050`, Actions 48061088075 success. /me/·/ranking/ 200, 배포 CSS 에 `badge-icon`·`--badge-hue`·`badge-c-*` 4색, 배포 번들에 배지 RPC 4개와 랭킹 `badge_key` 확인)
 - [ ] 실제 RPC 로 끝까지 확인(390px 라이트·다크), 실기기 확인
 
 ## 이후 후보
