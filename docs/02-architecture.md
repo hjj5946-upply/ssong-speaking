@@ -24,7 +24,7 @@
 | PWA | 수동 구현(manifest + 최소 service worker) | 라이브러리는 정적 export와 충돌 가능성이 있어 보류 |
 | 호스팅 | GitHub Pages → (도메인 구입 후) Cloudflare Pages | |
 
-## 현재 폴더 구조 (M9-B-2 기준, 2026-12-05)
+## 현재 폴더 구조 (M10-A 기준, 2026-12-08)
 ```
 src/
   app/
@@ -35,7 +35,7 @@ src/
     onboarding/          /onboarding/ 닉네임 가입(자유 가입)
     (app)/               로그인·가입을 마친 사용자 영역(라우트 그룹, URL 에는 안 붙음). layout = AppShell
       home/              /home/ 오늘의 학습 체크리스트(4항목) + 연속 출석·XP + 단어 학습 카드 + 오늘의 복습 + 학습 현황(누적·레벨별) + 12주 잔디 + 내 학습 설정
-      learn/             /learn/ 학습 탭(카드 4개: 단어 학습 / 문장 퀴즈 / 말하기 연습 / 문장 만들기), learn/session/ 오늘의 학습 세션(탭 숨김), learn/sentence-quiz/ 문장 퀴즈 세션(탭 숨김), learn/speaking/ 말하기 연습 세션(탭 숨김), learn/build/ 문장 만들기 세션(탭 숨김)
+      learn/             /learn/ 학습 탭(카드 5개: 단어 학습 / 철자 쓰기 / 문장 퀴즈 / 말하기 연습 / 문장 만들기), learn/session/ 오늘의 학습 세션(탭 숨김), learn/spelling/ 철자 쓰기 세션(탭 숨김), learn/sentence-quiz/ 문장 퀴즈 세션(탭 숨김), learn/speaking/ 말하기 연습 세션(탭 숨김), learn/build/ 문장 만들기 세션(탭 숨김)
       review/            /review/ 복습 탭([단어 | 문장] 전환, 대기 수·[복습 시작]), review/session/ 단어 복습 세션(탭 숨김), review/sentences/ 문장 복습 세션(탭 숨김)
       ranking/           /ranking/ 이번 주 친구 랭킹 + 내 친구 코드 + 친구 추가
       me/                /me/ 내 정보(닉네임, 설정 요약, 효과음, 테마, 로그아웃), me/settings/ 학습 설정(첫 설정 겸용)
@@ -55,6 +55,7 @@ src/
     app/                 AppShell(가드·설정 컨텍스트·하단 탭), Home(오늘의 학습·복습·현황·잔디·설정), pages(학습 탭·복습 탭·내 정보·설정), sound(효과음·XP 획득음)
     learn/               StudySession(새 단어·복습 세션 시작과 상태별 화면), SessionRunner(카드 → 퀴즈(유형별 문제: 뜻 고르기·단어 고르기·예문 빈칸) → 제출 → 서버 판정 결과·다음 복습 예정, 두 종류 공용), StudySettingTag, api(시작·제출 RPC)
     sentence-quiz/       SentenceQuizCard(학습 탭 카드), SentenceQuizSession(kind = quiz | review 공용: 시작·상태별 화면 → 보기 누르면 서버 판정·정답 표시 → 마감 → 결과·XP·상한 안내·틀린 문장 복기), api(시작 2종·답변·마감 RPC)
+    spelling/            SpellingCard(학습 탭 카드), SpellingSession(시작·상태별 화면 → 뜻 + 밑줄 칸 + 입력칸(자동완성·자동 대문자·자동 교정·맞춤법 검사 끔, Enter 제출) → 서버 채점·정답 표시 → 마감 → 결과·XP·상한 안내·틀린 단어 복기) + 렌더 테스트, api(시작·답변·마감 RPC)
     build/               BuildCard(학습 탭 카드), BuildSession(시작·상태별 화면 → 문항별 조각 조립 → 서버 판정·정답 표시 → 마감 → 결과·XP·상한 안내), api(시작·답변·마감 RPC)
     speaking/            SpeakingCard(학습 탭 카드), SpeakingSession(시작·상태별 화면 → 문장별 듣기·말하기·표시용 추정 점수 → 제출 → 서버 채점 결과·XP·상한 안내, 자기 평가 모드), api(시작·제출 RPC)
     dashboard/           api(ssong_get_dashboard 호출·useDashboard), DashboardCards(연속 출석·XP, 복습 카드(단어·문장·홈 합산), 학습 현황, 12주 잔디)
@@ -83,6 +84,7 @@ src/
     inapp.ts             카카오톡 인앱 판정(user agent), 외부 열기 주소(같은 origin·basePath 아래만 허용), 듣기 불가 문구 + 테스트
     theme.ts             테마 저장·적용, 첫 렌더용 인라인 스크립트
     sentenceQuiz/        session.ts(문장 퀴즈·문장 복습 시작·답변·마감 응답 해석, 보기 표시 상태, 이어하기 위치, 복기 목록, 상한 문구) + 테스트
+    spelling/            session.ts(철자 쓰기 시작·답변·마감 응답 해석, 입력 확인(빈 입력·길이·한글 안내), 밑줄 칸 채우기, 이어하기 위치, 복기 목록, 상한 문구) + 테스트
     build/               session.ts(문장 만들기 시작·답변·마감 응답 해석, 조각 놓기·빼기·확인 활성화, 상한 문구) + 테스트
     similarity/          문장 일치율(순수 함수, 말하기 실험 화면용) + 단위 테스트
     speaking/            score.ts(채점 미리보기: 정규화·LCS 점수, 서버 ssong_speaking_score 와 같은 규칙), scoreVectors.json(서버·화면 공용 테스트 벡터), session.ts(시작·제출 응답 해석, 제출 데이터, 음성 인식 오류 안내, 상한 문구), sentenceSeed.ts + 테스트
@@ -264,6 +266,25 @@ scripts/gen-og-image.mjs 공유 카드 이미지 public/og.png 생성 (npm run o
 - 출석(`ssong_streak` 교체): 문장 퀴즈·문장 복습 세트 완료 마감도 출석. 잔디(`ssong_get_dashboard` 교체) = 단어 + 말하기 + 문장 만들기 + 문장 퀴즈로 답한 문장 수. 응답에 `review_due_sentences` 추가.
 - 소리를 쓰지 않으므로 카카오톡 인앱에서도 끝까지 된다.
 
+## 철자 쓰기 흐름 (M10-A, 적용됨 2026-12-08: `20261225000000_ssong_spelling.sql`)
+```
+시작: rpc ssong_start_spelling() → 단어 선정(ssong_spell_pick): 설정 언어·레벨, 목적 트랙(vocab 은 필터 없음), 영문자로만 된 단어
+      순서 = 이미 배운 단어(ssong_user_words 에 상자가 있음) 상자 낮은 순 → 안 배운 단어, 같은 묶음은 무작위
+      목적 트랙 단어가 10개보다 적으면 같은 레벨 daily 로 같은 순서로 채움(filled_from_daily), 12시간 이어하기
+      → {session_id, resumed, items[{ord, meaning, length, answered + 답한 문항만 correct, word}], daily_cap, today_spell_xp}
+      정답 단어는 답하기 전에는 응답에 없다(뜻과 글자 수만). 세션·결과 테이블은 RPC 전용
+답변: rpc ssong_answer_spelling(session_id, ord, text) → 범위·빈 입력(공백만)·64자 초과는 invalid_input(저장 없음)
+      → 채점 ssong_spell_check: 앞뒤 공백 제거 + 소문자로 맞춘 뒤 철자가 정확히 같으면 정답(부분 점수 없음)
+      → ssong_spell_results 에 정답 여부만 저장(입력한 글자는 저장하지 않음) → {correct, word, meaning}
+      문항당 한 번만(already_answered + 첫 결과), 12시간 지난 세트는 expired, 마감된 세트는 finished
+마감: rpc ssong_finish_spelling(session_id) → 미응답 문항 오답 기록 → XP(ssong_spell_rules: 정답 10, 완료 보너스 20)
+      → 하루 상한 300(KST, 철자 쓰기만의 버킷, 보너스 먼저) → ssong_xp_events(kind 'spell'·'spell_bonus', spell_session_id)
+```
+- SRS 미반영: 단어 복습 상태(`ssong_user_words`)·학습 기록(`ssong_study_logs`)·문장 복습 상태를 읽기만 하고 바꾸지 않는다(D-078).
+- 출석(`ssong_streak` 교체): 철자 쓰기 세트 완료 마감도 출석. 잔디(`ssong_get_dashboard` 교체) = 기존 + 철자 쓰기로 답한 서로 다른 단어 수. 대시보드 응답 키는 그대로.
+- 홈 "오늘의 학습" 체크리스트(`ssong_get_today_progress`)는 바꾸지 않는다(철자 쓰기는 항목에 없다).
+- 소리를 쓰지 않으므로 카카오톡 인앱에서도 끝까지 된다.
+
 ## 정적 export 제약 (GitHub Pages)
 사용하지 않는 것: API Routes/Route Handlers, SSR, middleware, 서버 액션, `next/image` 서버 최적화(`images.unoptimized: true` 사용).
 하위 경로 배포: 프로젝트 사이트 주소가 `https://<아이디>.github.io/<저장소명>/`이므로 `NEXT_PUBLIC_BASE_PATH`로 `basePath`/`assetPrefix`를 제어한다. manifest의 `start_url`/`scope`, service worker 경로, 아이콘 경로도 basePath를 따라야 한다.
@@ -288,15 +309,15 @@ interface SpeechProvider {
 // ssong_srs_next(box, is_correct, now) → (box, due_at). FSRS 등으로 바꿀 때 이 함수만 교체
 ```
 
-## DB 한눈에 보기 (2026-12-05, 마이그레이션 25건 모두 적용)
+## DB 한눈에 보기 (2026-12-08, 마이그레이션 26건 모두 적용)
 아래 목록은 마이그레이션 파일과 2026-12-03·2026-12-04 실제 DB 읽기 전용 조회(`begin transaction read only`)로 확인했다. 개별 객체의 자세한 설명은 아래 "데이터 모델"의 단계별 표에 있다.
 
 ### 서버 권한 원칙
-- 모든 `ssong_` 테이블(21개)은 RLS 가 켜져 있다. 클라이언트(authenticated)가 직접 읽을 수 있는 테이블은 **본인 행 SELECT 정책 1개 + SELECT 권한만** 있는 9개뿐이고, INSERT/UPDATE/DELETE 권한은 어느 테이블에도 없다. anon 은 어떤 테이블도 읽지 못한다.
+- 모든 `ssong_` 테이블(23개)은 RLS 가 켜져 있다. 클라이언트(authenticated)가 직접 읽을 수 있는 테이블은 **본인 행 SELECT 정책 1개 + SELECT 권한만** 있는 9개뿐이고, INSERT/UPDATE/DELETE 권한은 어느 테이블에도 없다. anon 은 어떤 테이블도 읽지 못한다.
 - 정답·문제·콘텐츠가 든 테이블(세션, 단어, 문장, 트랙)은 정책 없음 + 권한 회수 → 직접 조회 차단, RPC 응답으로만 본다.
-- 쓰기와 중요한 계산(정답 판정, XP, 상한, 복습 간격, 출석, 랭킹)은 모두 DB 함수가 한다. 클라이언트용 함수는 전부 `SECURITY DEFINER`, 모든 `ssong_` 함수(66개, 2026-12-04 조회)는 `search_path = ''` 이다. 내부 함수는 PUBLIC·anon·authenticated 실행 권한을 회수한다.
+- 쓰기와 중요한 계산(정답 판정, XP, 상한, 복습 간격, 출석, 랭킹)은 모두 DB 함수가 한다. 클라이언트용 함수는 전부 `SECURITY DEFINER`, 모든 `ssong_` 함수(78개, 2026-12-08 조회)는 `search_path = ''` 이다. 내부 함수는 PUBLIC·anon·authenticated 실행 권한을 회수한다.
 
-### 테이블 (21개)
+### 테이블 (23개)
 | 테이블 | 만든 마이그레이션 | 클라이언트 접근 |
 |---|---|---|
 | `ssong_profiles` | 20261201000000 | 본인 행 SELECT |
@@ -320,8 +341,12 @@ interface SpeechProvider {
 | `ssong_squiz_sessions` | 20261222000000 | 차단 |
 | `ssong_squiz_results` | 20261222000000 | 차단 |
 | `ssong_user_sentences` | 20261222000000 | 차단 |
+| `ssong_spell_sessions` | 20261225000000 | 차단 |
+| `ssong_spell_results` | 20261225000000 | 차단 |
 
-### 함수 (67개 = 클라이언트용 26 + 내부 전용 41)
+### 함수 (78개 = 클라이언트용 29 + 내부 전용 49)
+M10-A(2026-12-08 적용, `20261225000000`)가 더한 함수 11개: 클라이언트용 `ssong_start_spelling()`, `ssong_answer_spelling(uuid, int, text)`, `ssong_finish_spelling(uuid)` · 내부 전용 `ssong_spell_rules`, `ssong_spell_normalize`, `ssong_spell_check`, `ssong_spell_xp_today`, `ssong_spell_pick`, `ssong_spell_payload`, `ssong_spell_answer_result`, `ssong_spell_result`. 교체: `ssong_streak`, `ssong_get_dashboard`. M10-A 적용 전은 67개(클라이언트용 26 + 내부 전용 41).
+
 아래 표는 M8-A 시점(55개)이다. M9-B-2(2026-12-05 적용)가 더한 함수: 클라이언트용 `ssong_get_today_progress()` 1개(교체·삭제 없음). M9-A(2026-12-04 적용)가 더한 함수: 클라이언트용 `ssong_start_sentence_quiz()`, `ssong_start_sentence_review()`, `ssong_answer_sentence_quiz(uuid, int, int)`, `ssong_finish_sentence_quiz(uuid)` · 내부 전용 `ssong_squiz_rules`, `ssong_squiz_xp_today`, `ssong_squiz_blank`, `ssong_squiz_items`, `ssong_squiz_payload`, `ssong_squiz_answer_result`, `ssong_squiz_result`. 교체: `ssong_streak`, `ssong_get_dashboard`.
 
 | 구분 | 함수 |
@@ -329,7 +354,7 @@ interface SpeechProvider {
 | 클라이언트용(authenticated 만 실행, anon 불가) 21개 | 가입·설정: `ssong_register(text)`, `ssong_save_settings(text, text, int)`, `ssong_redeem_invite(text, text)`(휴면, 호출처 없음) · 단어 학습·복습: `ssong_start_session(int)`, `ssong_start_review(int)`, `ssong_submit_answers(uuid, jsonb)` · 홈: `ssong_get_dashboard()` · 말하기: `ssong_start_speaking()`, `ssong_submit_speaking(uuid, jsonb)` · 문장 만들기: `ssong_start_build()`, `ssong_answer_build(uuid, int, int[])`, `ssong_finish_build(uuid)` · 친구·랭킹: `ssong_get_friend_code()`, `ssong_add_friend(text)`, `ssong_remove_friend(text)`, `ssong_get_weekly_ranking()`, `ssong_get_global_ranking()` · 프로필: `ssong_change_nickname(text)`, `ssong_set_avatar(text)`, `ssong_get_ranking_public()`, `ssong_set_ranking_public(boolean)` |
 | 내부 전용(실행 권한 회수) 34개 | 규칙 값(교체 단위): `ssong_xp_for`, `ssong_speaking_rules`, `ssong_build_rules`, `ssong_friend_limit`, `ssong_avatar_keys`, `ssong_global_ranking_size` · 계산: `ssong_srs_next`, `ssong_week_start`, `ssong_streak`, `ssong_weekly_rank_rows`, `ssong_weekly_ranking`, `ssong_global_ranking`, `ssong_speaking_words`, `ssong_speaking_score`, `ssong_speaking_award`, `ssong_speaking_xp_today`, `ssong_build_xp_today`, `ssong_nickname_normalize`, `ssong_nickname_valid`, `ssong_nickname_cooldown` · 문제·조각 만들기: `ssong_build_typed_quiz`, `ssong_build_question`, `ssong_pick_quiz_type`, `ssong_blank_example`, `ssong_build_tokens`, `ssong_build_shuffle`, `ssong_ensure_friend_code` · 응답 만들기: `ssong_session_payload`, `ssong_session_result`, `ssong_speaking_payload`, `ssong_speaking_result`, `ssong_build_payload`, `ssong_build_answer_result`, `ssong_build_result` |
 
-### 마이그레이션 (25건, 모두 적용됨)
+### 마이그레이션 (26건, 모두 적용됨)
 적용일은 이 문서·`docs/03-roadmap.md` 의 적용 기록 기준이다(DB 이력 표에는 적용 시각이 없다).
 
 | 번호 | 내용 | 단계 | 적용일 |
@@ -359,6 +384,7 @@ interface SpeechProvider {
 | 20261222000000 | 문장 퀴즈 2종 + 문장 복습(SRS), XP 기록 확장 | M9-A | 2026-12-04 |
 | 20261223000000 | 문장 시드 4차 (누적 600, 레벨당 100) | M9-B-1 | 2026-12-05 |
 | 20261224000000 | 홈 "오늘의 학습" 체크리스트 집계 RPC `ssong_get_today_progress()` (읽기 전용, 추가만) | M9-B-2 | 2026-12-05 |
+| 20261225000000 | 철자 쓰기 연습(세션·결과 테이블, XP 기록 확장, 출석·잔디 교체) | M10-A | 2026-12-08 |
 
 ### 적용 전후 검증 기준값 (2026-12-04 정함)
 마이그레이션 적용 전후 비교에 쓰는 값이다. 조회는 모두 `begin transaction read only` 안에서 한다. 계산식이 바뀌면 값도 바뀌므로 **아래 계산식 그대로** 계산한다.
@@ -377,7 +403,7 @@ interface SpeechProvider {
 - 이전 보고의 옛 값(618단어 `15e21ade…`, 250문장 `49498a4d…`, 토이 테이블 10 = 시퀀스 2 포함)은 계산식이 남아 있지 않아 재현할 수 없으므로 **폐기**한다. 이후 비교는 위 값만 쓴다.
 - 위 기준값과 아래 함께 보는 값을 한 번에 읽는 도구가 `npm run db:snapshot` 이다(읽기 전용, `scripts/db-snapshot.mjs`. 사용법은 `CLAUDE.md` 9절). 기준값이 스크립트 안의 `BASELINE` 에 들어 있어 표에 "=" / "다름" 으로 표시된다.
 - **스크립트 계산식 재현 확인(2026-12-05, 실제 DB 첫 실행)**: 위 표의 9개 기준값(콘텐츠 md5 5개 + 토이 4범주)이 **모두 "=" 로 일치**했다. 값이 비어 있을 수 있는 열(`column_default`·`qual`·`with_check`)은 `concat()` 으로 이어 붙여 NULL 을 빈 문자열로 둔다 — 이 방식이 기존 기준값을 그대로 재현하므로 기준값을 바꾸지 않았다.
-- `ssong_` 함수 서명 목록 md5(참고값, 같은 스크립트 기준): `20261223000000` 적용 상태 `ca8ff891e4580974594ab4e53c6a9bb7`(66개) → `20261224000000` 적용 후 `f3edb0b7e5ec1571cbbd40b4716254c4`(67개). 새 서명 하나를 뺀 목록의 md5 가 적용 전 값과 같아 **추가 1개·삭제 0개·기존 서명 불변**이 확인됐다.
+- `ssong_` 함수 서명 목록 md5(참고값, 같은 스크립트 기준): `20261223000000` 적용 상태 `ca8ff891e4580974594ab4e53c6a9bb7`(66개) → `20261224000000` 적용 후 `f3edb0b7e5ec1571cbbd40b4716254c4`(67개) → `20261225000000` 적용 후 `a1d3387296be1e4b094de95fac975902`(78개, 새 11개를 빼면 `f3edb0b7…` 로 같다). 새 서명 하나를 뺀 목록의 md5 가 적용 전 값과 같아 **추가 1개·삭제 0개·기존 서명 불변**이 확인됐다.
 - 그 밖에 함께 보는 값: 이력 건수, `ssong_` 함수 수·서명 목록 md5·authenticated/anon 실행 가능 수, `ssong_` 테이블 수와 RLS, 프로필·친구·XP 행 수와 합계·kind별 개수, 단어·트랙·문장·트랙 수, 사용자별 `ssong_get_dashboard` 응답(JWT 클레임만 설정, 쓰기 없음).
 
 ### XP·상한·출석 요약
@@ -387,8 +413,9 @@ interface SpeechProvider {
 | 말하기 연습 | 음성 통과 15, 자기 평가 통과 5, 세트 보너스 20 (`ssong_speaking_rules`) | 300, 보너스 먼저 지급 | 세트 제출 (XP 0 이어도) |
 | 문장 만들기 | 정답당 10 + 모든 문항 응답 시 보너스 20 (`ssong_build_rules`) | 300 (말하기와 별도), 보너스 먼저 지급 | 모든 문항에 답하고 마감 (XP 0 이어도) |
 | 문장 퀴즈·문장 복습 (M9-A) | 정답당 10 + 모든 문항 응답 시 보너스 20 (`ssong_squiz_rules`) | 300 (둘 합산, 말하기·문장 만들기와 별도), 보너스 먼저 지급 | 모든 문항에 답하고 마감 (XP 0 이어도) |
+| 철자 쓰기 (M10-A) | 정답당 10 + 모든 문항 응답 시 보너스 20 (`ssong_spell_rules`) | 300 (다른 활동과 별도), 보너스 먼저 지급 | 모든 문항에 답하고 마감 (XP 0 이어도) |
 - 오늘 XP·주간 XP·주간 랭킹은 `ssong_xp_events` 의 모든 기록을 더한다. 상한에 걸려 0 이 된 지급분은 기록 행을 만들지 않는다.
-- 잔디 칸 숫자 = 그날 학습·복습한 서로 다른 단어 수 + 말하기로 연습한 문장 수 + 문장 만들기로 답한 문장 수.
+- 잔디 칸 숫자 = 그날 학습·복습한 서로 다른 단어 수 + 말하기로 연습한 문장 수 + 문장 만들기로 답한 문장 수 + 문장 퀴즈로 답한 문장 수 + 철자 쓰기로 답한 서로 다른 단어 수(M10-A).
 
 ## 데이터 모델
 ### 적용 대상 (M1-A, `supabase/migrations/20261201000000_ssong_auth_invite.sql` 적용됨, `20261201010000_ssong_register.sql` 적용됨, `20261202000000_ssong_user_settings.sql` 적용됨, `20261203000000_ssong_learning.sql` 적용됨)
@@ -570,6 +597,21 @@ interface SpeechProvider {
 - XP·연속 출석 규칙은 건드리지 않는다. 체크리스트는 완료 표시뿐이고 보너스 XP 가 없다.
 - R-22: 홈 카드가 이 새 RPC 를 읽으므로 **마이그레이션 먼저 → 화면 배포 나중**(그대로 지켰다). 다만 화면이 먼저 나가도 홈은 깨지지 않는다(RPC 실패·응답 모양 불일치 시 그 카드만 숨고 다른 카드는 그대로).
 - 적용 후 읽기 확인(2026-12-05): 적용 직전 줄 수 139·SHA-256(LF) `f8635491…` 재계산해 일치 확인, 드라이런 대상 1건만 확인 후 `db push --yes`. 이력 24 → **25**(마지막 20261224000000), `ssong_` 함수 66 → **67**(authenticated 실행 25 → **26**, anon 0 그대로. 새 서명을 뺀 목록 md5 가 적용 전 값 `ca8ff891…` 과 같아 추가 1개·삭제 0개·기존 서명 불변). 새 함수는 `prosecdef = true`·`proconfig = {search_path=""}`·`provolatile = s`(stable)이고 EXECUTE 는 authenticated 만(anon·PUBLIC false, 실제로 anon 역할 호출이 `42501 permission denied` 로 거부). **불변 확인**: 테이블 21개 전부 RLS·행 수 전부 동일(`ssong_words` 918·`ssong_word_tracks` 1510·`ssong_sentences` 600·`ssong_sentence_tracks` 916·`ssong_study_logs` 76·`ssong_study_sessions` 15·`ssong_user_words` 70·`ssong_xp_events` 16·`ssong_profiles` 3 등), 콘텐츠 md5 5개·토이 4범주 md5(테이블 8·컬럼 40·정책 22·함수 3)·사용자 활동 수치(XP 16행 850XP, kind별 correct 8·690 / set_bonus 8·160) 모두 적용 전과 동일. 사용자 3명에게 JWT 클레임만 설정하고 `authenticated` 역할로 `ssong_get_today_progress()` 를 호출해 응답 구조(키 7개, `total` 4, 항목 4개 순서, user_id 없음)와 `done` 값을 세션·대기 테이블 직접 집계와 교차 확인했다(3명 모두 일치: 사용자 1 = 0/4·대기 60, 사용자 2 = 0/4·대기 10, 사용자 3 = 1/4·대기 0 → 복습 자동 완료). 조회는 `begin transaction read only` 안에서 하고 같은 트랜잭션의 테이블 생성 시도가 `25006` 으로 거부되는 것까지 확인.
+
+### 적용됨 (M10-A 철자 쓰기, 2026-12-08, `supabase/migrations/20261225000000_ssong_spelling.sql`)
+| 객체 | 내용 | 접근 |
+|---|---|---|
+| `ssong_spell_sessions` | `user_id`, `lang`, `level`, `purpose`, `track`, `filled_from_daily`, `items` jsonb(단어 id·정답 단어·뜻), `status`(started/submitted), `completed`, `created_at`, `submitted_at` | RLS 켜고 정책·권한 없음(RPC 전용) |
+| `ssong_spell_results` | PK(session_id, ord), `word_id`, `user_id`, `answered`, `correct`, `answered_at`, `created_at` — **입력한 글자 열이 없다** | RLS 켜고 정책·권한 없음(RPC 전용) |
+| `ssong_xp_events` 변경 | `spell_session_id` 추가(FK), 세션 id 다섯 가지 중 정확히 하나, kind 에 'spell'·'spell_bonus' 추가(철자 세션에만), unique(spell_session_id, kind) | 기존과 같음 |
+| `ssong_spell_rules`, `ssong_spell_normalize`, `ssong_spell_check` | 규칙 값(10/20/300/10, 입력 최대 64자), 정규화(앞뒤 공백 제거 + 소문자), 채점 | 내부 전용 |
+| `ssong_spell_xp_today`, `ssong_spell_pick`, `ssong_spell_payload`, `ssong_spell_answer_result`, `ssong_spell_result` | 오늘 철자 XP, 단어 고르기, 시작·답변·마감 응답 | 내부 전용 |
+| `ssong_start_spelling()`, `ssong_answer_spelling(uuid, int, text)`, `ssong_finish_spelling(uuid)` | 시작·답변·마감 (SECURITY DEFINER, search_path = '') | authenticated만 |
+| `ssong_streak`·`ssong_get_dashboard` (교체, 바탕 = 20261222000000) | 출석에 철자 쓰기 완료 마감 포함, 잔디에 철자 쓰기 단어 수 포함(응답 키 그대로) | 기존과 같음 |
+- 줄 수 763, SHA-256(LF 기준) `3d305d181c9feeb27c13f2c160bc336e31e988ef9098d2ee185306613bf65cca`.
+- 새 응답에는 `user_id` 를 넣지 않는다. 앱 전체가 쓰는 프로필 조회는 건드리지 않는다(D-064). 데이터 INSERT/UPDATE/DELETE 문은 없다.
+- R-22: 학습 탭의 새 화면이 새 RPC 를 읽으므로 **마이그레이션 먼저 → 화면 배포 나중**. 화면이 먼저 나가도 철자 쓰기 화면만 "시작하지 못했어요"(다시 시도)가 뜨고 다른 화면은 영향이 없다(기존 RPC 응답 모양이 바뀌지 않음). 이번에는 마이그레이션을 먼저 적용한 뒤 화면을 배포했다.
+- 적용 후 읽기 확인(2026-12-08): 적용 직전 줄 수 763·SHA-256(LF) `3d305d18…` 재계산해 일치 확인(작업 사본이 LF 라 원본 해시도 같음), 드라이런 대상 1건만 확인 후 `db push --yes`. `npm run db:snapshot -- --json` 적용 전후 비교: 이력 25 → **26**(마지막 20261225000000), `ssong_` 함수 67 → **78**(authenticated 실행 26 → **29**, anon 0 그대로). 새 11개를 뺀 서명 목록 md5 가 적용 전 값 `f3edb0b7…`(67개)과 같아 **추가 11개·삭제 0개·기존 서명 불변**. 적용 후 전체 서명 md5 `a1d33872…`. 새 RPC 3개는 SECURITY DEFINER·`search_path=""`·authenticated 만 실행(anon 호출은 `42501`), 내부 함수 8개는 PUBLIC·anon·authenticated 모두 실행 불가(authenticated 호출 `42501`). 테이블 21 → **23** 전부 RLS, 새 테이블 2개는 정책 0·클라이언트 권한 없음·행 0(authenticated·anon 직접 조회 `42501`). `ssong_xp_events.spell_session_id`(uuid)와 제약 `spell_kind_check`·`spell_session_kind_key`·FK, 교체 제약 `kind_check`·`one_session_check` 존재. **불변 확인**: 기존 테이블 21개 행 수, 콘텐츠 수(단어 918·word_tracks 1510·문장 600·sentence_tracks 916)와 콘텐츠 md5 5개, 토이 4범주 md5(테이블 8·컬럼 40·정책 22·함수 3), 사용자 활동(프로필 4·설정 4·친구 2·단어 세션 31·말하기 3·문장 만들기 1·문장 퀴즈 2·SRS 단어 140·문장 10), XP 46행·2545XP·kind별 개수 모두 적용 전과 같다. **교체 함수 확인**: 사용자 4명(프로필 순) 모두 JWT 클레임 + `authenticated` 역할로 부른 `ssong_get_dashboard` 전체 응답(키 14개)과 `ssong_streak` 값이 적용 전과 **완전히 같다**. 조회는 `begin transaction read only` 안에서 하고 같은 트랜잭션의 테이블 생성 시도가 `25006` 으로 거부되는 것까지 확인.
 
 ### 이후 (개념 초안 — 진행하며 확정, 모두 `ssong_` 접두어)
 - `ssong_profiles` 확장: 현재 레벨, 환경설정(테마, 효과음)

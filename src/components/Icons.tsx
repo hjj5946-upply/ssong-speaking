@@ -131,3 +131,13 @@ export function BlocksIcon(props: SVGProps<SVGSVGElement>) {
     </Svg>
   );
 }
+
+// 철자 쓰기: 연필 모양
+export function PencilIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Svg {...props}>
+      <path d="M4 20l1-4L16 5l3 3L8 19l-4 1z" />
+      <path d="M14 7l3 3" />
+    </Svg>
+  );
+}

@@ -121,6 +121,7 @@ function SignedInShell({ user, profile, children }: { user: User; profile: Profi
     pathname.startsWith("/learn/speaking/") ||
     pathname.startsWith("/learn/build/") ||
     pathname.startsWith("/learn/sentence-quiz/") ||
+    pathname.startsWith("/learn/spelling/") ||
     pathname.startsWith("/review/session/") ||
     pathname.startsWith("/review/sentences/");
   const showTabs = !inSession && !needsSettings;

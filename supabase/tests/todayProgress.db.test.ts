@@ -163,8 +163,10 @@ beforeAll(async () => {
   `);
   const files = readdirSync(MIG_DIR).filter((f) => f.endsWith(".sql")).sort();
   expect(files).toContain(TP);
-  // 새 마이그레이션 번호는 이미 적용된 가장 마지막 번호보다 뒤여야 한다 (CLAUDE.md 9절)
-  expect(files[files.length - 1]).toBe(TP);
+  // 새 마이그레이션 번호는 이미 적용된 가장 마지막 번호보다 뒤여야 한다 (CLAUDE.md 9절).
+  // 만들 때의 마지막 번호(20261223000000) 바로 뒤인지 본다. 뒤에 다른 마이그레이션이 더해져도(M10-A 등) 깨지지 않게.
+  expect(files.indexOf(TP)).toBe(files.indexOf("20261223000000_ssong_sentences_seed_4.sql") + 1);
+  expect(files.indexOf(TP)).toBeGreaterThan(0);
   for (const f of files) await db.exec(sql(f));
 
   for (const [k, id] of Object.entries(U)) {

@@ -23,11 +23,12 @@ import { settingsReturnPath, type SaveSettingsResult } from "@/lib/settings/sett
 import { SpeakingCard } from "@/features/speaking/SpeakingCard";
 import { BuildCard } from "@/features/build/BuildCard";
 import { SentenceQuizCard } from "@/features/sentence-quiz/SentenceQuizCard";
+import { SpellingCard } from "@/features/spelling/SpellingCard";
 import { SettingsSummaryCard, TodayCard } from "./Home";
 import { useApp } from "./AppShell";
 import { setSoundEnabled, useSoundEnabled, useSoundUnavailable } from "./sound";
 
-// 학습 탭: 카드 4개 — 단어 학습(오늘 학습 수는 서버 집계) / 문장 퀴즈 / 말하기 연습 / 문장 만들기
+// 학습 탭: 카드 5개 — 단어 학습(오늘 학습 수는 서버 집계) / 철자 쓰기 / 문장 퀴즈 / 말하기 연습 / 문장 만들기
 export function LearnTab() {
   const { user } = useApp();
   const state = useDashboard(user.id);
@@ -36,6 +37,7 @@ export function LearnTab() {
       <h1>학습</h1>
       <DashboardError state={state} />
       <TodayCard title="단어 학습" from="learn" today={state.status === "ready" ? state.dashboard.todayWords : null} />
+      <SpellingCard />
       <SentenceQuizCard />
       <SpeakingCard />
       <BuildCard />

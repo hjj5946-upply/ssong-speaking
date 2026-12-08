@@ -954,6 +954,44 @@ input.input[aria-invalid="true"] {
   font-size: 15px;
 }
 
+/* 철자 쓰기 (M10-A): 정답 글자 수만큼의 밑줄 칸. 색이 아니라 밑줄 모양으로 칸을 보여 준다 */
+.spelling-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: var(--font-weight-bold);
+}
+
+.spelling-slot {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 1.15em;
+  height: 1.5em;
+  border-bottom: 3px solid var(--color-text);
+}
+
+.spelling-slots-correct .spelling-slot {
+  color: var(--color-correct);
+  border-bottom-color: var(--color-correct);
+}
+
+.spelling-slots-wrong .spelling-slot {
+  color: var(--color-wrong);
+  border-bottom-color: var(--color-wrong);
+}
+
+/* 큰 입력칸: 모바일 확대 방지를 위해 16px 이상 */
+input.input.spelling-input {
+  min-height: 56px;
+  font-size: 22px;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
 .choice-list {
   display: flex;
   flex-direction: column;
