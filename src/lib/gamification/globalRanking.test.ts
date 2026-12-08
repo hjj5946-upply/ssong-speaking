@@ -46,6 +46,7 @@ describe("전체 랭킹 응답 해석", () => {
       weeklyXp: 499,
       streak: 3,
       isMe: false,
+      badgeKey: null, // M10-B 적용 전 서버는 badge_key 를 안 준다
     });
     expect(ranking.me).toEqual({
       rank: 2,
@@ -54,6 +55,7 @@ describe("전체 랭킹 응답 해석", () => {
       nickname: "나",
       avatarKey: "a03",
       isPublic: true,
+      badgeKey: null,
     });
   });
 
@@ -109,7 +111,7 @@ describe("화면이 그릴 내용", () => {
       }),
       "나",
     );
-    expect(view.myRow).toEqual({ rank: 64, weeklyXp: 7, streak: 1, nickname: "나", avatarKey: "a05" });
+    expect(view.myRow).toEqual({ rank: 64, weeklyXp: 7, streak: 1, nickname: "나", avatarKey: "a05", badgeKey: null });
     expect(view.noXp).toBe(false);
   });
 

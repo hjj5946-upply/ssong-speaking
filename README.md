@@ -2,7 +2,7 @@
 
 친구·연인과 함께 쓰는 개인용 영어 학습 웹서비스. 듀오링고의 게임화·친구 경쟁과 말해보카의 개인별 어휘·반복 복습(SRS)을 결합해, 재미있게 경쟁하면서 실제 영어 실력을 높이는 것이 목표입니다. 반응이 좋으면 정식 론칭도 염두에 둡니다.
 
-> 현재 상태 (2026-12-08 기준): **M0~M4, M5-A, M5-B, M6-A, M7-A, M8-A, M9-A, M9-B-1, M9-B-2, M10-A(철자 쓰기) 구현·적용 완료**. DB 마이그레이션 26건(`20261201000000`~`20261225000000`)이 모두 적용되어 있습니다(적용 대기 없음). 콘텐츠는 단어 918개·문장 600개이고 화면은 GitHub Pages 에 배포되어 있습니다. 실기기 확인·DB 연동 수동 점검은 일부 남아 있습니다(`docs/03-roadmap.md`). 기본 폰트는 메이플스토리 OTF입니다.
+> 현재 상태 (2026-12-08 기준): **M0~M4, M5-A, M5-B, M6-A, M7-A, M8-A, M9-A, M9-B-1, M9-B-2, M10-A(철자 쓰기), M10-B(업적 배지) 구현·적용 완료**. DB 마이그레이션 27건(`20261201000000`~`20261226000000`)이 모두 적용되어 있습니다. 콘텐츠는 단어 918개·문장 600개이고 화면은 GitHub Pages 에 배포되어 있습니다. 실기기 확인·DB 연동 수동 점검은 일부 남아 있습니다(`docs/03-roadmap.md`). 기본 폰트는 메이플스토리 OTF입니다.
 >
 > 배포 주소: https://hjj5946-upply.github.io/ssong-speaking/
 
@@ -40,7 +40,7 @@
 | 문장 시드 SQL 생성: `content/sentences/{lang}/{level}.json` → `npm run seed:sentences -- --out supabase/migrations/<타임스탬프>_ssong_sentences_seed.sql` (같은 방식) | `scripts/gen-sentence-seed.mjs` |
 | 콘텐츠 집필 규칙 검사: `npm run validate:content` (글자 종류·길이·트랙·전역 유일성·레벨별 개수. `npm test` 에도 들어 있다) | `scripts/validate-content.mjs`, `src/lib/content/` |
 | Supabase 클라이언트(공개 env 2개만), 닉네임 규칙·가입 결과 코드(순수 함수 + 테스트) | `src/lib/supabase/`, `src/lib/auth/` |
-| DB 마이그레이션 26건(`ssong_` 객체만, 모든 테이블 RLS). 모두 적용됨. 목록·적용일은 `docs/02-architecture.md` | `supabase/migrations/` |
+| DB 마이그레이션 27건(`ssong_` 객체만, 모든 테이블 RLS). 모두 적용됨. 목록·적용일은 `docs/02-architecture.md` | `supabase/migrations/` |
 | 공유 DB 읽기 전용 스냅샷: `npm run db:snapshot` (적용 전후 비교용. `DATABASE_URL` 은 환경변수에서만 읽고 출력하지 않음, 모든 조회가 `begin transaction read only` 안. 앱 번들·CI 와 무관) | `scripts/db-snapshot.mjs` |
 | Next.js(App Router) + TypeScript strict, 정적 export, 하위 경로(basePath) 지원 | `next.config.ts` |
 | 디자인 토큰(라이트/다크 색 변수)과 테마 전환(라이트·다크·시스템, 기본 라이트, 깜빡임 방지) | `src/styles/tokens.css`, `src/lib/theme.ts`, `src/components/ThemeToggle.tsx` |

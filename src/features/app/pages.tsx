@@ -19,6 +19,7 @@ import {
   type PurposeId,
 } from "@/lib/onboarding/options";
 import { AvatarCard, NicknameCard, ProfileHead, RankingPublicCard } from "@/features/profile/ProfileCards";
+import { BadgeCollectionCard } from "@/features/badges/BadgeCollectionCard";
 import { settingsReturnPath, type SaveSettingsResult } from "@/lib/settings/settings";
 import { SpeakingCard } from "@/features/speaking/SpeakingCard";
 import { BuildCard } from "@/features/build/BuildCard";
@@ -103,7 +104,7 @@ export function ReviewTab() {
   );
 }
 
-// 내 정보: 아바타·닉네임, 닉네임 변경, 아바타 바꾸기, 학습 설정, 효과음, 테마, 로그아웃
+// 내 정보: 아바타·닉네임, 내 배지(M10-B), 닉네임 변경, 아바타 바꾸기, 학습 설정, 효과음, 테마, 로그아웃
 export function MePage() {
   const { signOut } = useAuth();
   const soundOn = useSoundEnabled();
@@ -115,6 +116,7 @@ export function MePage() {
         <ProfileHead />
       </header>
 
+      <BadgeCollectionCard />
       <NicknameCard />
       <AvatarCard />
       <RankingPublicCard />

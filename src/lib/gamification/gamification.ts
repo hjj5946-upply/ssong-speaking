@@ -2,6 +2,7 @@
 // XP 계산, 연속 출석, 랭킹 집계는 모두 서버(SQL)가 한다. 여기서는 응답 모양 확인과 문구만 만든다.
 import { dayNumberOf, koreanDateLabel } from "@/lib/learn/day";
 import { avatarKeyOf, type AvatarKey } from "@/lib/profile/profile";
+import { badgeKeyOf, type BadgeKey } from "@/lib/badges/badges";
 
 type Raw = Record<string, unknown>;
 
@@ -59,6 +60,8 @@ export type RankingEntry = {
   isMe: boolean;
   /** 아바타. M5-B 적용 전 서버는 안 주므로 기본 아바타로 읽는다 */
   avatarKey: AvatarKey;
+  /** 대표 배지 (M10-B). 없거나 적용 전 서버·모르는 키면 null → 표시하지 않는다 */
+  badgeKey: BadgeKey | null;
 };
 
 export type WeeklyRanking = {
@@ -77,7 +80,7 @@ function parseEntry(raw: unknown): RankingEntry | null {
   const { rank, nickname, xp, streak, is_me: isMe } = raw;
   if (!isCount(rank) || rank < 1 || typeof nickname !== "string" || nickname.length === 0) return null;
   if (!isCount(xp) || !isCount(streak) || typeof isMe !== "boolean") return null;
-  return { rank, nickname, xp, streak, isMe, avatarKey: avatarKeyOf(raw.avatar_key) };
+  return { rank, nickname, xp, streak, isMe, avatarKey: avatarKeyOf(raw.avatar_key), badgeKey: badgeKeyOf(raw.badge_key) };
 }
 
 export function parseRanking(raw: unknown): RankingResult | null {
@@ -109,6 +112,8 @@ export type GlobalRankingEntry = {
   weeklyXp: number;
   streak: number;
   isMe: boolean;
+  /** 대표 배지 (M10-B, 없으면 null) */
+  badgeKey: BadgeKey | null;
 };
 
 /** 내 순위. rank 가 null 이면 이번 주 XP 가 없어 순위가 없다 */
@@ -121,6 +126,8 @@ export type GlobalRankingMe = {
   avatarKey: AvatarKey;
   /** 전체 랭킹에 내 닉네임을 공개하는지 */
   isPublic: boolean;
+  /** 내 대표 배지 (M10-B, 없으면 null) */
+  badgeKey: BadgeKey | null;
 };
 
 export type GlobalRanking = {
@@ -141,7 +148,15 @@ function parseGlobalEntry(raw: unknown): GlobalRankingEntry | null {
   const { rank, nickname, weekly_xp: weeklyXp, streak, is_me: isMe } = raw;
   if (!isCount(rank) || rank < 1 || typeof nickname !== "string" || nickname.length === 0) return null;
   if (!isCount(weeklyXp) || !isCount(streak) || typeof isMe !== "boolean") return null;
-  return { rank, nickname, weeklyXp, streak, isMe, avatarKey: avatarKeyOf(raw.avatar_key) };
+  return {
+    rank,
+    nickname,
+    weeklyXp,
+    streak,
+    isMe,
+    avatarKey: avatarKeyOf(raw.avatar_key),
+    badgeKey: badgeKeyOf(raw.badge_key),
+  };
 }
 
 function parseGlobalMe(raw: unknown): GlobalRankingMe | null {
@@ -156,6 +171,7 @@ function parseGlobalMe(raw: unknown): GlobalRankingMe | null {
     nickname: typeof nickname === "string" && nickname.length > 0 ? nickname : null,
     avatarKey: avatarKeyOf(raw.avatar_key),
     isPublic,
+    badgeKey: badgeKeyOf(raw.badge_key),
   };
 }
 
@@ -179,7 +195,14 @@ export function parseGlobalRanking(raw: unknown): GlobalRankingResult | null {
 export type GlobalRankingView = {
   entries: GlobalRankingEntry[];
   /** 목록(상위 N)에 내가 없을 때 아래에 따로 보여 줄 내 줄. 목록 안에 있거나 순위가 없으면 null */
-  myRow: { rank: number; weeklyXp: number; streak: number; nickname: string; avatarKey: AvatarKey } | null;
+  myRow: {
+    rank: number;
+    weeklyXp: number;
+    streak: number;
+    nickname: string;
+    avatarKey: AvatarKey;
+    badgeKey: BadgeKey | null;
+  } | null;
   /** 이번 주 XP 가 없어 순위가 없다 */
   noXp: boolean;
   /** 내가 비공개라 다른 사람의 목록에는 내 닉네임이 안 보인다 */
@@ -203,6 +226,7 @@ export function globalRankingView(ranking: GlobalRanking, fallbackNickname: stri
             streak: me.streak,
             nickname: me.nickname ?? fallbackNickname,
             avatarKey: me.avatarKey,
+            badgeKey: me.badgeKey,
           },
     noXp: me.rank === null,
     hidden: !me.isPublic,

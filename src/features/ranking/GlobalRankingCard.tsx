@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Avatar } from "@/components/Avatar";
+import { BadgeIcon } from "@/components/BadgeIcon";
 import { BoltIcon, FlameIcon, TrophyIcon } from "@/components/Icons";
 import { useApp } from "@/features/app/AppShell";
 import {
@@ -12,6 +13,7 @@ import {
   type GlobalRanking,
   type GlobalRankingResult,
 } from "@/lib/gamification/gamification";
+import { featuredBadgeLabel, type BadgeKey } from "@/lib/badges/badges";
 import { type AvatarKey } from "@/lib/profile/profile";
 import { fetchGlobalRanking, setRankingPublic } from "./api";
 
@@ -26,6 +28,7 @@ type Row = {
   weeklyXp: number;
   streak: number;
   isMe: boolean;
+  badgeKey: BadgeKey | null;
 };
 
 function RankingRow({ row }: { row: Row }) {
@@ -38,6 +41,9 @@ function RankingRow({ row }: { row: Row }) {
       <span className="ranking-name">
         <Avatar avatarKey={row.avatarKey} size="sm" title={`${row.nickname} 아바타`} />
         <span className="ranking-nickname">{row.nickname}</span>
+        {row.badgeKey ? (
+          <BadgeIcon badgeKey={row.badgeKey} size="xs" title={featuredBadgeLabel(row.badgeKey)} />
+        ) : null}
         {row.isMe ? <span className="chip chip-info">나</span> : null}
       </span>
       <span className="ranking-stats">

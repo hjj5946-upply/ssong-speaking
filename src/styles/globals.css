@@ -2083,3 +2083,159 @@ button.grass-cell {
 .today-task .chip {
   flex: none;
 }
+
+/* ── M10-B: 업적 배지 ── 색은 토큰만. 획득 배지는 아바타와 같은 혼합 비율(55% / 20%)이라 같은 대비 검증을 받는다
+   (src/styles/tokens.contrast.test.ts). 잠긴 배지는 진행 막대 바탕 + 흐린 글자색 + 점선 윤곽(색만으로 구분하지 않는다). */
+.badge-icon {
+  --badge-bg: color-mix(in srgb, var(--badge-hue) 55%, var(--color-surface));
+  --badge-fg: color-mix(in srgb, var(--badge-hue) 20%, var(--color-text));
+  display: block;
+  flex: none;
+}
+
+.badge-icon.is-locked {
+  --badge-bg: var(--color-track);
+  --badge-fg: var(--color-text-muted);
+}
+
+.badge-icon-text {
+  font-family: var(--font-sans);
+}
+
+.badge-c-lemon {
+  --badge-hue: var(--color-avatar-lemon);
+}
+
+.badge-c-violet {
+  --badge-hue: var(--color-avatar-violet);
+}
+
+.badge-c-tangerine {
+  --badge-hue: var(--color-avatar-tangerine);
+}
+
+.badge-c-rose {
+  --badge-hue: var(--color-avatar-rose);
+}
+
+/* 내 정보 "내 배지": 카테고리 제목 + 2열 격자. 390px 에서 칸 하나가 150px 안팎 */
+.badge-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.badge-group-title {
+  font-size: 16px;
+  margin: 0;
+}
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge-grid > li {
+  display: flex;
+  min-width: 0;
+}
+
+.badge-cell {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  min-height: var(--tap-size);
+  padding: var(--space-2);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: center;
+}
+
+button.badge-cell {
+  cursor: pointer;
+}
+
+.badge-cell.is-locked {
+  border-style: dashed;
+  background: var(--color-bg);
+}
+
+.badge-cell.is-selected {
+  border-color: var(--color-accent);
+  background: var(--color-accent-bg);
+}
+
+.badge-cell-name {
+  font-weight: var(--font-weight-bold);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.badge-cell-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-1);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.badge-lock {
+  font-weight: var(--font-weight-bold);
+}
+
+.badge-progress {
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.badge-new {
+  padding: 1px 8px;
+  font-size: 12px;
+}
+
+.badge-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+}
+
+.badge-detail .stack-tight {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 결과 화면 "새 배지" 한 줄 */
+.new-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.new-badges-text {
+  flex: 1;
+  min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 랭킹 줄의 대표 배지: 닉네임 옆 작은 아이콘 */
+.ranking-name .badge-icon {
+  margin-left: 2px;
+}

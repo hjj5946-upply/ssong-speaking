@@ -309,15 +309,15 @@ interface SpeechProvider {
 // ssong_srs_next(box, is_correct, now) → (box, due_at). FSRS 등으로 바꿀 때 이 함수만 교체
 ```
 
-## DB 한눈에 보기 (2026-12-08, 마이그레이션 26건 모두 적용)
+## DB 한눈에 보기 (2026-12-08, 마이그레이션 27건 모두 적용)
 아래 목록은 마이그레이션 파일과 2026-12-03·2026-12-04 실제 DB 읽기 전용 조회(`begin transaction read only`)로 확인했다. 개별 객체의 자세한 설명은 아래 "데이터 모델"의 단계별 표에 있다.
 
 ### 서버 권한 원칙
-- 모든 `ssong_` 테이블(23개)은 RLS 가 켜져 있다. 클라이언트(authenticated)가 직접 읽을 수 있는 테이블은 **본인 행 SELECT 정책 1개 + SELECT 권한만** 있는 9개뿐이고, INSERT/UPDATE/DELETE 권한은 어느 테이블에도 없다. anon 은 어떤 테이블도 읽지 못한다.
+- 모든 `ssong_` 테이블(25개)은 RLS 가 켜져 있다. 클라이언트(authenticated)가 직접 읽을 수 있는 테이블은 **본인 행 SELECT 정책 1개 + SELECT 권한만** 있는 9개뿐이고, INSERT/UPDATE/DELETE 권한은 어느 테이블에도 없다. anon 은 어떤 테이블도 읽지 못한다.
 - 정답·문제·콘텐츠가 든 테이블(세션, 단어, 문장, 트랙)은 정책 없음 + 권한 회수 → 직접 조회 차단, RPC 응답으로만 본다.
-- 쓰기와 중요한 계산(정답 판정, XP, 상한, 복습 간격, 출석, 랭킹)은 모두 DB 함수가 한다. 클라이언트용 함수는 전부 `SECURITY DEFINER`, 모든 `ssong_` 함수(78개, 2026-12-08 조회)는 `search_path = ''` 이다. 내부 함수는 PUBLIC·anon·authenticated 실행 권한을 회수한다.
+- 쓰기와 중요한 계산(정답 판정, XP, 상한, 복습 간격, 출석, 랭킹)은 모두 DB 함수가 한다. 클라이언트용 함수는 전부 `SECURITY DEFINER`, 모든 `ssong_` 함수(85개, 2026-12-08 조회)는 `search_path = ''` 이다. 내부 함수는 PUBLIC·anon·authenticated 실행 권한을 회수한다.
 
-### 테이블 (23개)
+### 테이블 (25개)
 | 테이블 | 만든 마이그레이션 | 클라이언트 접근 |
 |---|---|---|
 | `ssong_profiles` | 20261201000000 | 본인 행 SELECT |
@@ -343,8 +343,12 @@ interface SpeechProvider {
 | `ssong_user_sentences` | 20261222000000 | 차단 |
 | `ssong_spell_sessions` | 20261225000000 | 차단 |
 | `ssong_spell_results` | 20261225000000 | 차단 |
+| `ssong_user_badges` | 20261226000000 | 차단 |
+| `ssong_badge_featured` | 20261226000000 | 차단 |
 
-### 함수 (78개 = 클라이언트용 29 + 내부 전용 49)
+### 함수 (85개 = 클라이언트용 33 + 내부 전용 52)
+M10-B(2026-12-08 적용, `20261226000000`)가 더한 함수 7개: 클라이언트용 `ssong_sync_badges()`, `ssong_get_my_badges()`, `ssong_set_featured_badge(text)`, `ssong_mark_badges_seen()` · 내부 전용 `ssong_badge_keys`, `ssong_attendance_days`, `ssong_badge_eval`. 교체: `ssong_streak`(출석일 목록을 `ssong_attendance_days` 로 위임, 결과 불변), `ssong_weekly_ranking`·`ssong_global_ranking`(응답에 `badge_key` 추가만). M10-B 적용 전은 78개(클라이언트용 29 + 내부 전용 49).
+
 M10-A(2026-12-08 적용, `20261225000000`)가 더한 함수 11개: 클라이언트용 `ssong_start_spelling()`, `ssong_answer_spelling(uuid, int, text)`, `ssong_finish_spelling(uuid)` · 내부 전용 `ssong_spell_rules`, `ssong_spell_normalize`, `ssong_spell_check`, `ssong_spell_xp_today`, `ssong_spell_pick`, `ssong_spell_payload`, `ssong_spell_answer_result`, `ssong_spell_result`. 교체: `ssong_streak`, `ssong_get_dashboard`. M10-A 적용 전은 67개(클라이언트용 26 + 내부 전용 41).
 
 아래 표는 M8-A 시점(55개)이다. M9-B-2(2026-12-05 적용)가 더한 함수: 클라이언트용 `ssong_get_today_progress()` 1개(교체·삭제 없음). M9-A(2026-12-04 적용)가 더한 함수: 클라이언트용 `ssong_start_sentence_quiz()`, `ssong_start_sentence_review()`, `ssong_answer_sentence_quiz(uuid, int, int)`, `ssong_finish_sentence_quiz(uuid)` · 내부 전용 `ssong_squiz_rules`, `ssong_squiz_xp_today`, `ssong_squiz_blank`, `ssong_squiz_items`, `ssong_squiz_payload`, `ssong_squiz_answer_result`, `ssong_squiz_result`. 교체: `ssong_streak`, `ssong_get_dashboard`.
@@ -354,7 +358,7 @@ M10-A(2026-12-08 적용, `20261225000000`)가 더한 함수 11개: 클라이언�
 | 클라이언트용(authenticated 만 실행, anon 불가) 21개 | 가입·설정: `ssong_register(text)`, `ssong_save_settings(text, text, int)`, `ssong_redeem_invite(text, text)`(휴면, 호출처 없음) · 단어 학습·복습: `ssong_start_session(int)`, `ssong_start_review(int)`, `ssong_submit_answers(uuid, jsonb)` · 홈: `ssong_get_dashboard()` · 말하기: `ssong_start_speaking()`, `ssong_submit_speaking(uuid, jsonb)` · 문장 만들기: `ssong_start_build()`, `ssong_answer_build(uuid, int, int[])`, `ssong_finish_build(uuid)` · 친구·랭킹: `ssong_get_friend_code()`, `ssong_add_friend(text)`, `ssong_remove_friend(text)`, `ssong_get_weekly_ranking()`, `ssong_get_global_ranking()` · 프로필: `ssong_change_nickname(text)`, `ssong_set_avatar(text)`, `ssong_get_ranking_public()`, `ssong_set_ranking_public(boolean)` |
 | 내부 전용(실행 권한 회수) 34개 | 규칙 값(교체 단위): `ssong_xp_for`, `ssong_speaking_rules`, `ssong_build_rules`, `ssong_friend_limit`, `ssong_avatar_keys`, `ssong_global_ranking_size` · 계산: `ssong_srs_next`, `ssong_week_start`, `ssong_streak`, `ssong_weekly_rank_rows`, `ssong_weekly_ranking`, `ssong_global_ranking`, `ssong_speaking_words`, `ssong_speaking_score`, `ssong_speaking_award`, `ssong_speaking_xp_today`, `ssong_build_xp_today`, `ssong_nickname_normalize`, `ssong_nickname_valid`, `ssong_nickname_cooldown` · 문제·조각 만들기: `ssong_build_typed_quiz`, `ssong_build_question`, `ssong_pick_quiz_type`, `ssong_blank_example`, `ssong_build_tokens`, `ssong_build_shuffle`, `ssong_ensure_friend_code` · 응답 만들기: `ssong_session_payload`, `ssong_session_result`, `ssong_speaking_payload`, `ssong_speaking_result`, `ssong_build_payload`, `ssong_build_answer_result`, `ssong_build_result` |
 
-### 마이그레이션 (26건, 모두 적용됨)
+### 마이그레이션 (27건 모두 적용됨)
 적용일은 이 문서·`docs/03-roadmap.md` 의 적용 기록 기준이다(DB 이력 표에는 적용 시각이 없다).
 
 | 번호 | 내용 | 단계 | 적용일 |
@@ -385,6 +389,7 @@ M10-A(2026-12-08 적용, `20261225000000`)가 더한 함수 11개: 클라이언�
 | 20261223000000 | 문장 시드 4차 (누적 600, 레벨당 100) | M9-B-1 | 2026-12-05 |
 | 20261224000000 | 홈 "오늘의 학습" 체크리스트 집계 RPC `ssong_get_today_progress()` (읽기 전용, 추가만) | M9-B-2 | 2026-12-05 |
 | 20261225000000 | 철자 쓰기 연습(세션·결과 테이블, XP 기록 확장, 출석·잔디 교체) | M10-A | 2026-12-08 |
+| 20261226000000 | 업적 배지 28개·대표 배지: 새 테이블 `ssong_user_badges`·`ssong_badge_featured`(RLS, 정책 없음, 권한 회수), 새 함수 7개(클라이언트용 `ssong_sync_badges`·`ssong_get_my_badges`·`ssong_set_featured_badge(text)`·`ssong_mark_badges_seen` + 내부 `ssong_badge_keys`·`ssong_attendance_days`·`ssong_badge_eval`), 교체 `ssong_streak`(출석일 목록 위임, 결과 불변)·`ssong_weekly_ranking`·`ssong_global_ranking`(`badge_key` 추가만). 적용 후 함수 78 → 85, 테이블 23 → 25 | M10-B | 2026-12-08 |
 
 ### 적용 전후 검증 기준값 (2026-12-04 정함)
 마이그레이션 적용 전후 비교에 쓰는 값이다. 조회는 모두 `begin transaction read only` 안에서 한다. 계산식이 바뀌면 값도 바뀌므로 **아래 계산식 그대로** 계산한다.
@@ -403,7 +408,8 @@ M10-A(2026-12-08 적용, `20261225000000`)가 더한 함수 11개: 클라이언�
 - 이전 보고의 옛 값(618단어 `15e21ade…`, 250문장 `49498a4d…`, 토이 테이블 10 = 시퀀스 2 포함)은 계산식이 남아 있지 않아 재현할 수 없으므로 **폐기**한다. 이후 비교는 위 값만 쓴다.
 - 위 기준값과 아래 함께 보는 값을 한 번에 읽는 도구가 `npm run db:snapshot` 이다(읽기 전용, `scripts/db-snapshot.mjs`. 사용법은 `CLAUDE.md` 9절). 기준값이 스크립트 안의 `BASELINE` 에 들어 있어 표에 "=" / "다름" 으로 표시된다.
 - **스크립트 계산식 재현 확인(2026-12-05, 실제 DB 첫 실행)**: 위 표의 9개 기준값(콘텐츠 md5 5개 + 토이 4범주)이 **모두 "=" 로 일치**했다. 값이 비어 있을 수 있는 열(`column_default`·`qual`·`with_check`)은 `concat()` 으로 이어 붙여 NULL 을 빈 문자열로 둔다 — 이 방식이 기존 기준값을 그대로 재현하므로 기준값을 바꾸지 않았다.
-- `ssong_` 함수 서명 목록 md5(참고값, 같은 스크립트 기준): `20261223000000` 적용 상태 `ca8ff891e4580974594ab4e53c6a9bb7`(66개) → `20261224000000` 적용 후 `f3edb0b7e5ec1571cbbd40b4716254c4`(67개) → `20261225000000` 적용 후 `a1d3387296be1e4b094de95fac975902`(78개, 새 11개를 빼면 `f3edb0b7…` 로 같다). 새 서명 하나를 뺀 목록의 md5 가 적용 전 값과 같아 **추가 1개·삭제 0개·기존 서명 불변**이 확인됐다.
+- `ssong_` 함수 서명 목록 md5(참고값, 같은 스크립트 기준): `20261223000000` 적용 상태 `ca8ff891e4580974594ab4e53c6a9bb7`(66개) → `20261224000000` 적용 후 `f3edb0b7e5ec1571cbbd40b4716254c4`(67개) → `20261225000000` 적용 후 `a1d3387296be1e4b094de95fac975902`(78개, 새 11개를 빼면 `f3edb0b7…` 로 같다). 새 서명 하나를 뺀 목록의 md5 가 적용 전 값과 같아 **추가 1개·삭제 0개·기존 서명 불변**이 확인됐다. `20261226000000` 적용 후는 `a988cb3ec84133709e5112e86ba36d5e`(85개)이고, **새 7개를 뺀 78개의 md5 가 `a1d3387296be1e4b094de95fac975902`** 로 적용 전과 같아 추가 7개·삭제 0개·기존 서명 불변이 확인됐다.
+- **객체 수 기준(2026-12-08, `20261226000000` 적용 후)**: `ssong_` 테이블 25개(모두 RLS 켜짐), `ssong_` 함수 85개(authenticated 실행 가능 33개, anon 실행 가능 0개), 마이그레이션 이력 27건(마지막 `20261226000000`). 토이 객체 4범주 md5와 콘텐츠 md5 5개는 위 표의 값에서 바뀌지 않았다.
 - 그 밖에 함께 보는 값: 이력 건수, `ssong_` 함수 수·서명 목록 md5·authenticated/anon 실행 가능 수, `ssong_` 테이블 수와 RLS, 프로필·친구·XP 행 수와 합계·kind별 개수, 단어·트랙·문장·트랙 수, 사용자별 `ssong_get_dashboard` 응답(JWT 클레임만 설정, 쓰기 없음).
 
 ### XP·상한·출석 요약

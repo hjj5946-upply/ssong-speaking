@@ -6,6 +6,7 @@ import { BoltIcon, CheckIcon, CrossIcon, SpeakerIcon } from "@/components/Icons"
 import { LoadingScreen } from "@/features/auth/components";
 import { playFeedback, playXpGain, unlockAudio } from "@/features/app/sound";
 import { StepLayout } from "@/features/guest/StepLayout";
+import { NewBadgesNotice } from "@/features/badges/NewBadgesNotice";
 import { useTts } from "@/features/guest/useTts";
 import { DAILY_NEW_WORDS } from "@/lib/learn/config";
 import { filledFromDailyNotice, QUIZ_TITLE, splitBlank } from "@/lib/learn/display";
@@ -360,6 +361,7 @@ function SessionResult({
           {submitted.total}문제 중 <strong>{submitted.correct}</strong>개 맞혔어요
         </p>
       </section>
+      <NewBadgesNotice syncKey={session.sessionId} />
       {submitted.xp ? <EarnedXpCard xp={submitted.xp} /> : null}
       {schedule.length > 0 ? (
         <section className="card" aria-labelledby="schedule-title">
