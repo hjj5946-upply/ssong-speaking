@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useId, useState } from "react";
 import { Avatar } from "@/components/Avatar";
+import { BadgeIcon } from "@/components/BadgeIcon";
+import { featuredBadgeLabel } from "@/lib/badges/badges";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { BoltIcon, FlameIcon, TrophyIcon } from "@/components/Icons";
 import { useApp } from "@/features/app/AppShell";
@@ -172,6 +174,9 @@ function RankingCard({ ranking, onChanged }: { ranking: WeeklyRanking; onChanged
             <span className="ranking-name">
               <Avatar avatarKey={entry.avatarKey} size="sm" title={`${entry.nickname} 아바타`} />
               <span className="ranking-nickname">{entry.nickname}</span>
+              {entry.badgeKey ? (
+                <BadgeIcon badgeKey={entry.badgeKey} size="xs" title={featuredBadgeLabel(entry.badgeKey)} />
+              ) : null}
               {entry.isMe ? <span className="chip chip-info">나</span> : null}
             </span>
             <span className="ranking-stats">

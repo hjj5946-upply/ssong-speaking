@@ -64,6 +64,7 @@ describe("랭킹 해석", () => {
       streak: 0,
       isMe: true,
       avatarKey: "a01", // avatar_key 가 없으면 기본 아바타
+      badgeKey: null, // badge_key 가 없으면(M10-B 적용 전 서버) 대표 배지 없음
     });
     expect(parseRanking({ status: "not_registered" })).toEqual({ status: "not_registered" });
   });

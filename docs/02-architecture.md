@@ -354,7 +354,7 @@ M10-A(2026-12-08 적용, `20261225000000`)가 더한 함수 11개: 클라이언�
 | 클라이언트용(authenticated 만 실행, anon 불가) 21개 | 가입·설정: `ssong_register(text)`, `ssong_save_settings(text, text, int)`, `ssong_redeem_invite(text, text)`(휴면, 호출처 없음) · 단어 학습·복습: `ssong_start_session(int)`, `ssong_start_review(int)`, `ssong_submit_answers(uuid, jsonb)` · 홈: `ssong_get_dashboard()` · 말하기: `ssong_start_speaking()`, `ssong_submit_speaking(uuid, jsonb)` · 문장 만들기: `ssong_start_build()`, `ssong_answer_build(uuid, int, int[])`, `ssong_finish_build(uuid)` · 친구·랭킹: `ssong_get_friend_code()`, `ssong_add_friend(text)`, `ssong_remove_friend(text)`, `ssong_get_weekly_ranking()`, `ssong_get_global_ranking()` · 프로필: `ssong_change_nickname(text)`, `ssong_set_avatar(text)`, `ssong_get_ranking_public()`, `ssong_set_ranking_public(boolean)` |
 | 내부 전용(실행 권한 회수) 34개 | 규칙 값(교체 단위): `ssong_xp_for`, `ssong_speaking_rules`, `ssong_build_rules`, `ssong_friend_limit`, `ssong_avatar_keys`, `ssong_global_ranking_size` · 계산: `ssong_srs_next`, `ssong_week_start`, `ssong_streak`, `ssong_weekly_rank_rows`, `ssong_weekly_ranking`, `ssong_global_ranking`, `ssong_speaking_words`, `ssong_speaking_score`, `ssong_speaking_award`, `ssong_speaking_xp_today`, `ssong_build_xp_today`, `ssong_nickname_normalize`, `ssong_nickname_valid`, `ssong_nickname_cooldown` · 문제·조각 만들기: `ssong_build_typed_quiz`, `ssong_build_question`, `ssong_pick_quiz_type`, `ssong_blank_example`, `ssong_build_tokens`, `ssong_build_shuffle`, `ssong_ensure_friend_code` · 응답 만들기: `ssong_session_payload`, `ssong_session_result`, `ssong_speaking_payload`, `ssong_speaking_result`, `ssong_build_payload`, `ssong_build_answer_result`, `ssong_build_result` |
 
-### 마이그레이션 (26건, 모두 적용됨)
+### 마이그레이션 (27건: 26건 적용됨 + `20261226000000` 적용 대기)
 적용일은 이 문서·`docs/03-roadmap.md` 의 적용 기록 기준이다(DB 이력 표에는 적용 시각이 없다).
 
 | 번호 | 내용 | 단계 | 적용일 |
@@ -385,6 +385,7 @@ M10-A(2026-12-08 적용, `20261225000000`)가 더한 함수 11개: 클라이언�
 | 20261223000000 | 문장 시드 4차 (누적 600, 레벨당 100) | M9-B-1 | 2026-12-05 |
 | 20261224000000 | 홈 "오늘의 학습" 체크리스트 집계 RPC `ssong_get_today_progress()` (읽기 전용, 추가만) | M9-B-2 | 2026-12-05 |
 | 20261225000000 | 철자 쓰기 연습(세션·결과 테이블, XP 기록 확장, 출석·잔디 교체) | M10-A | 2026-12-08 |
+| 20261226000000 | 업적 배지 28개·대표 배지: 새 테이블 `ssong_user_badges`·`ssong_badge_featured`(RLS, 정책 없음, 권한 회수), 새 함수 7개(클라이언트용 `ssong_sync_badges`·`ssong_get_my_badges`·`ssong_set_featured_badge(text)`·`ssong_mark_badges_seen` + 내부 `ssong_badge_keys`·`ssong_attendance_days`·`ssong_badge_eval`), 교체 `ssong_streak`(출석일 목록 위임, 결과 불변)·`ssong_weekly_ranking`·`ssong_global_ranking`(`badge_key` 추가만). 적용 후 함수 78 → 85, 테이블 23 → 25 | M10-B | **적용 대기** |
 
 ### 적용 전후 검증 기준값 (2026-12-04 정함)
 마이그레이션 적용 전후 비교에 쓰는 값이다. 조회는 모두 `begin transaction read only` 안에서 한다. 계산식이 바뀌면 값도 바뀌므로 **아래 계산식 그대로** 계산한다.

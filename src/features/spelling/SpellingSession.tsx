@@ -8,6 +8,7 @@ import { SETTINGS_ROUTE } from "@/features/app/AppShell";
 import { playFeedback, playXpGain, unlockAudio } from "@/features/app/sound";
 import { LoadingScreen } from "@/features/auth/components";
 import { StepLayout } from "@/features/guest/StepLayout";
+import { NewBadgesNotice } from "@/features/badges/NewBadgesNotice";
 import { StudySettingTag } from "@/features/learn/StudySettingTag";
 import { levelLabel, purposeLabel } from "@/lib/onboarding/options";
 import { settingsHref } from "@/lib/settings/settings";
@@ -407,6 +408,7 @@ function SpellingResult({
           {finished.total}단어 중 <strong>{finished.correct}</strong>단어 정답
         </p>
       </section>
+      <NewBadgesNotice syncKey={session.sessionId} />
       <SpellingXpCard xp={finished.xp} />
       {notice ? (
         <p className="notice notice-info" role="status">

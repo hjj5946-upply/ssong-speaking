@@ -291,14 +291,15 @@ describe("랭킹 응답", () => {
     // 항목에 avatar_key 만 더해졌다
     const keysBefore = Object.keys(rankingBefore.entries[0]).sort();
     const keysAfter = Object.keys(after.entries[0]).sort();
-    expect(keysAfter).toEqual([...keysBefore, "avatar_key"].sort());
+    // (뒤 마이그레이션까지 적용한 상태라 M10-B 의 badge_key 도 함께 있다. 추가만)
+    expect(keysAfter).toEqual([...keysBefore, "avatar_key", "badge_key"].sort());
     // 순서(XP 내림차순 → 닉네임)와 XP·연속 출석·is_me 는 그대로
     expect(after.entries.map((e: any) => [e.rank, e.xp, e.streak, e.is_me])).toEqual(
       rankingBefore.entries.map((e: any) => [e.rank, e.xp, e.streak, e.is_me]),
     );
     // user_id 같은 개인정보는 없다
     for (const e of after.entries) {
-      expect(Object.keys(e).sort()).toEqual(["avatar_key", "is_me", "nickname", "rank", "streak", "xp"]);
+      expect(Object.keys(e).sort()).toEqual(["avatar_key", "badge_key", "is_me", "nickname", "rank", "streak", "xp"]);
     }
   });
 

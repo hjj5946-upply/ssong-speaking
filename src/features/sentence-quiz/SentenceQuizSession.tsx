@@ -8,6 +8,7 @@ import { SETTINGS_ROUTE } from "@/features/app/AppShell";
 import { playFeedback, playXpGain, unlockAudio } from "@/features/app/sound";
 import { LoadingScreen } from "@/features/auth/components";
 import { StepLayout } from "@/features/guest/StepLayout";
+import { NewBadgesNotice } from "@/features/badges/NewBadgesNotice";
 import { StudySettingTag } from "@/features/learn/StudySettingTag";
 import { splitBlank } from "@/lib/learn/display";
 import { levelLabel, purposeLabel } from "@/lib/onboarding/options";
@@ -430,6 +431,7 @@ function QuizResult({
           {finished.total}문장 중 <strong>{finished.correct}</strong>문장 정답
         </p>
       </section>
+      <NewBadgesNotice syncKey={session.sessionId} />
       <SentenceQuizXpCard xp={finished.xp} />
       {notice ? (
         <p className="notice notice-info" role="status">

@@ -128,3 +128,27 @@ describe("아바타 색 대비", () => {
     }
   });
 });
+
+describe("배지 색 (M10-B)", () => {
+  it("획득 배지는 아바타와 같은 혼합 비율이라 위 대비 검증이 그대로 적용된다", () => {
+    const start = globalsCss.indexOf(".badge-icon {");
+    expect(start, ".badge-icon 블록이 없어요").toBeGreaterThanOrEqual(0);
+    const block = globalsCss.slice(start, globalsCss.indexOf("}", start));
+    const { bg, fg } = avatarMixPercents();
+    expect(block).toContain(`--badge-bg: color-mix(in srgb, var(--badge-hue) ${bg}%, var(--color-surface))`);
+    expect(block).toContain(`--badge-fg: color-mix(in srgb, var(--badge-hue) ${fg}%, var(--color-text))`);
+    expect(block).not.toMatch(/#[0-9a-fA-F]{3,8}/);
+    for (const tone of ["lemon", "violet", "tangerine", "rose"]) {
+      expect(globalsCss).toContain(`.badge-c-${tone} {
+  --badge-hue: var(--color-avatar-${tone});`);
+    }
+  });
+
+  for (const [themeName, theme] of Object.entries(THEMES)) {
+    it(`${themeName}: 잠긴 배지 글자(흐린 글자색)가 바탕(진행 막대 색) 위에서 3:1 이상`, () => {
+      const fg = hexToRgb(theme["--color-text-muted"] as string);
+      const bg = hexToRgb(theme["--color-track"] as string);
+      expect(contrast(fg, bg)).toBeGreaterThanOrEqual(3);
+    });
+  }
+});

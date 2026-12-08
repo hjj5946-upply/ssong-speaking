@@ -8,6 +8,7 @@ import { SETTINGS_ROUTE } from "@/features/app/AppShell";
 import { playFeedback, playXpGain, unlockAudio } from "@/features/app/sound";
 import { LoadingScreen } from "@/features/auth/components";
 import { StepLayout } from "@/features/guest/StepLayout";
+import { NewBadgesNotice } from "@/features/badges/NewBadgesNotice";
 import { useTts } from "@/features/guest/useTts";
 import { InAppBanner } from "@/features/inapp/InAppNotice";
 import { StudySettingTag } from "@/features/learn/StudySettingTag";
@@ -542,6 +543,7 @@ function SpeakingResult({
           {submitted.total}문장 중 <strong>{submitted.passed}</strong>문장 통과
         </p>
       </section>
+      <NewBadgesNotice syncKey={session.sessionId} />
       <SpeakingXpCard xp={submitted.xp} />
       {notice ? (
         <p className="notice notice-info" role="status">

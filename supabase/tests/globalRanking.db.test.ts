@@ -178,7 +178,13 @@ describe("기존 데이터·기존 기능", () => {
   });
 
   it("친구 랭킹 응답은 글자 하나까지 그대로 (집계·정렬·필드 불변)", () => {
-    expect(friendAfter).toEqual(friendBefore);
+    // 뒤 마이그레이션(M10-B)이 항목에 대표 배지 badge_key 를 더했다(추가만). 그것을 빼면 글자 하나까지 같다
+    expect(friendAfter.entries.every((e: any) => e.badge_key === null)).toBe(true);
+    const stripped = {
+      ...friendAfter,
+      entries: friendAfter.entries.map(({ badge_key: _b, ...rest }: any) => rest), // eslint-disable-line @typescript-eslint/no-unused-vars
+    };
+    expect(stripped).toEqual(friendBefore);
     expect(friendBefore.entries.map((e: any) => [e.rank, e.nickname, e.xp])).toEqual([
       [1, "userA", 20],
       [2, "userB", 10],
@@ -215,7 +221,8 @@ describe("전체 랭킹 목록", () => {
   it("줄마다 순위·닉네임·아바타·주간 XP·연속 출석·본인 여부만 담는다", async () => {
     const r = await globalRanking(U.A);
     const top = r.entries[0];
-    expect(Object.keys(top).sort()).toEqual(["avatar_key", "is_me", "nickname", "rank", "streak", "weekly_xp"]);
+    // badge_key 는 M10-B 가 더한 대표 배지(추가만)
+    expect(Object.keys(top).sort()).toEqual(["avatar_key", "badge_key", "is_me", "nickname", "rank", "streak", "weekly_xp"]);
     expect([top.rank, top.nickname, top.weekly_xp, top.avatar_key, top.is_me]).toEqual([1, "userC", 150, "a01", false]);
     expect(typeof top.streak).toBe("number");
   });
@@ -270,7 +277,7 @@ describe("내 순위", () => {
 
   it("me 에 담기는 것도 순위·XP·연속 출석·닉네임·아바타·공개 여부뿐이다", async () => {
     const r = await globalRanking(U.A);
-    expect(Object.keys(r.me).sort()).toEqual(["avatar_key", "nickname", "public", "rank", "streak", "weekly_xp"]);
+    expect(Object.keys(r.me).sort()).toEqual(["avatar_key", "badge_key", "nickname", "public", "rank", "streak", "weekly_xp"]);
     expect(Object.keys(r).sort()).toEqual(["entries", "me", "status", "total_ranked", "week_start"]);
   });
 });

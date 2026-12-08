@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { Avatar } from "@/components/Avatar";
 import { InAppBanner } from "@/features/inapp/InAppNotice";
 import { DashboardError, EffortCard, GrassCard, HomeReviewCard, ProgressCard } from "@/features/dashboard/DashboardCards";
 import { useDashboard } from "@/features/dashboard/api";
 import { TodayChecklistCard } from "@/features/today/TodayChecklistCard";
 import { useTodayProgress } from "@/features/today/api";
+import { syncTodayAllOnce } from "@/features/badges/api";
 import { StudySettingTag } from "@/features/learn/StudySettingTag";
 import { DAILY_NEW_WORDS } from "@/lib/learn/config";
 import { LEVEL_OPTIONS, langLabel, levelLabel, purposeLabel } from "@/lib/onboarding/options";
@@ -95,6 +97,11 @@ export function Home() {
   const today = useTodayProgress(user.id);
   const dashboard = state.status === "ready" ? state.dashboard : null;
   const currentLevel = settings?.status === "ready" ? (settings.settings?.level ?? null) : null;
+  const allDone = today.status === "ready" && today.progress.allDone;
+  // 오늘의 학습 4/4 이면 배지 동기화(ssong_sync_badges)를 앱 세션당 한 번만 부른다(실패는 조용히 무시)
+  useEffect(() => {
+    if (allDone) syncTodayAllOnce(user.id);
+  }, [allDone, user.id]);
   return (
     <main className="container">
       <InAppBanner />
